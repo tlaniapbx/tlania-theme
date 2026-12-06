@@ -268,12 +268,13 @@ $(document).ready(function() {
     });
 
     $('form.tlania-standard-formgrid>table.tlania-standard-table').each(function() {
-        var wt = $(this).find('thead>tr').width();
-        $(this).find('thead>tr>th').each(function () {
-            var wc = $(this).width();
-            var pc = 100.0 * wc / wt;
-            $(this).width(pc + "%");
-        });
+        // Measure every header first and then fix the widths: measuring each header after the previous ones were
+        // changed made the columns add up to more than the table, so the table grew wider than its card.
+        // The headers are border-box, so their full width (padding included) is the share of the row.
+        var wt = $(this).find('thead>tr')[0].getBoundingClientRect().width;
+        var ths = $(this).find('thead>tr>th');
+        var pcs = ths.map(function () { return 100.0 * this.getBoundingClientRect().width / wt; }).get();
+        ths.each(function (i) { this.style.width = pcs[i] + '%'; });
         $(this).colResizable({
             liveDrag:   true,
             marginLeft: "0px"

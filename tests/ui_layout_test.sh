@@ -21,6 +21,11 @@
 #   - PBA-049: la salida de texto de Información sobre Asterisk (Registros, Peers, Canales…; div.box
 #     is-family-monospace con white-space: pre) se desplaza en horizontal dentro de su tarjeta. La regla general
 #     de las tarjetas (.box, overflow: hidden) la recortaba y no se veía la columna del estado del registro.
+#   - Interruptor encendido/apagado de los módulos (onoff_switch.css: .onoff-switch-input, una casilla transparente que
+#     cubre los 70x26 px del interruptor): la regla de 16x16 px de las casillas lo excluye; antes solo respondía su esquina izquierda.
+#   - Encabezado de tabla sobre la primera fila: dentro de un contenedor con desplazamiento (la tarjeta de la tabla estándar,
+#     las tarjetas neo/ember que recortan) el encabezado fijo (sticky) usa top: 0; el alto del encabezado de la página lo bajaba.
+#   - Tabla estándar más ancha que su tarjeta: _common/_list.tpl mide todos los encabezados antes de fijar sus anchos (%).
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -105,6 +110,22 @@ for t in tlania tlania3; do
     mono=$(rule "$pbx" 'html.tl-pbx .box.is-family-monospace')
     check "$t: PBA-049 the Asterisk info text output scrolls horizontally (overflow-x: auto)" \
         'printf "%s" "$mono" | grep -Eq "overflow-x:[[:space:]]*auto"'
+    # Interruptor encendido/apagado
+    box=$(rule "$css/tlania-legacy.css" '.neo-module-content input[type=checkbox]:not(.onoff-switch-input), .neo-module-content input[type=radio]')
+    check "$t: the 16x16 rule of checkboxes excludes the on/off switch input" \
+        'printf "%s" "$box" | grep -Eq "width:[[:space:]]*16px" && printf "%s" "$box" | grep -Eq "height:[[:space:]]*16px"'
+    old=$(rule "$css/tlania-legacy.css" '.neo-module-content input[type=checkbox], .neo-module-content input[type=radio]')
+    check "$t: no 16x16 rule applies to every checkbox (it shrank the on/off switch input)" '[ -z "$old" ]'
+
+    # Encabezado de tabla sobre la primera fila
+    sticky=$(rule "$css/tlania-legacy.css" 'table.tlania-standard-table > thead > tr > th, tr.neo-table-title-row > td, tr.table_title_row > td')
+    check "$t: the standard table and legacy title row headers stick with top: 0 inside their scroll container" \
+        'printf "%s" "$sticky" | grep -Eq "(^|[;[:space:]])top:[[:space:]]*0;"'
+
+    # Tabla estándar más ancha que su tarjeta
+    list=$THEMES/$t/_common/_list.tpl
+    check "$t: _list.tpl measures every header before it sets the column widths" \
+        'grep -q "var pcs = ths.map(function () { return 100.0 \* this.getBoundingClientRect().width / wt; }).get();" "$list" && ! grep -q "\$(this).width(pc + \"%\");" "$list"'
 done
 
 finish

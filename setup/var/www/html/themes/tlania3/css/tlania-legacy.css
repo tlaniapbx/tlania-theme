@@ -54,7 +54,9 @@
 }
 .neo-module-content input[disabled], .neo-module-content select[disabled], .neo-module-content textarea[disabled],
 .neo-module-content input[readonly] { color: var(--tl-text-muted) !important; background-color: var(--tl-subtle) !important; }
-.neo-module-content input[type=checkbox], .neo-module-content input[type=radio] { width: 16px; height: 16px; accent-color: var(--tl-primary); vertical-align: middle; }
+/* The on/off switch of the modules (onoff_switch.css: .onoff-switch-input) is a transparent checkbox that covers the
+   whole 70x26 switch; at 16x16 only its left corner was clickable. */
+.neo-module-content input[type=checkbox]:not(.onoff-switch-input), .neo-module-content input[type=radio] { width: 16px; height: 16px; accent-color: var(--tl-primary); vertical-align: middle; }
 .neo-module-content label { font-weight: 500; }
 
 /* ---------- Botones ---------- */
@@ -142,6 +144,9 @@ table.tlania-standard-table > thead > tr > th, .neo-module-content table.table >
   color: #fff !important; background: var(--tl-primary) !important; border: 0 !important; white-space: nowrap;
 }
 table.tlania-standard-table > thead > tr > th a, .neo-module-content table.table > thead > tr > th a { color: #fff !important; }
+/* Inside a scroll container (the standard table card scrolls horizontally, F-035; the legacy neo/ember cards clip) a
+   sticky cell sticks to that container, so the page header offset only pushed the header down over the first row. */
+table.tlania-standard-table > thead > tr > th, tr.neo-table-title-row > td, tr.table_title_row > td { top: 0; }
 table.tlania-standard-table > tbody > tr > td, .neo-module-content table.table > tbody > tr > td,
 .neo-module-content td.table_data, .neo-module-content td.table_data_last_row, tr.neo-table-data-row > td {
   height: 52px; padding: 10px 16px !important; color: var(--tl-text); vertical-align: middle;
