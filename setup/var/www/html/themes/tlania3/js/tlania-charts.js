@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var PALETTE = ['#006847', '#D99A18', '#007F83', '#C65A32', '#CE1126', '#52616B', '#4E9F7B', '#9A6A0B'];
-  // Read the theme tokens so tlania3 (dark) gets its own text and grid colors.
+  // Se leen los tokens del tema para que tlania3 (modo oscuro) use sus propios colores de texto y de cuadrícula.
   var css = window.getComputedStyle(document.documentElement);
   function token(name, fallback) { var v = css.getPropertyValue(name).trim(); return v || fallback; }
   var DARK = document.documentElement.getAttribute('data-tl-mode') === 'dark';

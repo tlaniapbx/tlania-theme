@@ -19,9 +19,10 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — tlania3: contrast in black. Same theme, only tokens change.
-   Active when <html data-tl-mode="dark"> (set by the tlania3 templates). Contrast checked:
-   text 16.3:1, muted 8.7:1, faint 6.0:1, link 8.8:1, white on green fill 5.4:1, control borders 3.3:1, states ≥ 7:1. */
+/* TLANIA — tlania3: contraste en negro. Es el mismo tema y solo cambian los tokens.
+   Se activa cuando <html data-tl-mode="dark"> (lo establecen las plantillas de tlania3). Contrastes comprobados:
+   texto 16.3:1, texto atenuado 8.7:1, texto tenue 6.0:1, enlace 8.8:1, blanco sobre relleno verde 5.4:1,
+   bordes de controles 3.3:1 y estados ≥ 7:1. */
 html[data-tl-mode="dark"] {
   color-scheme: dark;
   --tl-primary: #007A52;
@@ -58,7 +59,7 @@ html[data-tl-mode="dark"] {
   --tl-shadow-lg: 0 12px 32px rgba(0, 0, 0, .6);
 }
 
-/* Bootstrap 3 defaults that are white regardless of tokens */
+/* Valores de Bootstrap 3 que son blancos sin importar los tokens */
 html[data-tl-mode="dark"] body { background: var(--tl-canvas); color: var(--tl-text); }
 html[data-tl-mode="dark"] .dropdown-menu, html[data-tl-mode="dark"] .modal-content, html[data-tl-mode="dark"] .popover,
 html[data-tl-mode="dark"] .panel, html[data-tl-mode="dark"] .well, html[data-tl-mode="dark"] .list-group-item,
@@ -75,7 +76,7 @@ html[data-tl-mode="dark"] .text-muted { color: var(--tl-text-muted); }
 html[data-tl-mode="dark"] ::-webkit-scrollbar { width: 10px; height: 10px; background: var(--tl-canvas); }
 html[data-tl-mode="dark"] ::-webkit-scrollbar-thumb { background: var(--tl-outline); border-radius: 10px; border: 2px solid var(--tl-canvas); }
 
-/* Generic module markup with white backgrounds or dark text set inline by old modules */
+/* Marcado genérico de módulos antiguos que fijan fondos blancos o texto oscuro en línea */
 html[data-tl-mode="dark"] .neo-module-content [bgcolor="#FFFFFF"], html[data-tl-mode="dark"] .neo-module-content [bgcolor="#ffffff"],
 html[data-tl-mode="dark"] .neo-module-content [style*="background-color: #fff"], html[data-tl-mode="dark"] .neo-module-content [style*="background:#fff"],
 html[data-tl-mode="dark"] .neo-module-content [style*="background-color:#FFFFFF"], html[data-tl-mode="dark"] .neo-module-content [style*="background: white"] {
@@ -87,13 +88,13 @@ html[data-tl-mode="dark"] .neo-module-content [style*="color: #333"], html[data-
   color: var(--tl-text) !important;
 }
 
-/* Brand: logos for dark backgrounds */
+/* Marca: logotipos para fondos oscuros */
 html[data-tl-mode="dark"] .tl-brand__full, html[data-tl-mode="dark"] .tl-login__logo { content: url(../images/tlania/logo/logo-horizontal-oscuro.svg); }
 html[data-tl-mode="dark"] .tl-user__initial { color: #fff; }
 html[data-tl-mode="dark"] .tl-login__alert img, html[data-tl-mode="dark"] .tl-avatarbtn { background: var(--tl-subtle); }
 
-/* Catalog icons are drawn for light backgrounds; a soft light chip keeps their contrast in the menu */
+/* Los iconos del catálogo están dibujados para fondos claros; una pastilla clara y suave conserva su contraste en el menú */
 html[data-tl-mode="dark"] .tl-nav__icon, html[data-tl-mode="dark"] .tl-pbx-icon { padding: 1px; background: #F6F8F7; border-radius: 6px; }
 
-/* Process status icons and other legacy GIF/PNG art from modules */
+/* Iconos de estado de procesos y otras imágenes GIF/PNG heredadas de los módulos */
 html[data-tl-mode="dark"] div.neo-applet-processes-row-icon img, html[data-tl-mode="dark"] .neo-applet-processes-row-menu img { filter: brightness(1.1); }

@@ -19,8 +19,9 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — app shell: sidebar, top bar, page header, content and footer.
-   Loaded after the shared tlania-shell.css; same selectors win by order, so rules here only restyle. */
+/* TLANIA — esqueleto de la aplicación: barra lateral, barra superior, encabezado de página, contenido y pie.
+   Se carga después de tlania-shell.css, que es común a todos los temas; con los mismos selectores gana el
+   orden de carga, así que las reglas de este archivo solo cambian la apariencia. */
 
 :root {
   --ts-sidebar-w: var(--tl-nav-w);
@@ -47,7 +48,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .tl-skip { position: absolute; left: 16px; top: -48px; z-index: 100; padding: 8px 14px; color: #fff !important; background: var(--tl-primary); border-radius: var(--tl-radius); }
 .tl-skip:focus { top: 12px; }
 
-/* ---------- Sidebar ---------- */
+/* ---------- Barra lateral ---------- */
 .page-container .sidebar-menu {
   position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
   background: var(--tl-surface); color: var(--tl-text); border-right: 1px solid var(--tl-outline);
@@ -74,7 +75,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .tl-nav__icon--sm { width: 16px; height: 16px; }
 .tl-nav__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Group headers: small green uppercase titles, like the reference */
+/* Encabezados de grupo: títulos pequeños en mayúsculas y color verde */
 .page-container .sidebar-menu #main-menu > li.tl-nav__group { margin-top: 6px; }
 .page-container .sidebar-menu #main-menu > li.tl-nav__group > a {
   min-height: 32px; padding: 6px 12px; gap: 10px;
@@ -89,7 +90,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .page-container .sidebar-menu #main-menu li ul > li ul > li > a { padding-left: 44px; font-size: var(--tl-fs-sm); font-weight: 400; min-height: 32px; }
 .page-container .sidebar-menu #main-menu li ul > li { margin: 1px 0; }
 
-/* Active module: green pill, white text and icon */
+/* Módulo activo: pastilla verde con texto e icono blancos */
 .page-container .sidebar-menu #main-menu > li > ul > li.active > a,
 .page-container .sidebar-menu #main-menu li ul > li > a[aria-current="page"] {
   color: #fff; background: var(--tl-primary); font-weight: 600;
@@ -107,7 +108,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .tl-nav__collapse:hover { background: var(--tl-subtle); }
 .tl-nav__collapse .fa { font-size: 16px; transition: transform var(--tl-speed); }
 
-/* Collapsed rail (72 px): icons only, submenus as flyout cards */
+/* Barra lateral colapsada (72 px): solo iconos; los submenús se muestran como tarjetas flotantes */
 .page-container.sidebar-collapsed .sidebar-menu .logo-env { padding: 0; justify-content: center; }
 .page-container.sidebar-collapsed .sidebar-menu .logo-env > div.logo { display: block; flex: none; }
 .page-container.sidebar-collapsed .tl-brand__full { display: none; }
@@ -126,7 +127,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .page-container.sidebar-collapsed .tl-nav__collapse .tl-nav__label { display: none; }
 .page-container.sidebar-collapsed .tl-nav__collapse .fa { transform: rotate(180deg); }
 
-/* ---------- Main column ---------- */
+/* ---------- Columna principal ---------- */
 .page-container .main-content { display: flex; flex-direction: column; min-height: 100vh; padding: 0; background: var(--tl-canvas); }
 
 .tl-topbar {
@@ -136,8 +137,8 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
   border-bottom: 1px solid var(--tl-outline);
 }
 .tl-topbar .sidebar-mobile-menu, .tl-topbar__mark { display: none; }
-/* Header friso: the Quetzalcóatl piece in the centre and greca bands stretched to fill the free width
-   (requested 2026-12-05: «la greca debería ser más amplia»). */
+/* Friso del encabezado: la pieza de Quetzalcóatl va al centro y las bandas de greca se estiran para ocupar
+   todo el ancho libre, de modo que la greca se vea amplia. */
 .tl-topbar__friso { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 0; height: 56px; margin-right: 16px; pointer-events: none; user-select: none; }
 .tl-friso__center { flex: none; height: 56px; width: auto; }
 .tl-friso__band {
@@ -194,7 +195,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .tl-user__initial { display: grid; place-items: center; width: 28px; height: 28px; font-weight: 700; font-size: 13px; color: #fff; background: var(--tl-primary); border-radius: 50%; }
 .tl-user__chip .fa { color: var(--tl-text-muted); }
 
-/* Dropdown menus of the top bar */
+/* Menús desplegables de la barra superior */
 .tl-menu.dropdown-menu {
   min-width: 240px; margin-top: 8px; padding: 6px; font-size: var(--tl-fs-body);
   border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-lg);
@@ -212,7 +213,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .tl-noti--warning > a > .fa { color: var(--tl-warning) !important; }
 .tl-noti--danger > a > .fa { color: var(--tl-danger) !important; }
 
-/* ---------- Page header ---------- */
+/* ---------- Encabezado de página ---------- */
 .tl-pagehead {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding: 28px 32px 20px;
@@ -225,12 +226,12 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .tl-pagehead__title { margin: 0; font-size: var(--tl-fs-h1); line-height: var(--tl-lh-h1); font-weight: 700; letter-spacing: -.015em; color: var(--tl-text); }
 .tl-pagehead__actions { display: flex; gap: 8px; }
 
-/* ---------- Content ---------- */
+/* ---------- Contenido ---------- */
 #neo-contentbox { flex: 1 0 auto; padding: 0 32px 32px; }
 #neo-contentbox-maincolumn { max-width: 1600px; }
 .neo-module-content { min-width: 0; }
 
-/* ---------- Footer ---------- */
+/* ---------- Pie de página ---------- */
 .tl-footer {
   position: relative; display: flex; align-items: center; min-height: var(--tl-footer-h);
   padding: 12px 32px 8px; margin-top: auto;
@@ -243,7 +244,7 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .tl-footer a { color: inherit !important; }
 .tl-footer a:hover { color: var(--tl-link) !important; }
 
-/* ---------- Right panel (TLANIA panels) ---------- */
+/* ---------- Panel derecho (paneles de TLANIA) ---------- */
 #chat.tl-rightpanel {
   top: 0; width: var(--tl-panel-w); background: var(--tl-surface); color: var(--tl-text);
   border-left: 1px solid var(--tl-outline); box-shadow: var(--tl-shadow-lg); z-index: 45;
@@ -255,10 +256,10 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 #chat .panel-title > a { color: var(--tl-text); font-weight: 600; }
 #chat .panel-body { color: var(--tl-text); }
 
-/* ---------- Scrim for the mobile drawer ---------- */
+/* ---------- Fondo atenuado del cajón móvil ---------- */
 .tl-scrim { display: none; }
 
-/* ---------- Responsive ---------- */
+/* ---------- Adaptación a pantallas pequeñas ---------- */
 @media (max-width: 1100px) {
   .tl-friso__band { display: none; }
   .tl-topbar__friso { justify-content: center; }

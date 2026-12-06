@@ -19,11 +19,11 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — legacy class map. Restyles the markup that the framework and the modules
-   emit (tlania-standard-table, neo-table-*, tabForm, .button, applets, Bootstrap modals, jQuery UI)
-   without touching module code. Tokens only. */
+/* TLANIA — mapa de clases heredadas. Cambia la apariencia del marcado que generan el framework y los
+   módulos (tlania-standard-table, neo-table-*, tabForm, .button, applets, modales de Bootstrap, jQuery UI)
+   sin modificar el código de los módulos. Solo usa tokens. */
 
-/* ---------- Base typography inside modules ---------- */
+/* ---------- Tipografía base dentro de los módulos ---------- */
 .neo-module-content, .neo-module-content td, .neo-module-content th,
 .neo-module-content input, .neo-module-content select, .neo-module-content textarea, .neo-module-content button {
   font-family: var(--tl-font); font-size: var(--tl-fs-body);
@@ -35,7 +35,7 @@
 .neo-module-content .required, .neo-module-content span.required { color: var(--tl-red); }
 .neo-module-content hr { border: 0; border-top: 1px solid var(--tl-outline); }
 
-/* ---------- Form controls ---------- */
+/* ---------- Controles de formulario ---------- */
 .neo-module-content input[type=text], .neo-module-content input[type=password], .neo-module-content input[type=email],
 .neo-module-content input[type=number], .neo-module-content input[type=search], .neo-module-content input[type=tel],
 .neo-module-content input[type=url], .neo-module-content input[type=date], .neo-module-content input:not([type]),
@@ -57,7 +57,7 @@
 .neo-module-content input[type=checkbox], .neo-module-content input[type=radio] { width: 16px; height: 16px; accent-color: var(--tl-primary); vertical-align: middle; }
 .neo-module-content label { font-weight: 500; }
 
-/* ---------- Buttons ---------- */
+/* ---------- Botones ---------- */
 .neo-module-content input.button, .neo-module-content button.button, .neo-module-content input[type=submit],
 .neo-module-content input[type=button], .neo-module-content input[type=reset], .neo-module-content .neo-table-toolbar-button,
 .neo-module-content button[type=submit], .neo-module-content .btn {
@@ -72,7 +72,7 @@
 .neo-module-content .neo-table-toolbar-button:hover, .neo-module-content button[type=submit]:hover, .neo-module-content .btn:hover {
   background: var(--tl-subtle) !important; border-color: var(--tl-control-border) !important;
 }
-/* Primary actions: save, apply, create */
+/* Acciones principales: guardar, aplicar y crear */
 .neo-module-content input[name=save], .neo-module-content input[name=apply], .neo-module-content input[name=Actualizar],
 .neo-module-content input[name=submit_apply_changes], .neo-module-content input[name=update], .neo-module-content input[name=save_new],
 .neo-module-content input[name=save_edit], .neo-module-content input[name=edit_save], .neo-module-content .x-neo-table-action .neo-table-toolbar-button,
@@ -84,7 +84,7 @@
   background: var(--tl-primary-hover) !important; border-color: var(--tl-primary-hover) !important;
 }
 .neo-module-content .x-neo-table-action .neo-table-toolbar-button .fa { color: #fff; }
-/* Destructive actions */
+/* Acciones destructivas */
 .neo-module-content input[name=delete], .neo-module-content button[name=delete], .neo-module-content input[name^=delete],
 .neo-module-content .btn-danger {
   color: var(--tl-danger) !important; background: var(--tl-surface) !important; border-color: var(--tl-danger-border) !important;
@@ -92,7 +92,7 @@
 .neo-module-content input[name=delete]:hover, .neo-module-content button[name=delete]:hover, .neo-module-content .btn-danger:hover { background: var(--tl-danger-bg) !important; }
 .neo-module-content input[name=cancel] { color: var(--tl-text-muted) !important; }
 
-/* ---------- Standard grid (_list.tpl): toolbar + table + paging ---------- */
+/* ---------- Tabla estándar (_list.tpl): barra de herramientas, tabla y paginación ---------- */
 form.tlania-standard-formgrid {
   margin: 0 0 24px !important; background: var(--tl-surface); border: 1px solid var(--tl-outline);
   border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm); overflow: hidden;
@@ -152,7 +152,7 @@ table.tlania-standard-table > tbody > tr:has(input:checked) > td { background: v
 table.tlania-standard-table td a { font-weight: 500; }
 .neo-module-content table.table-bordered { border: 0; }
 
-/* ---------- tabForm and generic layout tables (settings forms) ---------- */
+/* ---------- tabForm y tablas de maquetación genéricas (formularios de configuración) ---------- */
 .neo-module-content table.tabForm {
   width: 100% !important; margin: 0 0 20px; border: 1px solid var(--tl-outline) !important; border-collapse: separate; border-spacing: 0;
   background: var(--tl-surface); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm); overflow: hidden;
@@ -172,7 +172,7 @@ table.tlania-standard-table td a { font-weight: 500; }
 }
 .neo-module-content table.filterForm td { padding: 8px 12px; border: 0; }
 
-/* ---------- Dashboard applets ---------- */
+/* ---------- Applets del tablero ---------- */
 .appletwindow {
   margin: 0 0 20px; overflow: hidden; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
   border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm);
@@ -197,7 +197,7 @@ table.tlania-standard-table td a { font-weight: 500; }
 .appletwindow .appletrefresh .fa { color: var(--tl-text-muted) !important; }
 @media (max-width: 1000px) { #applet_grid, #applet_grid > tbody, #applet_grid > tbody > tr, #applet_grid td.appletcolumn { display: block; width: 100% !important; margin: 0; padding: 0 !important; } }
 
-/* ---------- Bootstrap modals and panels ---------- */
+/* ---------- Modales y paneles de Bootstrap ---------- */
 .modal-content { border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-lg); font-family: var(--tl-font); }
 .modal-header { display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--tl-outline); }
 .modal-header .modal-title { order: 0; flex: 1; margin: 0; font-size: 18px; font-weight: 700; color: var(--tl-text); }
@@ -211,7 +211,7 @@ table.tlania-standard-table td a { font-weight: 500; }
 .neo-module-content .nav-tabs > li > a { color: var(--tl-text-muted); border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-weight: 500; }
 .neo-module-content .nav-tabs > li.active > a, .neo-module-content .nav-tabs > li.active > a:hover { color: var(--tl-link); border: 0; border-bottom: 2px solid var(--tl-primary); background: none; }
 
-/* Framework popup (neo-modal-tlania-popup, shown by showPopupElastix in libs/js/base.js) */
+/* Ventana emergente del framework (neo-modal-tlania-popup, que muestra showPopupElastix en libs/js/base.js) */
 .neo-modal-tlania-popup-blockmask { position: absolute; top: 0; left: 0; z-index: 10100; display: none; }
 .neo-modal-tlania-popup-box { position: fixed; top: 50%; left: 45%; z-index: 10200; display: none; width: 440px; height: 150px; padding: 56px 24px 20px; overflow: auto; }
 .neo-modal-tlania-popup-title { position: absolute; top: 0; left: 0; right: 0; text-align: left; }
@@ -223,12 +223,12 @@ table.tlania-standard-table td a { font-weight: 500; }
 .neo-modal-tlania-popup-title { padding: 16px 20px !important; font-size: 18px !important; font-weight: 700; color: var(--tl-text) !important; background: var(--tl-surface) !important; border-bottom: 1px solid var(--tl-outline); }
 .neo-modal-tlania-popup-blockmask { background: var(--tl-overlay) !important; opacity: 1 !important; }
 
-/* ---------- Sticky note ---------- */
+/* ---------- Nota adhesiva ---------- */
 #neo-sticky-note { font-family: var(--tl-font); background: var(--tl-sticky-bg) !important; border: 1px solid var(--tl-warning-border) !important; border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-lg) !important; color: var(--tl-text); }
 #neo-sticky-note textarea { border: 1px solid var(--tl-warning-border); border-radius: var(--tl-radius); font-family: var(--tl-font); }
 #neo-submit-button { height: 32px; padding: 0 12px; color: #fff; background: var(--tl-primary); border: 0; border-radius: var(--tl-radius); font-weight: 600; cursor: pointer; }
 
-/* ---------- jQuery UI (the framework loads ui-lightness; recolor it) ---------- */
+/* ---------- jQuery UI (el framework carga el tema ui-lightness; aquí se recolorea) ---------- */
 .ui-widget { font-family: var(--tl-font) !important; font-size: var(--tl-fs-body) !important; }
 .ui-widget-content { color: var(--tl-text); background: var(--tl-surface) !important; border-color: var(--tl-outline) !important; }
 .ui-widget-header { color: var(--tl-text) !important; background: var(--tl-subtle) !important; border-color: var(--tl-outline) !important; font-weight: 600; }
@@ -267,7 +267,7 @@ table.tlania-standard-table td a { font-weight: 500; }
 .ui-buttonset .ui-button, .radio_buttonset_elx .ui-button { margin-right: -1px !important; }
 .ui-progressbar .ui-progressbar-value { background: var(--tl-primary) !important; border: 0 !important; }
 
-/* ---------- Responsive tables ---------- */
+/* ---------- Tablas adaptables ---------- */
 @media (max-width: 767px) {
   form.tlania-standard-formgrid { overflow-x: auto; }
   table.tlania-standard-table > thead > tr > th { position: static; }

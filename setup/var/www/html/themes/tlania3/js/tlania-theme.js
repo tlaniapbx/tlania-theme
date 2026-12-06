@@ -8,7 +8,8 @@
  * - Recuerda si el menú lateral está contraído (localStorage).
  * - Una tabla estándar sin filas muestra el estado vacío con Tania.
  */
-// Theme folder (…/themes/<name>/), from this script's own URL.
+// Carpeta del tema (…/themes/<nombre>/), calculada a partir de la URL de este mismo script; así el tema
+// funciona con cualquier nombre de carpeta o ruta de instalación.
 var THEME_ROOT = new URL('../', document.currentScript.src).href;
 
 (function () {
@@ -22,7 +23,8 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
 
   document.addEventListener('click', function (e) {
     if (e.target.closest('.sidebar-collapse-icon')) {
-      // tlania-shell.js already toggled the class in its own handler; persist the result.
+      // tlania-shell.js ya alternó la clase en su propio manejador; aquí solo se guarda el resultado para
+      // recordar el estado del menú en la siguiente visita.
       setTimeout(function () {
         try { localStorage.setItem(KEY, container.classList.contains('sidebar-collapsed') ? '1' : '0'); } catch (err) {}
       }, 0);
@@ -41,12 +43,13 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
     if (e.key === 'Escape') { container.classList.remove('tl-nav-open'); }
   });
 
-  // Empty state for standard grids with no data rows. Images resolve from this script's folder (installable anywhere).
+  // Estado vacío para las tablas estándar sin filas de datos. Las imágenes se resuelven a partir de la carpeta
+  // de este script, de modo que el tema puede instalarse en cualquier ruta.
   var imgDir = new URL('images/tlania/', THEME_ROOT).href;
   Array.prototype.forEach.call(document.querySelectorAll('table.tlania-standard-table'), function (table) {
     var body = table.tBodies[0];
     if (!body) { return; }
-    // Grids that already print a single "no records" row: keep its text and add Tania above it.
+    // Si la tabla ya imprime una sola fila de «ningún registro», se conserva su texto y se agrega a Tania encima.
     if (body.rows.length === 1 && body.rows[0].cells.length === 1 && body.rows[0].cells[0].colSpan > 1) {
       var only = body.rows[0].cells[0];
       var text = only.textContent.trim();
@@ -70,7 +73,7 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
  */
 (function () {
   'use strict';
-  // Paths are relative to this script, so the theme works under any folder name or install path.
+  // Las rutas son relativas a este script, por lo que el tema funciona con cualquier nombre de carpeta o ruta de instalación.
   var base = new URL('css/', THEME_ROOT).href;
   var themeFolder = THEME_ROOT.replace(/\/$/, '').split('/').pop();
 
@@ -83,7 +86,7 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
   }
 
   var imgBase = new URL('images/tlania/', THEME_ROOT).href;
-  // Catalog icon for each PBX section (config.php?display=<id>); sections not listed keep no icon.
+  // Icono del catálogo para cada sección de la PBX (config.php?display=<id>); las secciones que no aparecen aquí se quedan sin icono.
   var ICONS = {
     extensions: 'extensiones', extensionsettings: 'extensiones', bulkextensions: 'extensiones', printextensions: 'extensiones', customextens: 'extensiones',
     trunks: 'troncales', trunkbalance: 'troncales', dahdi: 'troncales', dahdichandids: 'troncales',
@@ -102,7 +105,7 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
   };
 
   function brand(doc) {
-    // tania3 brand mark → TLANIA emblem; footer logo → horizontal logo.
+    // Sustituye la marca de tania3 por el emblema de TLANIA y el logotipo del pie de página por el logotipo horizontal.
     var mark = doc.getElementById('MENU_BRAND_IMAGE_TANGO_LEFT');
     if (mark && mark.dataset.tl !== '1') { mark.src = imgBase + 'logo/emblema.svg'; mark.alt = 'TLANIA PBX'; mark.dataset.tl = '1'; mark.style.height = '36px'; mark.style.maxHeight = '36px'; }
     var foot = doc.getElementById('footer_logo1');
@@ -148,7 +151,8 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
   function watch(frame) {
     frame.addEventListener('load', function () { skin(frame); });
     skin(frame);
-    // The frame's own scripts may add stylesheets after load (Unpoly navigation); re-check on DOM changes.
+    // Los scripts propios del marco pueden agregar hojas de estilo después de que cargue (navegación con Unpoly),
+    // así que se vuelve a aplicar el tema cada vez que cambia el <head>.
     frame.addEventListener('load', function () {
       var doc = adminDoc(frame);
       if (!doc || !window.MutationObserver) { return; }
