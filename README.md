@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/images/tlania-logo.webp" alt="Logotipo oficial de Tlania: Tania junto al emblema de la T, la pirámide y la serpiente emplumada" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-horizontal-fondo-oscuro-640.png">
+    <img src="docs/images/logo-horizontal-640.png" alt="Logotipo de Tlania PBX: emblema de la T con greca y el nombre TLANIA PBX" width="420">
+  </picture>
 </p>
 
 <h1 align="center">Temas web de Tlania</h1>
@@ -16,7 +19,7 @@
 > bienvenidos.
 
 <p align="center">
-  <img src="docs/images/cenefa-greca-escalonada-01.webp" alt="" width="820">
+  <img src="docs/images/greca_escalonada_piramide.png" alt="" width="820">
 </p>
 
 ## ¿Qué es?
@@ -101,6 +104,15 @@ seguridad, correo, sistema y más), el motor de telefonía, las voces de Tania y
 completa con su instalador y su manual ([tlania-distro](https://github.com/tlaniapbx/tlania-distro)).
 
 **Para desarrolladores:** la guía para contribuir está en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Sobre este repositorio
+
+Contiene los dos temas en `setup/var/www/html/themes/` (`tlania` y `tlania3`), las pruebas en `tests/`,
+la documentación legal en `docs/legal/` y el empaquetado en `debian/`. Produce un único paquete de
+Debian, `tlania-theme`, que instala los dos temas. Las pruebas de `tests/` se ejecutan con
+`bash tests/<nombre>_test.sh` desde la raíz del repositorio; la integración continua
+(`.github/ci/deb13.sh`) además construye el paquete en un contenedor `debian:13` y lo instala. Reporte
+los problemas en los [Issues](https://github.com/tlaniapbx/tlania-theme/issues) de este repositorio.
 
 ## Licencia
 

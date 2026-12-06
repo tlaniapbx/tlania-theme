@@ -95,11 +95,12 @@ precedence = "closest"
 SPDX-FileCopyrightText = ["Issabel Foundation and contributors", "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"]
 SPDX-License-Identifier = "GPL-2.0-or-later"
 
-# media: logo and art of the README have no documented license or author
+# medios: el logotipo y la cenefa del README no tienen licencia ni autoría documentadas
 [[annotations]]
 path = [
-  "docs/images/cenefa-greca-escalonada-01.webp",
-  "docs/images/tlania-logo.webp",
+  "docs/images/greca_escalonada_piramide.png",
+  "docs/images/logo-horizontal-640.png",
+  "docs/images/logo-horizontal-fondo-oscuro-640.png",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "NOASSERTION"
