@@ -160,8 +160,10 @@ table.dataTable.no-footer { border-bottom: 1px solid var(--tl-outline) !importan
 .onoff-switch-knob { box-shadow: var(--tl-shadow-sm) !important; }
 
 /* ---------- Complemento de selección de archivos (backup_restore) ---------- */
+/* SIS-039: jquery-filestyle.css del módulo se carga después del tema con el mismo selector y su display: inline-block
+   dejaba el texto «Subir» pegado arriba de la caja de 36 px; display y align-items llevan !important. */
 div.jfilestyle label {
-  display: inline-flex; align-items: center; height: 36px; padding: 0 14px !important; font: 600 var(--tl-fs-body) var(--tl-font) !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center; height: 36px; padding: 0 14px !important; font: 600 var(--tl-fs-body) var(--tl-font) !important;
   color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important;
 }
 div.jfilestyle label:hover { background: var(--tl-subtle) !important; border-color: var(--tl-control-border) !important; }

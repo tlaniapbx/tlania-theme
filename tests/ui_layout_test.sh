@@ -9,6 +9,8 @@
 # de su selector exacto, en los dos temas:
 #   - F-035 / AGE-009: la tarjeta de la tabla estándar (form.tlania-standard-formgrid) desplaza en horizontal
 #     una tabla más ancha que ella en lugar de recortarla.
+#   - SIS-039: el botón «Subir» de Respaldar/Restaurar (etiqueta de jquery-filestyle) centra su texto; la hoja del
+#     complemento se carga después del tema con la misma especificidad y su display: inline-block ganaba.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -56,6 +58,15 @@ for t in tlania tlania3; do
         '! printf "%s" "$grid" | grep -Eq "overflow:[[:space:]]*hidden"'
     check "$t: F-035 the standard table card keeps its border and rounded corners" \
         'printf "%s" "$grid" | grep -q "border-radius: var(--tl-radius-lg)" && printf "%s" "$grid" | grep -q "border: 1px solid var(--tl-outline)"'
+
+    # SIS-039
+    label=$(rule "$css/tlania-modules.css" 'div.jfilestyle label')
+    check "$t: SIS-039 the file button label keeps display: inline-flex over the plugin stylesheet" \
+        'printf "%s" "$label" | grep -Eq "display:[[:space:]]*inline-flex[[:space:]]*!important"'
+    check "$t: SIS-039 the file button label centers its text vertically over the plugin stylesheet" \
+        'printf "%s" "$label" | grep -Eq "align-items:[[:space:]]*center[[:space:]]*!important"'
+    check "$t: SIS-039 the file button label keeps the 36 px height of the toolbar buttons" \
+        'printf "%s" "$label" | grep -Eq "height:[[:space:]]*36px"'
 done
 
 finish
