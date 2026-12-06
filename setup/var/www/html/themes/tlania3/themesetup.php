@@ -9,16 +9,15 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-only
  *
- * Tema tlania (México Claro).
- * tlania3: variante con contraste en negro (motivos oscuros). Carpeta independiente: aplique cada corrección también en temas/tlania.
- * (images/tlania/iconos/compact/<slug>.svg), la ruta de navegación, los accesos directos
+ * Tema tlania3 (México Claro con contraste en negro; es el mismo diseño que tlania). Asigna a cada entrada
+ * del menú un icono del catálogo (images/tlania/iconos/compact/<slug>.svg), la ruta de navegación, los accesos directos
  * y las notificaciones. Solo se carga un tema por petición.
  */
 
 function themeSetup(&$smarty, $selectedMenu, $pdbACL, $pACL, $idUser)
 {
     $arrMainMenu = $smarty->get_template_vars('arrMainMenu');
-    // The folder name, so the same file serves tlania and tlania3.
+    // Se usa el nombre de la carpeta del tema para que este mismo archivo sirva a tlania y a tlania3.
     $iconBase = $smarty->get_template_vars('WEBPATH').'themes/'.basename(__DIR__).'/images/tlania/iconos/compact/';
 
     foreach ($arrMainMenu as $idMenu => $menu) {

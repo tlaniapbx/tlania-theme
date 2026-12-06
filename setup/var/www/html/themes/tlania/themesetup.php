@@ -17,7 +17,7 @@
 function themeSetup(&$smarty, $selectedMenu, $pdbACL, $pACL, $idUser)
 {
     $arrMainMenu = $smarty->get_template_vars('arrMainMenu');
-    // The folder name, so the same file serves tlania and tlania3.
+    // Se usa el nombre de la carpeta del tema para que este mismo archivo sirva a tlania y a tlania3.
     $iconBase = $smarty->get_template_vars('WEBPATH').'themes/'.basename(__DIR__).'/images/tlania/iconos/compact/';
 
     foreach ($arrMainMenu as $idMenu => $menu) {

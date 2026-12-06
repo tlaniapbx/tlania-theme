@@ -21,7 +21,7 @@ function iframeURLChange(iframe, callback) {
 }
 
 // La imagen del indicador de carga se resuelve respecto a este script (portable: cualquier host, IP o ruta de instalación).
-// Tema tlania: Tania «pensando» (mapa de la mascota: carga → pensando).
+// Tema tlania: el indicador de carga es la imagen de Tania «pensando».
 var TANIA_SPINNER = (function () {
     var s = document.currentScript;
     return new URL('../images/tlania/tania/avatares/pensando.webp', s.src).href;

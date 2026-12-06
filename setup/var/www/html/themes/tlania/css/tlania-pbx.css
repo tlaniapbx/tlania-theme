@@ -19,9 +19,9 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — skin for the PBX administration (/admin/, Bulma based) shown inside pbxadmin's iframe.
-   Injected by js/tlania-theme.js, which also disables the tania3 sheets that admin/views/header.php links.
-   Every rule is scoped to html.tl-pbx so it only applies to the injected frame. Tokens only. */
+/* TLANIA — apariencia de la administración de la PBX (/admin/, basada en Bulma) que se muestra dentro del marco de pbxadmin.
+   La inyecta js/tlania-theme.js, que además desactiva las hojas de tania3 que enlaza admin/views/header.php.
+   Todas las reglas están limitadas a html.tl-pbx, así que solo afectan al marco donde se inyecta. Solo usa tokens. */
 
 html.tl-pbx, html.tl-pbx body { font-family: var(--tl-font); font-size: var(--tl-fs-body); color: var(--tl-text); background: var(--tl-canvas); -webkit-font-smoothing: antialiased; }
 html.tl-pbx.has-navbar-fixed-top { padding-top: 56px; }
@@ -34,7 +34,7 @@ html.tl-pbx h4 { font-size: 15px; font-weight: 600; }
 html.tl-pbx hr { background: var(--tl-outline); height: 1px; }
 html.tl-pbx code, html.tl-pbx pre, html.tl-pbx tt { font-family: var(--tl-mono); }
 
-/* ---------- Top navigation (Bulma navbar.is-dark) ---------- */
+/* ---------- Navegación superior (navbar.is-dark de Bulma) ---------- */
 html.tl-pbx nav.navbar, html.tl-pbx nav.navbar.is-dark {
   min-height: 56px; background: var(--tl-surface) !important; border-bottom: 1px solid var(--tl-outline); box-shadow: none !important;
 }
@@ -53,7 +53,7 @@ html.tl-pbx .navbar-dropdown a.navbar-item:hover { color: var(--tl-text) !import
 html.tl-pbx .navbar-dropdown .navbar-divider { background: var(--tl-outline); }
 html.tl-pbx #menusearch { height: 36px; color: var(--tl-text); background: var(--tl-surface); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius); box-shadow: none; }
 
-/* ---------- Form controls ---------- */
+/* ---------- Controles de formulario ---------- */
 html.tl-pbx .input, html.tl-pbx .textarea, html.tl-pbx input[type=text], html.tl-pbx input[type=password], html.tl-pbx input[type=number],
 html.tl-pbx input[type=email], html.tl-pbx input:not([type]), html.tl-pbx textarea, html.tl-pbx select, html.tl-pbx .select select {
   font-family: var(--tl-font); color: var(--tl-text) !important; background-color: var(--tl-surface) !important;
@@ -74,7 +74,7 @@ html.tl-pbx .switch[type=checkbox] + label::before { background: var(--tl-outlin
 html.tl-pbx .switch[type=checkbox]:checked + label::before { background: var(--tl-primary) !important; }
 html.tl-pbx .file-cta { color: var(--tl-text); background: var(--tl-subtle); border-color: var(--tl-outline); }
 
-/* radiotoggle / jQuery UI buttonsets used for yes/no options */
+/* radiotoggle y grupos de botones de jQuery UI que se usan en las opciones de sí o no */
 html.tl-pbx .radioset label, html.tl-pbx .radiotoggle label, html.tl-pbx .ui-button {
   color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; font-weight: 500;
 }
@@ -87,7 +87,7 @@ html.tl-pbx .ui-dialog { border-radius: var(--tl-radius-lg) !important; box-shad
 html.tl-pbx .ui-dialog .ui-dialog-titlebar { color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 0 !important; border-bottom: 1px solid var(--tl-outline) !important; border-radius: 0 !important; }
 html.tl-pbx .ui-widget-overlay { background: var(--tl-overlay) !important; opacity: 1 !important; }
 
-/* ---------- Boxes (dashboard and sections) ---------- */
+/* ---------- Cuadros (tablero y secciones) ---------- */
 html.tl-pbx h3.ui-widget-header, html.tl-pbx .ui-widget-header {
   margin: 0 0 12px; padding: 12px 16px !important; font-size: var(--tl-fs-title) !important; font-weight: 700; text-align: left;
   color: var(--tl-text) !important; background: var(--tl-surface) !important; background-image: none !important;
@@ -107,7 +107,7 @@ html.tl-pbx .graphwarn { background: var(--tl-gold) !important; opacity: .35; }
 html.tl-pbx .grapherror { background: var(--tl-red) !important; opacity: .3; }
 html.tl-pbx .notification { border-radius: var(--tl-radius); }
 
-/* ---------- Tables ---------- */
+/* ---------- Tablas ---------- */
 html.tl-pbx .table, html.tl-pbx table.alt_table { color: var(--tl-text); background: var(--tl-surface); }
 html.tl-pbx .table thead th, html.tl-pbx .table thead td, html.tl-pbx table.alt_table thead th {
   font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
@@ -120,7 +120,7 @@ html.tl-pbx .table.is-hoverable tbody tr:not(.is-selected):hover, html.tl-pbx .t
 html.tl-pbx .table tr.is-selected { color: var(--tl-text); background: var(--tl-primary-soft) !important; }
 html.tl-pbx .bootstrap-table .fixed-table-container, html.tl-pbx .fixed-table-container { border-color: var(--tl-outline) !important; border-radius: var(--tl-radius-lg); overflow: hidden; }
 
-/* ---------- Buttons ---------- */
+/* ---------- Botones ---------- */
 html.tl-pbx .button {
   font-family: var(--tl-font); font-weight: 600; color: var(--tl-text); background: var(--tl-surface);
   border: 1px solid var(--tl-outline); border-radius: var(--tl-radius) !important; box-shadow: none !important;
@@ -138,7 +138,7 @@ html.tl-pbx .button.is-danger.is-light { color: var(--tl-danger) !important; bac
 html.tl-pbx .button.is-warning { color: var(--tl-text) !important; background: var(--tl-gold) !important; border-color: var(--tl-gold) !important; }
 html.tl-pbx #button_reload { color: #fff !important; background: var(--tl-red) !important; border-color: var(--tl-red) !important; }
 
-/* ---------- Right navigation list (rnav) ---------- */
+/* ---------- Lista de navegación derecha (rnav) ---------- */
 html.tl-pbx .rnav { background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-sm); }
 html.tl-pbx .rnav a { color: var(--tl-text) !important; border-radius: var(--tl-radius); }
 html.tl-pbx .rnav a:hover { color: var(--tl-text) !important; background: var(--tl-subtle) !important; }
@@ -146,7 +146,7 @@ html.tl-pbx .rnav li, html.tl-pbx .secondRnav { border-color: var(--tl-subtle) !
 html.tl-pbx .rnav .current, html.tl-pbx .rnav .current a, html.tl-pbx .rnav li.current > a { color: #fff !important; background: var(--tl-primary) !important; }
 html.tl-pbx .rnav a#rnavadd { color: #fff !important; }
 
-/* ---------- Tabs, chosen, misc ---------- */
+/* ---------- Pestañas, chosen y otros ---------- */
 html.tl-pbx .tabs ul { border-bottom-color: var(--tl-outline); }
 html.tl-pbx .tabs a { color: var(--tl-text-muted); border-bottom-color: transparent; font-weight: 500; }
 html.tl-pbx .tabs li.is-active a { color: var(--tl-link); border-bottom-color: var(--tl-primary); }
@@ -163,7 +163,7 @@ html.tl-pbx .chosen-container .chosen-results li.highlighted { color: #fff; back
 html.tl-pbx .chosen-container-multi .chosen-choices li.search-choice { color: var(--tl-link); background: var(--tl-primary-soft) !important; background-image: none !important; border-color: var(--tl-success-border) !important; border-radius: var(--tl-radius-pill) !important; box-shadow: none !important; }
 html.tl-pbx .is-hidden { display: none !important; }
 
-/* ---------- Footer ---------- */
+/* ---------- Pie de página ---------- */
 html.tl-pbx #footer { color: var(--tl-text-muted) !important; background: var(--tl-surface) !important; border-top: 1px solid var(--tl-outline); }
 html.tl-pbx #footer a { color: var(--tl-text-muted) !important; }
 html.tl-pbx #footer a:hover { color: var(--tl-link) !important; }
@@ -175,12 +175,12 @@ html.tl-pbx .swal2-styled.swal2-cancel { color: var(--tl-text) !important; backg
 html.tl-pbx .swal2-icon.swal2-success { border-color: var(--tl-success) !important; color: var(--tl-success) !important; }
 html.tl-pbx ::selection { color: #fff; background: var(--tl-primary); }
 
-/* Catalog icons added to the PBX menu entries by tlania-theme.js */
+/* Iconos del catálogo que tlania-theme.js agrega a las entradas del menú de la PBX */
 html.tl-pbx .navbar-dropdown a.navbar-item { display: flex; align-items: center; gap: 10px; }
 html.tl-pbx .tl-pbx-icon { flex: none; width: 18px; height: 18px; }
 html.tl-pbx .navbar-brand .navbar-item img { max-height: 36px; }
 
-/* System status values (Aceptar / Error) */
+/* Valores del estado del sistema (Aceptar y Error) */
 html.tl-pbx .datavalue.graphok, html.tl-pbx .datavalue.graphok a { color: var(--tl-success) !important; }
 html.tl-pbx .datavalue.graphok, html.tl-pbx .datavalue.grapherror, html.tl-pbx .datavalue.graphwarn { background: transparent !important; opacity: 1 !important; font-weight: 600; }
 html.tl-pbx .datavalue.grapherror, html.tl-pbx .datavalue.grapherror a { color: var(--tl-danger) !important; }

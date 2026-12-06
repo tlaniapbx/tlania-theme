@@ -19,7 +19,7 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — login screen. */
+/* TLANIA — pantalla de inicio de sesión. */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body.tl-login {

@@ -19,10 +19,10 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — module-specific skins: dashboard applets, charts containers, DataTables, Chosen,
-   bootstrap-select, toastr and jsvectormap. Restyles module markup from the theme only. */
+/* TLANIA — apariencia de módulos concretos: applets del tablero, contenedores de gráficas, DataTables, Chosen,
+   bootstrap-select, toastr y jsvectormap. Cambia el aspecto del marcado de los módulos solo desde el tema. */
 
-/* ---------- Dashboard: system resources and hard drives ---------- */
+/* ---------- Tablero: recursos del sistema y discos duros ---------- */
 .neo-divisor { border-bottom: 1px solid var(--tl-outline) !important; }
 .appletwindow_content [style*="border-bottom:1px solid #222"] { border-bottom-color: var(--tl-outline) !important; }
 .appletwindow_content svg text { font-family: var(--tl-font) !important; }
@@ -38,7 +38,7 @@ div.neo-applet-hd-innerbox-top { width: auto !important; padding: 8px 12px !impo
 div.neo-applet-hd-innerbox-bottom { width: auto !important; padding: 8px 12px !important; height: auto !important; border-top: 1px solid var(--tl-outline) !important; line-height: 1.6; }
 div.neo-applet-hd-report-row { border-bottom: 1px solid var(--tl-subtle) !important; }
 
-/* ---------- Dashboard: service status rows ---------- */
+/* ---------- Tablero: filas de estado de los servicios ---------- */
 div.neo-applet-processes-row {
   display: flex; align-items: center; height: 44px !important; margin-bottom: 8px !important;
   background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important;
@@ -70,8 +70,8 @@ div.neo-applet-processes-menu {
 }
 .neo-module-content input.neo_applet_process:hover { background: var(--tl-subtle) !important; }
 
-/* ---------- Dashboard: performance graph (Flot) and activity ---------- */
-/* The applet sets 442 px inline; a percentage width is 0 while the applet is still hidden and Flot refuses to draw. */
+/* ---------- Tablero: gráfica de rendimiento (Flot) y actividad ---------- */
+/* El applet fija 442 px en línea: un ancho en porcentaje vale 0 mientras el applet sigue oculto y Flot se niega a dibujar. */
 #dashboard-applet-performancegraph { max-width: 100%; margin: 0 auto; }
 .flot-text, .flot-tick-label, .tickLabel { font-family: var(--tl-font) !important; color: var(--tl-text-muted) !important; font-variant: normal !important; }
 .legend > div { background: var(--tl-surface) !important; opacity: .92 !important; border-radius: var(--tl-radius); }
@@ -83,7 +83,7 @@ div.neo-applet-processes-menu {
 .neo-applet-news-row { padding: 8px 0; border-bottom: 1px solid var(--tl-subtle); }
 .neo-applet-news-row a { font-weight: 500; }
 
-/* ---------- Chart.js containers ---------- */
+/* ---------- Contenedores de Chart.js ---------- */
 .chart-container { position: relative; padding: 16px; margin: 0 0 20px; background: var(--tl-surface); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm); }
 .neo-module-content canvas { max-width: 100%; }
 
@@ -111,7 +111,7 @@ table.dataTable thead .sorting_desc::after { content: " ▼"; font-size: 9px; }
 table.dataTable.no-footer { border-bottom: 1px solid var(--tl-outline) !important; }
 .dt-buttons .dt-button, .dt-buttons .btn { margin-right: 6px; }
 
-/* ---------- Chosen and bootstrap-select ---------- */
+/* ---------- Chosen y bootstrap-select ---------- */
 .chosen-container { font-family: var(--tl-font); font-size: var(--tl-fs-body); }
 .chosen-container-single .chosen-single, .chosen-container-multi .chosen-choices {
   min-height: 36px; padding: 4px 10px; background: var(--tl-surface) !important; background-image: none !important;
@@ -137,7 +137,7 @@ table.dataTable.no-footer { border-bottom: 1px solid var(--tl-outline) !importan
 .jvm-tooltip { font-family: var(--tl-font) !important; background: var(--tl-text) !important; border-radius: var(--tl-radius) !important; box-shadow: var(--tl-shadow-lg); }
 .jvm-zoom-btn { color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-sm) !important; }
 
-/* ---------- Generic module helpers ---------- */
+/* ---------- Ayudas genéricas para módulos ---------- */
 .neo-module-content .progress { height: 10px; background: var(--tl-subtle); border-radius: var(--tl-radius-pill); box-shadow: none; }
 .neo-module-content .progress-bar { background: var(--tl-primary); box-shadow: none; }
 .neo-module-content .label-success, .neo-module-content .badge-success { background: var(--tl-success); }
@@ -152,14 +152,14 @@ table.dataTable.no-footer { border-bottom: 1px solid var(--tl-outline) !importan
 .neo-module-content .alert { border-radius: var(--tl-radius); }
 .neo-module-content font[color] { color: inherit; }
 
-/* ---------- On/off switch (betachannel, festival, antispam, remote_smtp, sec_*) ---------- */
+/* ---------- Interruptor de encendido y apagado (betachannel, festival, antispam, remote_smtp, sec_*) ---------- */
 .onoff-switch-track { border-color: var(--tl-outline) !important; background: var(--tl-outline) !important; font-family: var(--tl-font); }
 .onoff-switch-input:checked + .onoff-switch-track { background: var(--tl-primary) !important; border-color: var(--tl-primary) !important; }
 .onoff-switch-input:focus-visible + .onoff-switch-track { outline: 2px solid var(--tl-focus) !important; }
 .onoff-switch-off { color: var(--tl-text-muted) !important; }
 .onoff-switch-knob { box-shadow: var(--tl-shadow-sm) !important; }
 
-/* ---------- File input plugin (backup_restore) ---------- */
+/* ---------- Complemento de selección de archivos (backup_restore) ---------- */
 div.jfilestyle label {
   display: inline-flex; align-items: center; height: 36px; padding: 0 14px !important; font: 600 var(--tl-fs-body) var(--tl-font) !important;
   color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important;
@@ -168,13 +168,13 @@ div.jfilestyle label:hover { background: var(--tl-subtle) !important; border-col
 div.jfilestyle input { background: var(--tl-subtle) !important; border-color: var(--tl-outline) !important; }
 div.jfilestyle .count-jfilestyle { background: var(--tl-primary) !important; }
 
-/* ---------- Empty grid row ("Ningún registro…") decorated by tlania-theme.js ---------- */
+/* ---------- Fila vacía de tabla («Ningún registro…») que decora tlania-theme.js ---------- */
 td.tl-empty-cell { padding: 0 !important; background: var(--tl-surface) !important; }
 
-/* ---------- Fieldset legends (betachannel, sec_advanced_settings, …) ---------- */
+/* ---------- Leyendas de fieldset (betachannel, sec_advanced_settings, …) ---------- */
 .neo-module-content legend { color: var(--tl-text) !important; border-bottom-color: var(--tl-outline) !important; font: 600 var(--tl-fs-h3, 16px) var(--tl-font); }
 
-/* ---------- Operator panel (control_panel) ---------- */
+/* ---------- Panel del operador (control_panel) ---------- */
 .neo-module-content .containerAll { background: var(--tl-canvas) !important; color: var(--tl-text); }
 .neo-module-content .Registered, .neo-module-content .NotRegistered {
   background: var(--tl-surface) !important; border-color: var(--tl-outline) !important; color: var(--tl-text) !important; border-radius: var(--tl-radius);
@@ -184,13 +184,13 @@ td.tl-empty-cell { padding: 0 !important; background: var(--tl-surface) !importa
   background: var(--tl-success-bg) !important; border-color: var(--tl-success-border) !important; color: var(--tl-text) !important;
 }
 
-/* ---------- Endpoint configurator ---------- */
+/* ---------- Configurador de endpoints ---------- */
 #endpointConfigApplication { background: var(--tl-surface) !important; color: var(--tl-text); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); }
 #endpointConfigApplication .neo-endpointconfig-header-row, #endpointConfigApplication #footer, #endpointConfigApplication .neo-endpointconfig-submenu {
   background: var(--tl-subtle) !important; border-color: var(--tl-outline) !important; color: var(--tl-text) !important;
 }
 
-/* ---------- Contrast pass (axe color-contrast, both themes) ---------- */
+/* ---------- Ajustes de contraste (regla color-contrast de axe, en ambos temas) ---------- */
 .neo-module-content li.pbxpanel > dt { background: var(--tl-subtle) !important; color: var(--tl-text) !important; border-bottom: 1px solid var(--tl-outline); }
 .neo-module-content li.pbxpanel > dt * { color: inherit; }
 .neo-module-content li.pbxpanel span[data-ember-action] { color: var(--tl-link) !important; }
@@ -200,9 +200,9 @@ td.tl-empty-cell { padding: 0 !important; background: var(--tl-surface) !importa
 .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
 .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover { color: var(--tl-text-muted) !important; opacity: 1 !important; }
 .fc-button[class*="disabled"], .fc-button:disabled { color: var(--tl-text-muted) !important; opacity: 1 !important; }
-.neo-module-content #log_view .red, .neo-module-content pre .red { color: #FF7A7A !important; } /* 6:1 on the log's navy */
-/* Old modules print black text without a class; in tlania3 it must follow the theme text color.
-   :where() keeps the specificity low so a module's own colored classes still win. */
+.neo-module-content #log_view .red, .neo-module-content pre .red { color: #FF7A7A !important; } /* contraste de 6:1 sobre el azul marino del registro */
+/* Los módulos antiguos imprimen texto negro sin clase; en tlania3 debe seguir el color de texto del tema.
+   :where() mantiene baja la especificidad para que las clases de color propias de cada módulo sigan ganando. */
 :where(html[data-tl-mode="dark"]) .neo-module-content td, :where(html[data-tl-mode="dark"]) .neo-module-content b,
 :where(html[data-tl-mode="dark"]) .neo-module-content th { color: var(--tl-text); }
 .neo-module-content h3[style*="990033"], .neo-module-content h3 font[color="#990033"] { color: var(--tl-danger) !important; }

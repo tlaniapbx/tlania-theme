@@ -19,7 +19,7 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — help frames (help/frameLeft.php, frameRight.php), injected by _common/help.tpl. */
+/* TLANIA — marcos de la ayuda (help/frameLeft.php y frameRight.php); los inyecta _common/help.tpl. */
 html, body { margin: 0; font: 400 var(--tl-fs-body)/1.6 var(--tl-font); color: var(--tl-text); background: var(--tl-surface); }
 body { padding: 20px 24px; }
 a { color: var(--tl-link); text-decoration: none; }

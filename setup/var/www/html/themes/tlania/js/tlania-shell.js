@@ -32,7 +32,7 @@
 (function () {
   'use strict';
 
-  var SPEED = 180;  // ms, keep in sync with --ts-speed in tlania-shell.css
+  var SPEED = 180;  // milisegundos; debe coincidir con --ts-speed de tlania-shell.css
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function container() { return document.querySelector('.page-container'); }
@@ -47,7 +47,7 @@
     li.classList.add('opened');
     if (!ul || reduceMotion || isCollapsed()) { return; }
     ul.style.maxHeight = '0px';
-    var h = ul.scrollHeight;                     // display:block now that the entry is opened
+    var h = ul.scrollHeight;                     // la entrada ya está abierta (display:block), así que scrollHeight es su altura real
     requestAnimationFrame(function () { ul.style.maxHeight = h + 'px'; });
     setTimeout(function () { ul.style.maxHeight = ''; }, SPEED + 20);
   }
@@ -65,7 +65,7 @@
       var ul = childList(li);
       if (ul && ul.children.length) { li.classList.add('has-sub'); }
     });
-    // an active entry opens its ancestors
+    // Una entrada activa abre todas las entradas que la contienen, para que el menú muestre dónde está el usuario.
     Array.prototype.forEach.call(menu.querySelectorAll('li.active'), function (li) {
       for (var p = li.parentNode; p && p !== menu; p = p.parentNode) {
         if (p.tagName === 'LI') { p.classList.add('active', 'opened'); }
@@ -78,7 +78,7 @@
       if (!li.classList.contains('has-sub') || isCollapsed()) { return; }
       e.preventDefault();
       if (li.classList.contains('opened')) { closeSub(li); return; }
-      // one open entry per level
+      // Solo se mantiene abierta una entrada por nivel: se cierran las hermanas que estuvieran abiertas.
       Array.prototype.forEach.call(li.parentNode.children, function (sib) {
         if (sib !== li && sib.classList.contains('opened')) { closeSub(sib); }
       });
@@ -126,9 +126,10 @@
     if ($ && $.fn.tooltip) { $('[data-toggle="tooltip"]').tooltip(); }
     if ($ && $.fn.popover) { $('[data-toggle="popover"]').popover(); }
 
-    // Bootstrap dialogs: .neo-module-content keeps a transform and a size container, so it is the containing block
-    // of position:fixed descendants and a stacking context. A dialog opened inside it sat under the backdrop that
-    // Bootstrap appends to <body> (it looked dim and every click hit the backdrop). Move the dialog to <body>.
+    // Diálogos de Bootstrap: .neo-module-content conserva una transformación y es un contenedor de tamaño, por lo
+    // que es el bloque contenedor de los descendientes con position:fixed y crea un contexto de apilamiento.
+    // Un diálogo abierto dentro de él quedaba debajo del fondo oscuro que Bootstrap agrega a <body>: se veía
+    // atenuado y cada clic caía en ese fondo. Por eso el diálogo se mueve a <body> antes de mostrarse.
     if ($) {
       $(document).on('show.bs.modal', '.modal', function () {
         if (this.parentNode !== document.body) { $(this).appendTo(document.body); }

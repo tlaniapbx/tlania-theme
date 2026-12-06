@@ -19,7 +19,7 @@
  * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-/* TLANIA — theme components (tl-*): buttons, cards, alerts, badges, empty state. Tokens only. */
+/* TLANIA — componentes del tema (tl-*): botones, tarjetas, alertas, insignias y estado vacío. Solo usan tokens de color y medidas. */
 
 .tl-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -61,10 +61,10 @@
 .tl-badge--danger  { color: var(--tl-danger);  background: var(--tl-danger-bg);  border-color: var(--tl-danger-border); }
 .tl-badge--neutral { color: var(--tl-neutral); background: var(--tl-neutral-bg); border-color: var(--tl-neutral-border); }
 
-/* Empty table state with Tania (added by tlania-theme.js) */
+/* Estado vacío de una tabla con Tania (lo agrega tlania-theme.js) */
 .tl-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 16px; text-align: center; color: var(--tl-text-muted); }
 .tl-empty img { width: 120px; height: auto; }
 .tl-empty strong { color: var(--tl-text); font-size: 15px; }
 
-/* Popup pages (popup.tpl) */
+/* Páginas emergentes (popup.tpl) */
 body.tl-popup { margin: 0; padding: 24px; font: 400 var(--tl-fs-body)/var(--tl-lh-body) var(--tl-font); color: var(--tl-text); background: var(--tl-canvas); }
