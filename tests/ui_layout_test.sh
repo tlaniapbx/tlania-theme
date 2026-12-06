@@ -1,0 +1,61 @@
+#!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+# shellcheck disable=SC2016  # check() evalúa el texto de su condición más tarde, con eval (ahí se leen las variables)
+# Reglas de acomodo de los temas tlania y tlania3 que reparan fallas del registro de la interfaz
+# (tlania-docs, docs/manual/ui/fallas). Cada regla se busca en el bloque de nivel superior (fuera de @media)
+# de su selector exacto, en los dos temas:
+#   - F-035 / AGE-009: la tarjeta de la tabla estándar (form.tlania-standard-formgrid) desplaza en horizontal
+#     una tabla más ancha que ella en lugar de recortarla.
+# Requiere: bash, perl, awk, grep.
+set -u
+top=$(cd "$(dirname "$0")/.." && pwd)
+THEMES=$top/setup/var/www/html/themes
+pass=0; fail=0
+ok()  { pass=$((pass + 1)); echo "PASS: $*"; }
+bad() { fail=$((fail + 1)); echo "FAIL: $*"; }
+check() { if eval "$2" >/dev/null 2>&1; then ok "$1"; else bad "$1"; fi; }
+finish() { echo "tests: pass=$pass fail=$fail"; [ "$fail" -eq 0 ]; exit $?; }
+
+# Declaraciones del bloque de nivel superior cuyo selector es exactamente $2 en el archivo $1.
+rule() {
+    perl -0pe 's|/\*.*?\*/||gs' "$1" | awk -v want="$2" '
+        { line = $0 }
+        {
+            n = length(line)
+            for (i = 1; i <= n; i++) {
+                c = substr(line, i, 1)
+                if (c == "{") {
+                    if (depth == 0) { sel = buf; gsub(/^[ \t\r\n]+|[ \t\r\n]+$/, "", sel); inblock = (sel == want); body = "" }
+                    else if (inblock) body = body c
+                    depth++; buf = ""; continue
+                }
+                if (c == "}") {
+                    depth--
+                    if (depth == 0) { if (inblock) print body; inblock = 0; buf = ""; continue }
+                    if (inblock) body = body c
+                    continue
+                }
+                if (depth == 0) buf = buf c; else if (inblock) body = body c
+            }
+            if (depth == 0) buf = buf "\n"; else if (inblock) body = body "\n"
+        }'
+}
+
+for t in tlania tlania3; do
+    css=$THEMES/$t/css
+    [ -d "$css" ] || { bad "$t/css exists"; continue; }
+
+    # F-035 / AGE-009
+    grid=$(rule "$css/tlania-legacy.css" 'form.tlania-standard-formgrid')
+    check "$t: F-035 the standard table card scrolls horizontally (overflow-x: auto)" \
+        'printf "%s" "$grid" | grep -Eq "overflow-x:[[:space:]]*auto"'
+    check "$t: F-035 the standard table card no longer clips its table (no overflow: hidden)" \
+        '! printf "%s" "$grid" | grep -Eq "overflow:[[:space:]]*hidden"'
+    check "$t: F-035 the standard table card keeps its border and rounded corners" \
+        'printf "%s" "$grid" | grep -q "border-radius: var(--tl-radius-lg)" && printf "%s" "$grid" | grep -q "border: 1px solid var(--tl-outline)"'
+done
+
+finish
