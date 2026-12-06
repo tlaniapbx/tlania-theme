@@ -14,6 +14,10 @@
 #   - SIS-040: el applet del Panel de control (.appletwindow) crece con su contenido; el módulo dashboard le fija
 #     300 px de alto y saca el contenido del flujo (position: absolute), y el tema lo recorta (overflow: hidden),
 #     así que el botón «Obtener reporte de directorios» de Discos Duros quedaba fuera de la tarjeta.
+#   - F-039: en la administración de la PBX la opción marcada de un grupo de opciones (.radiotoggle de
+#     gui_radio, .radioset; por ejemplo «Detectar Fax» No / Sí / Legado) se distingue de las demás. El tema pinta
+#     todas las etiquetas con !important y solo marcaba .ui-state-active, que no existe porque /admin/ no carga
+#     jQuery UI; así anulaba el input:checked + label de mainstyle.css.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -82,6 +86,17 @@ for t in tlania tlania3; do
         'printf "%s" "$content" | grep -Eq "position:[[:space:]]*relative[[:space:]]*!important" && printf "%s" "$content" | grep -Eq "top:[[:space:]]*auto[[:space:]]*!important"'
     check "$t: SIS-040 the applet content takes the card width instead of the module's 462 px" \
         'printf "%s" "$content" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important"'
+
+    # F-039
+    pbx=$css/tlania-pbx.css
+    checked=$(rule "$pbx" 'html.tl-pbx .radiotoggle input:checked + label, html.tl-pbx .radioset input:checked + label')
+    check "$t: F-039 the checked option of a radio group gets the primary background over the label rule" \
+        'printf "%s" "$checked" | grep -Eq "background:[[:space:]]*var\(--tl-primary\)[[:space:]]*!important"'
+    check "$t: F-039 the checked option of a radio group gets white text and the primary border" \
+        'printf "%s" "$checked" | grep -Eq "color:[[:space:]]*#fff[[:space:]]*!important" && printf "%s" "$checked" | grep -Eq "border-color:[[:space:]]*var\(--tl-primary\)[[:space:]]*!important"'
+    unchecked=$(rule "$pbx" 'html.tl-pbx .radioset label, html.tl-pbx .radiotoggle label, html.tl-pbx .ui-button')
+    check "$t: F-039 the other options of a radio group keep the surface background" \
+        'printf "%s" "$unchecked" | grep -Eq "background:[[:space:]]*var\(--tl-surface\)[[:space:]]*!important"'
 done
 
 finish
