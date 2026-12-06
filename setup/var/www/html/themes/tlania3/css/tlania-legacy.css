@@ -175,8 +175,14 @@ table.tlania-standard-table td a { font-weight: 500; }
 .neo-module-content table.filterForm td { padding: 8px 12px; border: 0; }
 
 /* ---------- Applets del tablero ---------- */
+/* SIS-040: el módulo dashboard (1_style.css, cargado después del tema) fija .appletwindow a 300 px de alto y saca
+   .appletwindow_content del flujo (position: absolute, top: 32px, width: 462px); con overflow: hidden el contenido
+   más alto quedaba recortado («Obtener reporte de directorios», el indicador Swap) y el más ancho también. El
+   contenido vuelve al flujo bajo la barra de título (sigue como bloque contenedor de lo que el applet posiciona
+   dentro) y la tarjeta crece con él. */
+.appletwindow > .appletwindow_content { position: relative !important; top: auto !important; left: auto !important; width: auto !important; }
 .appletwindow {
-  margin: 0 0 20px; overflow: hidden; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
+  height: auto !important; min-height: 300px; margin: 0 0 20px; overflow: hidden; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
   border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm);
 }
 .appletwindow_topbar {

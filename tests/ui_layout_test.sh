@@ -3,7 +3,7 @@
 #
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# shellcheck disable=SC2016  # check() evalúa el texto de su condición más tarde, con eval (ahí se leen las variables)
+# shellcheck disable=SC2016,SC2034  # check() evalúa el texto de su condición más tarde, con eval (ahí se leen las variables)
 # Reglas de acomodo de los temas tlania y tlania3 que reparan fallas del registro de la interfaz
 # (tlania-docs, docs/manual/ui/fallas). Cada regla se busca en el bloque de nivel superior (fuera de @media)
 # de su selector exacto, en los dos temas:
@@ -11,6 +11,9 @@
 #     una tabla más ancha que ella en lugar de recortarla.
 #   - SIS-039: el botón «Subir» de Respaldar/Restaurar (etiqueta de jquery-filestyle) centra su texto; la hoja del
 #     complemento se carga después del tema con la misma especificidad y su display: inline-block ganaba.
+#   - SIS-040: el applet del Panel de control (.appletwindow) crece con su contenido; el módulo dashboard le fija
+#     300 px de alto y saca el contenido del flujo (position: absolute), y el tema lo recorta (overflow: hidden),
+#     así que el botón «Obtener reporte de directorios» de Discos Duros quedaba fuera de la tarjeta.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -67,6 +70,18 @@ for t in tlania tlania3; do
         'printf "%s" "$label" | grep -Eq "align-items:[[:space:]]*center[[:space:]]*!important"'
     check "$t: SIS-039 the file button label keeps the 36 px height of the toolbar buttons" \
         'printf "%s" "$label" | grep -Eq "height:[[:space:]]*36px"'
+
+    # SIS-040
+    applet=$(rule "$css/tlania-legacy.css" '.appletwindow')
+    check "$t: SIS-040 the dashboard applet grows with its content over the module's fixed 300 px (height: auto !important)" \
+        'printf "%s" "$applet" | grep -Eq "height:[[:space:]]*auto[[:space:]]*!important"'
+    check "$t: SIS-040 the dashboard applet keeps 300 px as its minimum height" \
+        'printf "%s" "$applet" | grep -Eq "min-height:[[:space:]]*300px"'
+    content=$(rule "$css/tlania-legacy.css" '.appletwindow > .appletwindow_content')
+    check "$t: SIS-040 the applet content is back in the flow (position: relative !important, top: auto !important)" \
+        'printf "%s" "$content" | grep -Eq "position:[[:space:]]*relative[[:space:]]*!important" && printf "%s" "$content" | grep -Eq "top:[[:space:]]*auto[[:space:]]*!important"'
+    check "$t: SIS-040 the applet content takes the card width instead of the module's 462 px" \
+        'printf "%s" "$content" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important"'
 done
 
 finish
