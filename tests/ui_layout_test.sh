@@ -1,0 +1,87 @@
+#!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+# shellcheck disable=SC2016,SC2034  # check() evalúa el texto de su condición más tarde, con eval (ahí se leen las variables)
+# Reglas de acomodo de los temas tlania y tlania3 que reparan fallas del registro de la interfaz
+# (tlania-docs, docs/manual/ui/fallas). Cada regla se busca en el bloque de nivel superior (fuera de @media)
+# de su selector exacto, en los dos temas:
+#   - F-035 / AGE-009: la tarjeta de la tabla estándar (form.tlania-standard-formgrid) desplaza en horizontal
+#     una tabla más ancha que ella en lugar de recortarla.
+#   - SIS-039: el botón «Subir» de Respaldar/Restaurar (etiqueta de jquery-filestyle) centra su texto; la hoja del
+#     complemento se carga después del tema con la misma especificidad y su display: inline-block ganaba.
+#   - SIS-040: el applet del Panel de control (.appletwindow) crece con su contenido; el módulo dashboard le fija
+#     300 px de alto y saca el contenido del flujo (position: absolute), y el tema lo recorta (overflow: hidden),
+#     así que el botón «Obtener reporte de directorios» de Discos Duros quedaba fuera de la tarjeta.
+# Requiere: bash, perl, awk, grep.
+set -u
+top=$(cd "$(dirname "$0")/.." && pwd)
+THEMES=$top/setup/var/www/html/themes
+pass=0; fail=0
+ok()  { pass=$((pass + 1)); echo "PASS: $*"; }
+bad() { fail=$((fail + 1)); echo "FAIL: $*"; }
+check() { if eval "$2" >/dev/null 2>&1; then ok "$1"; else bad "$1"; fi; }
+finish() { echo "tests: pass=$pass fail=$fail"; [ "$fail" -eq 0 ]; exit $?; }
+
+# Declaraciones del bloque de nivel superior cuyo selector es exactamente $2 en el archivo $1.
+rule() {
+    perl -0pe 's|/\*.*?\*/||gs' "$1" | awk -v want="$2" '
+        { line = $0 }
+        {
+            n = length(line)
+            for (i = 1; i <= n; i++) {
+                c = substr(line, i, 1)
+                if (c == "{") {
+                    if (depth == 0) { sel = buf; gsub(/^[ \t\r\n]+|[ \t\r\n]+$/, "", sel); inblock = (sel == want); body = "" }
+                    else if (inblock) body = body c
+                    depth++; buf = ""; continue
+                }
+                if (c == "}") {
+                    depth--
+                    if (depth == 0) { if (inblock) print body; inblock = 0; buf = ""; continue }
+                    if (inblock) body = body c
+                    continue
+                }
+                if (depth == 0) buf = buf c; else if (inblock) body = body c
+            }
+            if (depth == 0) buf = buf "\n"; else if (inblock) body = body "\n"
+        }'
+}
+
+for t in tlania tlania3; do
+    css=$THEMES/$t/css
+    [ -d "$css" ] || { bad "$t/css exists"; continue; }
+
+    # F-035 / AGE-009
+    grid=$(rule "$css/tlania-legacy.css" 'form.tlania-standard-formgrid')
+    check "$t: F-035 the standard table card scrolls horizontally (overflow-x: auto)" \
+        'printf "%s" "$grid" | grep -Eq "overflow-x:[[:space:]]*auto"'
+    check "$t: F-035 the standard table card no longer clips its table (no overflow: hidden)" \
+        '! printf "%s" "$grid" | grep -Eq "overflow:[[:space:]]*hidden"'
+    check "$t: F-035 the standard table card keeps its border and rounded corners" \
+        'printf "%s" "$grid" | grep -q "border-radius: var(--tl-radius-lg)" && printf "%s" "$grid" | grep -q "border: 1px solid var(--tl-outline)"'
+
+    # SIS-039
+    label=$(rule "$css/tlania-modules.css" 'div.jfilestyle label')
+    check "$t: SIS-039 the file button label keeps display: inline-flex over the plugin stylesheet" \
+        'printf "%s" "$label" | grep -Eq "display:[[:space:]]*inline-flex[[:space:]]*!important"'
+    check "$t: SIS-039 the file button label centers its text vertically over the plugin stylesheet" \
+        'printf "%s" "$label" | grep -Eq "align-items:[[:space:]]*center[[:space:]]*!important"'
+    check "$t: SIS-039 the file button label keeps the 36 px height of the toolbar buttons" \
+        'printf "%s" "$label" | grep -Eq "height:[[:space:]]*36px"'
+
+    # SIS-040
+    applet=$(rule "$css/tlania-legacy.css" '.appletwindow')
+    check "$t: SIS-040 the dashboard applet grows with its content over the module's fixed 300 px (height: auto !important)" \
+        'printf "%s" "$applet" | grep -Eq "height:[[:space:]]*auto[[:space:]]*!important"'
+    check "$t: SIS-040 the dashboard applet keeps 300 px as its minimum height" \
+        'printf "%s" "$applet" | grep -Eq "min-height:[[:space:]]*300px"'
+    content=$(rule "$css/tlania-legacy.css" '.appletwindow > .appletwindow_content')
+    check "$t: SIS-040 the applet content is back in the flow (position: relative !important, top: auto !important)" \
+        'printf "%s" "$content" | grep -Eq "position:[[:space:]]*relative[[:space:]]*!important" && printf "%s" "$content" | grep -Eq "top:[[:space:]]*auto[[:space:]]*!important"'
+    check "$t: SIS-040 the applet content takes the card width instead of the module's 462 px" \
+        'printf "%s" "$content" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important"'
+done
+
+finish

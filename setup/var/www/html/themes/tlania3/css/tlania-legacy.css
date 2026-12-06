@@ -93,9 +93,11 @@
 .neo-module-content input[name=cancel] { color: var(--tl-text-muted) !important; }
 
 /* ---------- Tabla estándar (_list.tpl): barra de herramientas, tabla y paginación ---------- */
+/* F-035: una tabla más ancha que la tarjeta (muchas columnas o encabezados largos) se desplaza en horizontal
+   dentro de ella; antes overflow: hidden la recortaba y las últimas columnas no se veían. */
 form.tlania-standard-formgrid {
   margin: 0 0 24px !important; background: var(--tl-surface); border: 1px solid var(--tl-outline);
-  border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm); overflow: hidden;
+  border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm); overflow-x: auto;
 }
 .neo-table-header-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 64px; padding: 12px 16px;
@@ -173,8 +175,14 @@ table.tlania-standard-table td a { font-weight: 500; }
 .neo-module-content table.filterForm td { padding: 8px 12px; border: 0; }
 
 /* ---------- Applets del tablero ---------- */
+/* SIS-040: el módulo dashboard (1_style.css, cargado después del tema) fija .appletwindow a 300 px de alto y saca
+   .appletwindow_content del flujo (position: absolute, top: 32px, width: 462px); con overflow: hidden el contenido
+   más alto quedaba recortado («Obtener reporte de directorios», el indicador Swap) y el más ancho también. El
+   contenido vuelve al flujo bajo la barra de título (sigue como bloque contenedor de lo que el applet posiciona
+   dentro) y la tarjeta crece con él. */
+.appletwindow > .appletwindow_content { position: relative !important; top: auto !important; left: auto !important; width: auto !important; }
 .appletwindow {
-  margin: 0 0 20px; overflow: hidden; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
+  height: auto !important; min-height: 300px; margin: 0 0 20px; overflow: hidden; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
   border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm);
 }
 .appletwindow_topbar {
@@ -269,7 +277,6 @@ table.tlania-standard-table td a { font-weight: 500; }
 
 /* ---------- Tablas adaptables ---------- */
 @media (max-width: 767px) {
-  form.tlania-standard-formgrid { overflow-x: auto; }
   table.tlania-standard-table > thead > tr > th { position: static; }
   .neo-module-content table.tabForm td { display: block; width: auto !important; padding: 8px 16px; border: 0; }
   .neo-module-content table.tabForm td:first-child { padding-top: 14px; }
