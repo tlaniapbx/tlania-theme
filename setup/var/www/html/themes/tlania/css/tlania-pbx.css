@@ -104,6 +104,9 @@ html.tl-pbx .infobox, html.tl-pbx .statusbox, html.tl-pbx .box, html.tl-pbx .car
   overflow: hidden; color: var(--tl-text); background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
   border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-sm) !important;
 }
+/* PBA-049: la salida de texto de Información sobre Asterisk (white-space: pre) se desplaza en horizontal en
+   lugar de quedar recortada por la regla de las tarjetas; así se ve la columna del estado de los registros. */
+html.tl-pbx .box.is-family-monospace { overflow-x: auto; }
 html.tl-pbx .databox { color: var(--tl-text); border-color: var(--tl-subtle) !important; }
 html.tl-pbx .dataname, html.tl-pbx .datavalue { color: var(--tl-text) !important; }
 html.tl-pbx .bargraph { background: var(--tl-primary-soft) !important; }
