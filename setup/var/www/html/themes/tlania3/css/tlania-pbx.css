@@ -81,6 +81,11 @@ html.tl-pbx .radioset label, html.tl-pbx .radiotoggle label, html.tl-pbx .ui-but
 html.tl-pbx label.ui-state-active, html.tl-pbx .ui-state-active, html.tl-pbx .ui-button.ui-state-active {
   color: #fff !important; background: var(--tl-primary) !important; border-color: var(--tl-primary) !important;
 }
+/* la opción marcada: /admin/ no carga jQuery UI, así que no hay .ui-state-active y la regla anterior de las etiquetas
+   (con !important) anulaba el input:checked + label de mainstyle.css (F-039) */
+html.tl-pbx .radiotoggle input:checked + label, html.tl-pbx .radioset input:checked + label {
+  color: #fff !important; background: var(--tl-primary) !important; border-color: var(--tl-primary) !important;
+}
 html.tl-pbx .ui-widget { font-family: var(--tl-font) !important; }
 html.tl-pbx .ui-widget-content { color: var(--tl-text); background: var(--tl-surface) !important; border-color: var(--tl-outline) !important; }
 html.tl-pbx .ui-dialog { border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-lg); padding: 0 !important; overflow: hidden; }
