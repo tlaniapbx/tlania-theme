@@ -18,6 +18,9 @@
 #     gui_radio, .radioset; por ejemplo «Detectar Fax» No / Sí / Legado) se distingue de las demás. El tema pinta
 #     todas las etiquetas con !important y solo marcaba .ui-state-active, que no existe porque /admin/ no carga
 #     jQuery UI; así anulaba el input:checked + label de mainstyle.css.
+#   - PBA-049: la salida de texto de Información sobre Asterisk (Registros, Peers, Canales…; div.box
+#     is-family-monospace con white-space: pre) se desplaza en horizontal dentro de su tarjeta. La regla general
+#     de las tarjetas (.box, overflow: hidden) la recortaba y no se veía la columna del estado del registro.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -97,6 +100,11 @@ for t in tlania tlania3; do
     unchecked=$(rule "$pbx" 'html.tl-pbx .radioset label, html.tl-pbx .radiotoggle label, html.tl-pbx .ui-button')
     check "$t: F-039 the other options of a radio group keep the surface background" \
         'printf "%s" "$unchecked" | grep -Eq "background:[[:space:]]*var\(--tl-surface\)[[:space:]]*!important"'
+
+    # PBA-049
+    mono=$(rule "$pbx" 'html.tl-pbx .box.is-family-monospace')
+    check "$t: PBA-049 the Asterisk info text output scrolls horizontally (overflow-x: auto)" \
+        'printf "%s" "$mono" | grep -Eq "overflow-x:[[:space:]]*auto"'
 done
 
 finish
