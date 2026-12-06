@@ -1,0 +1,145 @@
+# Construye los paquetes .deb en Debian 13 y ejecuta las pruebas del repositorio (.github/ci/deb13.sh).
+# Es el mismo archivo en todos los repositorios de componentes de Tlania.
+#
+# Las pruebas que leen un repositorio hermano (../tlania-framework, ../tlania-email_admin, ../tlania-system,
+# ../tlania-config_helpers) lo obtienen mediante una llave de despliegue de solo lectura guardada en los secretos
+# TLANIA_FRAMEWORK_DEPLOY_KEY, TLANIA_EMAIL_ADMIN_DEPLOY_KEY,
+# TLANIA_CONFIG_HELPERS_DEPLOY_KEY, TLANIA_SYSTEM_DEPLOY_KEY, TLANIA_TLANIAPBX_DEPLOY_KEY,
+# TLANIA_PBX_DEPLOY_KEY, TLANIA_REPORTS_DEPLOY_KEY y TLANIA_AGENDA_DEPLOY_KEY (solo se necesitan
+# mientras los repositorios sean privados). El repositorio hermano se obtiene junto a este, como en
+# el espacio de trabajo, desde la rama con el mismo nombre que la de esta ejecución cuando existe allí;
+# de lo contrario, desde main.
+name: Deb13 build and tests
+
+on:
+  push:
+    branches: [main, debian13]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    branches: [main, debian13]
+  workflow_dispatch:
+
+# los trabajos solo leen el repositorio (los clones de los repositorios hermanos usan sus propias llaves de despliegue)
+permissions:
+  contents: read
+
+concurrency:
+  group: deb13-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deb13:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:13
+      # algunas pruebas aíslan verificaciones exclusivas de root con unshare (espacios de nombres de usuario y de montaje),
+      # lo cual el perfil seccomp predeterminado del contenedor rechaza
+      options: --privileged
+    timeout-minutes: 150
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      FRAMEWORK_KEY: ${{ secrets.TLANIA_FRAMEWORK_DEPLOY_KEY }}
+      EMAIL_ADMIN_KEY: ${{ secrets.TLANIA_EMAIL_ADMIN_DEPLOY_KEY }}
+      CONFIG_HELPERS_KEY: ${{ secrets.TLANIA_CONFIG_HELPERS_DEPLOY_KEY }}
+      SYSTEM_KEY: ${{ secrets.TLANIA_SYSTEM_DEPLOY_KEY }}
+      TLANIAPBX_KEY: ${{ secrets.TLANIA_TLANIAPBX_DEPLOY_KEY }}
+      PBX_KEY: ${{ secrets.TLANIA_PBX_DEPLOY_KEY }}
+      REPORTS_KEY: ${{ secrets.TLANIA_REPORTS_DEPLOY_KEY }}
+      AGENDA_KEY: ${{ secrets.TLANIA_AGENDA_DEPLOY_KEY }}
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      # sin git en la imagen, checkout descarga un tarball sin .git y las pruebas
+      # que listan archivos con git ls-files no encuentran nada; ca-certificates es solo una
+      # recomendación (Recommends) de git, y sin él falla la descarga por HTTPS ("SSL CA cert")
+      - run: |
+          apt-get -qq update
+          apt-get -y -qq install --no-install-recommends ca-certificates git openssh-client
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: ${{ github.event.repository.name }}
+      - name: Sibling repositories (same branch, else main)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sibling() { # <repo> <llave>
+            local repo=$1 key=$2 dir
+            [ "$repo" = "${{ github.event.repository.name }}" ] && return 0
+            if [ -n "$key" ]; then
+              dir=$(mktemp -d); printf '%s\n' "$key" > "$dir/k"; chmod 600 "$dir/k"
+              export GIT_SSH_COMMAND="ssh -i $dir/k -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+              url="git@github.com:tlaniapbx/$repo.git"
+            else
+              url="https://github.com/tlaniapbx/$repo.git"   # repositorios públicos
+            fi
+            if git ls-remote --exit-code --heads "$url" "$BRANCH" >/dev/null 2>&1; then ref=$BRANCH; else ref=main; fi
+            git clone -q --depth 1 -b "$ref" "$url" "$repo" || { echo "::warning::$repo not available"; return 0; }
+            echo "$repo from $ref"
+          }
+          sibling tlania-framework "$FRAMEWORK_KEY"
+          sibling tlania-email_admin "$EMAIL_ADMIN_KEY"
+          # la capa de plataforma: las pruebas de cada repositorio la cargan desde ../tlania-config_helpers
+          sibling tlania-config_helpers "$CONFIG_HELPERS_KEY"
+          # backupengine: las pruebas de migración de tlania-framework (tlania-import) lo cargan
+          sibling tlania-system "$SYSTEM_KEY"
+          # los paquetes de módulos dependen (Depends) de tlaniapbx, tlania-pbx y tlania-reports: un repositorio que
+          # los lista en .github/ci/siblings los construye e instala primero
+          sibling tlaniaPBX "$TLANIAPBX_KEY"
+          sibling tlania-pbx "$PBX_KEY"
+          sibling tlania-reports "$REPORTS_KEY"
+          # tlania-endpointconfig2 depende (Depends) de tlania-agenda (su prueba de ciclo de vida lo instala)
+          sibling tlania-agenda "$AGENDA_KEY"
+          # los paquetes que este flujo de trabajo no construye (tlania-asterisk, tlania-asterisk-odbc, de los
+          # que depende tlaniapbx) son paquetes vacíos de sustitución listados en .github/ci/standins
+      - name: Build .deb packages and run tests
+        working-directory: ${{ github.event.repository.name }}
+        run: bash .github/ci/deb13.sh
+      # la entrada del lanzamiento (tlania-distro .github/workflows/release.yml, repo/collect.sh): los
+      # paquetes .deb, el paquete fuente (.dsc + tarballs) y SHA256SUMS de todos ellos,
+      # en una sola carpeta (sin ci-out/siblings/)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: success()
+        with:
+          name: debs-${{ github.event.repository.name }}-${{ github.sha }}
+          path: |
+            ${{ github.event.repository.name }}/ci-out/*.deb
+            ${{ github.event.repository.name }}/ci-out/*.udeb
+            ${{ github.event.repository.name }}/ci-out/*.dsc
+            ${{ github.event.repository.name }}/ci-out/*.tar.*
+            ${{ github.event.repository.name }}/ci-out/*.diff.gz
+            ${{ github.event.repository.name }}/ci-out/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+      # en caso de falla: solo la bitácora de construcción, el reporte de lintian y la salida de las
+      # pruebas que fallaron (el espacio para artefactos es reducido)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: deb13-logs
+          path: |
+            ${{ github.event.repository.name }}/ci-out/
+            !${{ github.event.repository.name }}/ci-out/*.deb
+            !${{ github.event.repository.name }}/ci-out/*.udeb
+            !${{ github.event.repository.name }}/ci-out/*.dsc
+            !${{ github.event.repository.name }}/ci-out/*.tar.*
+            !${{ github.event.repository.name }}/ci-out/*.diff.gz
+            !${{ github.event.repository.name }}/ci-out/siblings/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (whole history, reviewed allowlist in .gitleaks.toml)
+        shell: bash
+        run: |
+          set -euo pipefail
+          V=8.30.1
+          curl -sSLO "https://github.com/gitleaks/gitleaks/releases/download/v$V/gitleaks_${V}_linux_x64.tar.gz"
+          curl -sSLO "https://github.com/gitleaks/gitleaks/releases/download/v$V/gitleaks_${V}_checksums.txt"
+          grep "gitleaks_${V}_linux_x64.tar.gz" "gitleaks_${V}_checksums.txt" | sha256sum -c -
+          tar -xzf "gitleaks_${V}_linux_x64.tar.gz" gitleaks
+          ./gitleaks git . --config .gitleaks.toml --redact --no-banner

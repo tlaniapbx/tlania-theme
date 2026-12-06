@@ -1,0 +1,13 @@
+# Tlania es una aplicación web cuya raíz de documentos es /var/www/html por diseño: el framework
+# carga los temas desde /var/www/html/themes/<tema>, igual que los temas de tlania-framework.
+dir-or-file-in-var-www [var/www/*]
+# Bootstrap 3.4.1 incluido, listado en THIRD_PARTY.md y debian/copyright: las plantillas cargan esta
+# versión exacta (bootstrap.js con el parche heredado) por URL relativa desde la raíz web; libjs-bootstrap
+# de Debian no se sirve desde allí.
+embedded-javascript-library please use libjs-bootstrap [var/www/html/themes/*/js/bootstrap.js]
+# Glyphicons de Bootstrap 3.4.1: el CSS del tema las carga por URL relativa debajo de la raíz web, que
+# Apache sirve sin seguir enlaces simbólicos hacia /usr/share/fonts.
+duplicate-font-file also in (fonts-glyphicons-halflings fonts-glyphicons-halflings) [var/www/html/themes/*/fonts/glyphicons-halflings-regular.ttf]
+# La bandera de incrustación (OS/2 fsType) es la que el origen fijó en esta fuente web de iconos; los
+# navegadores la cargan mediante @font-face y el archivo se instala sin cambios (THIRD_PARTY.md).
+truetype-font-prohibits-installable-embedding (preview/print only) [var/www/html/themes/*/fonts/glyphicons-halflings-regular.ttf]

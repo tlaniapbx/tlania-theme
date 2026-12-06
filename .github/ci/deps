@@ -1,0 +1,2 @@
+php-cli         # tests/themes_test.sh (php -l de themesetup.php)
+shellcheck      # tests/packaging_test.sh (scripts del mantenedor del .deb)

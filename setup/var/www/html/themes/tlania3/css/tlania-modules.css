@@ -1,0 +1,208 @@
+/*
+ * Tlania PBX
+ * Open Source IP Telephony and Unified Communications
+ * https://github.com/tlaniapbx
+ * Based on Issabel 5
+ *
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+/* TLANIA — module-specific skins: dashboard applets, charts containers, DataTables, Chosen,
+   bootstrap-select, toastr and jsvectormap. Restyles module markup from the theme only. */
+
+/* ---------- Dashboard: system resources and hard drives ---------- */
+.neo-divisor { border-bottom: 1px solid var(--tl-outline) !important; }
+.appletwindow_content [style*="border-bottom:1px solid #222"] { border-bottom-color: var(--tl-outline) !important; }
+.appletwindow_content svg text { font-family: var(--tl-font) !important; }
+.neo-applet-tline { color: var(--tl-text-muted); }
+.neo-applet-titem { font-weight: 600; color: var(--tl-text); }
+.neo-applet-tdesc { color: var(--tl-text-muted); }
+
+div.neo-applet-hd-innerbox {
+  background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
+  border-radius: var(--tl-radius) !important; box-shadow: var(--tl-shadow); height: auto !important; color: var(--tl-text);
+}
+div.neo-applet-hd-innerbox-top { width: auto !important; padding: 8px 12px !important; height: auto !important; }
+div.neo-applet-hd-innerbox-bottom { width: auto !important; padding: 8px 12px !important; height: auto !important; border-top: 1px solid var(--tl-outline) !important; line-height: 1.6; }
+div.neo-applet-hd-report-row { border-bottom: 1px solid var(--tl-subtle) !important; }
+
+/* ---------- Dashboard: service status rows ---------- */
+div.neo-applet-processes-row {
+  display: flex; align-items: center; height: 44px !important; margin-bottom: 8px !important;
+  background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important;
+  transition: border-color var(--tl-speed), background var(--tl-speed);
+}
+div.neo-applet-processes-row:hover { border-color: var(--tl-control-border) !important; background: var(--tl-subtle) !important; }
+div.neo-applet-processes-row > div { float: none !important; height: auto !important; border: 0 !important; padding: 0 !important; }
+div.neo-applet-processes-row-icon { order: 0; width: 44px !important; display: grid; place-items: center; }
+div.neo-applet-processes-row-icon img { width: 24px; height: auto; }
+div.neo-applet-processes-row-name { order: 1; flex: 1 1 auto; width: auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; color: var(--tl-text); }
+div.neo-applet-processes-row-status-msg {
+  order: 2; width: auto !important; margin-right: 8px; padding: 2px 10px !important;
+  font: 600 12px/18px var(--tl-font) !important; text-shadow: none !important; border-radius: var(--tl-radius-pill) !important;
+  color: var(--tl-neutral) !important; background: var(--tl-neutral-bg); border: 1px solid var(--tl-neutral-border) !important;
+}
+div.neo-applet-processes-row-status-msg[style*="#006600"] { color: var(--tl-success) !important; background: var(--tl-success-bg); border-color: var(--tl-success-border) !important; }
+div.neo-applet-processes-row-status-msg[style*="#880000"] { color: var(--tl-danger) !important; background: var(--tl-danger-bg); border-color: var(--tl-danger-border) !important; }
+div.neo-applet-processes-row-status-msg[style*="#000088"] { color: var(--tl-info) !important; background: var(--tl-info-bg); border-color: var(--tl-info-border) !important; }
+div.neo-applet-processes-row-menu { order: 3; width: 36px !important; display: grid; place-items: center; border-left: 1px solid var(--tl-outline) !important; align-self: stretch; }
+div.neo-applet-processes-row-menu img { opacity: .6; }
+div.neo-applet-processes-row-status-icon { display: none; }
+div.neo-applet-processes-menu {
+  padding: 6px !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
+  border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-lg);
+}
+.neo-module-content input.neo_applet_process {
+  display: block; width: 160px; height: 34px; margin: 0 0 2px !important; text-align: left; justify-content: flex-start;
+  border-color: transparent !important; font-weight: 500 !important;
+}
+.neo-module-content input.neo_applet_process:hover { background: var(--tl-subtle) !important; }
+
+/* ---------- Dashboard: performance graph (Flot) and activity ---------- */
+/* The applet sets 442 px inline; a percentage width is 0 while the applet is still hidden and Flot refuses to draw. */
+#dashboard-applet-performancegraph { max-width: 100%; margin: 0 auto; }
+.flot-text, .flot-tick-label, .tickLabel { font-family: var(--tl-font) !important; color: var(--tl-text-muted) !important; font-variant: normal !important; }
+.legend > div { background: var(--tl-surface) !important; opacity: .92 !important; border-radius: var(--tl-radius); }
+.legend table { font-family: var(--tl-font); font-size: 12px; color: var(--tl-text) !important; }
+.legend .legendLabel { padding: 0 6px 0 4px; color: var(--tl-text) !important; }
+.legend .legendColorBox > div { border: 0 !important; border-radius: 3px; overflow: hidden; }
+.tabFormTable, .typeActivity, .typeActivity p, .detailActivity, .detailText { color: var(--tl-text) !important; font-size: var(--tl-fs-body) !important; }
+.typeActivity p { font-weight: 600 !important; }
+.neo-applet-news-row { padding: 8px 0; border-bottom: 1px solid var(--tl-subtle); }
+.neo-applet-news-row a { font-weight: 500; }
+
+/* ---------- Chart.js containers ---------- */
+.chart-container { position: relative; padding: 16px; margin: 0 0 20px; background: var(--tl-surface); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm); }
+.neo-module-content canvas { max-width: 100%; }
+
+/* ---------- DataTables (cdrreport, monitoring, sec_rules) ---------- */
+.dataTables_wrapper { font-size: var(--tl-fs-body); color: var(--tl-text); }
+.dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_paginate { padding: 12px 0; color: var(--tl-text-muted) !important; }
+.dataTables_wrapper .dataTables_filter input { margin-left: 8px; }
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  min-width: 34px; height: 34px; margin: 0 2px; padding: 0 10px !important; line-height: 32px;
+  color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover { background: var(--tl-subtle) !important; color: var(--tl-text) !important; }
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover,
+.pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > span {
+  color: #fff !important; background: var(--tl-primary) !important; border-color: var(--tl-primary) !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled { opacity: .5; }
+.pagination > li > a, .pagination > li > span { color: var(--tl-text); border-color: var(--tl-outline); }
+table.dataTable thead th, table.dataTable thead td { border-bottom: 0 !important; }
+table.dataTable thead .sorting, table.dataTable thead .sorting_asc, table.dataTable thead .sorting_desc { background-image: none !important; cursor: pointer; }
+table.dataTable thead .sorting_asc::after { content: " ▲"; font-size: 9px; }
+table.dataTable thead .sorting_desc::after { content: " ▼"; font-size: 9px; }
+table.dataTable.no-footer { border-bottom: 1px solid var(--tl-outline) !important; }
+.dt-buttons .dt-button, .dt-buttons .btn { margin-right: 6px; }
+
+/* ---------- Chosen and bootstrap-select ---------- */
+.chosen-container { font-family: var(--tl-font); font-size: var(--tl-fs-body); }
+.chosen-container-single .chosen-single, .chosen-container-multi .chosen-choices {
+  min-height: 36px; padding: 4px 10px; background: var(--tl-surface) !important; background-image: none !important;
+  border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important; box-shadow: none !important; color: var(--tl-text);
+}
+.chosen-container-single .chosen-single { line-height: 26px; height: 36px; }
+.chosen-container-active .chosen-single, .chosen-container-active .chosen-choices { border-color: var(--tl-primary) !important; box-shadow: 0 0 0 3px var(--tl-primary-ring) !important; }
+.chosen-container .chosen-drop { border-color: var(--tl-outline) !important; border-radius: 0 0 var(--tl-radius) var(--tl-radius); box-shadow: var(--tl-shadow-lg) !important; }
+.chosen-container .chosen-results li.highlighted { color: #fff; background: var(--tl-primary) !important; background-image: none !important; }
+.chosen-container-multi .chosen-choices li.search-choice { color: var(--tl-link); background: var(--tl-primary-soft) !important; background-image: none !important; border: 1px solid var(--tl-success-border) !important; border-radius: var(--tl-radius-pill) !important; box-shadow: none !important; }
+.bootstrap-select > .dropdown-toggle { height: 36px; color: var(--tl-text); background: var(--tl-surface); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius); }
+.bootstrap-select .dropdown-menu > .active > a, .bootstrap-select .dropdown-menu li.selected a { color: #fff; background: var(--tl-primary); }
+
+/* ---------- toastr (sec_rules) ---------- */
+#toast-container > div { font-family: var(--tl-font); opacity: 1 !important; padding: 14px 16px 14px 50px; border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-lg) !important; }
+#toast-container > .toast-success { background-color: var(--tl-success) !important; }
+#toast-container > .toast-error { background-color: var(--tl-danger) !important; }
+#toast-container > .toast-warning { background-color: var(--tl-warning) !important; }
+#toast-container > .toast-info { background-color: var(--tl-info) !important; }
+
+/* ---------- jsvectormap (sec_geoip_map) ---------- */
+.jvm-container { background: var(--tl-subtle) !important; border-radius: var(--tl-radius-lg); }
+.jvm-tooltip { font-family: var(--tl-font) !important; background: var(--tl-text) !important; border-radius: var(--tl-radius) !important; box-shadow: var(--tl-shadow-lg); }
+.jvm-zoom-btn { color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-sm) !important; }
+
+/* ---------- Generic module helpers ---------- */
+.neo-module-content .progress { height: 10px; background: var(--tl-subtle); border-radius: var(--tl-radius-pill); box-shadow: none; }
+.neo-module-content .progress-bar { background: var(--tl-primary); box-shadow: none; }
+.neo-module-content .label-success, .neo-module-content .badge-success { background: var(--tl-success); }
+.neo-module-content .label-danger { background: var(--tl-danger); }
+.neo-module-content .label-warning { background: var(--tl-gold); }
+.neo-module-content .label-primary, .neo-module-content .label-info { background: var(--tl-teal); }
+.neo-module-content .well { background: var(--tl-subtle); border-color: var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: none; }
+.neo-module-content .alert-success { color: var(--tl-success); background: var(--tl-success-bg); border-color: var(--tl-success-border); }
+.neo-module-content .alert-danger { color: var(--tl-danger); background: var(--tl-danger-bg); border-color: var(--tl-danger-border); }
+.neo-module-content .alert-warning { color: var(--tl-warning); background: var(--tl-warning-bg); border-color: var(--tl-warning-border); }
+.neo-module-content .alert-info { color: var(--tl-info); background: var(--tl-info-bg); border-color: var(--tl-info-border); }
+.neo-module-content .alert { border-radius: var(--tl-radius); }
+.neo-module-content font[color] { color: inherit; }
+
+/* ---------- On/off switch (betachannel, festival, antispam, remote_smtp, sec_*) ---------- */
+.onoff-switch-track { border-color: var(--tl-outline) !important; background: var(--tl-outline) !important; font-family: var(--tl-font); }
+.onoff-switch-input:checked + .onoff-switch-track { background: var(--tl-primary) !important; border-color: var(--tl-primary) !important; }
+.onoff-switch-input:focus-visible + .onoff-switch-track { outline: 2px solid var(--tl-focus) !important; }
+.onoff-switch-off { color: var(--tl-text-muted) !important; }
+.onoff-switch-knob { box-shadow: var(--tl-shadow-sm) !important; }
+
+/* ---------- File input plugin (backup_restore) ---------- */
+div.jfilestyle label {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 14px !important; font: 600 var(--tl-fs-body) var(--tl-font) !important;
+  color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important;
+}
+div.jfilestyle label:hover { background: var(--tl-subtle) !important; border-color: var(--tl-control-border) !important; }
+div.jfilestyle input { background: var(--tl-subtle) !important; border-color: var(--tl-outline) !important; }
+div.jfilestyle .count-jfilestyle { background: var(--tl-primary) !important; }
+
+/* ---------- Empty grid row ("Ningún registro…") decorated by tlania-theme.js ---------- */
+td.tl-empty-cell { padding: 0 !important; background: var(--tl-surface) !important; }
+
+/* ---------- Fieldset legends (betachannel, sec_advanced_settings, …) ---------- */
+.neo-module-content legend { color: var(--tl-text) !important; border-bottom-color: var(--tl-outline) !important; font: 600 var(--tl-fs-h3, 16px) var(--tl-font); }
+
+/* ---------- Operator panel (control_panel) ---------- */
+.neo-module-content .containerAll { background: var(--tl-canvas) !important; color: var(--tl-text); }
+.neo-module-content .Registered, .neo-module-content .NotRegistered {
+  background: var(--tl-surface) !important; border-color: var(--tl-outline) !important; color: var(--tl-text) !important; border-radius: var(--tl-radius);
+}
+.neo-module-content li.pbxpanel { background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius); }
+.neo-module-content .ParkinglotView-large.pbxactive, .neo-module-content .pbxelement.pbxactive {
+  background: var(--tl-success-bg) !important; border-color: var(--tl-success-border) !important; color: var(--tl-text) !important;
+}
+
+/* ---------- Endpoint configurator ---------- */
+#endpointConfigApplication { background: var(--tl-surface) !important; color: var(--tl-text); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); }
+#endpointConfigApplication .neo-endpointconfig-header-row, #endpointConfigApplication #footer, #endpointConfigApplication .neo-endpointconfig-submenu {
+  background: var(--tl-subtle) !important; border-color: var(--tl-outline) !important; color: var(--tl-text) !important;
+}
+
+/* ---------- Contrast pass (axe color-contrast, both themes) ---------- */
+.neo-module-content li.pbxpanel > dt { background: var(--tl-subtle) !important; color: var(--tl-text) !important; border-bottom: 1px solid var(--tl-outline); }
+.neo-module-content li.pbxpanel > dt * { color: inherit; }
+.neo-module-content li.pbxpanel span[data-ember-action] { color: var(--tl-link) !important; }
+.neo-module-content .statusbar > span[style*="green"], .neo-module-content .statusbar > span[style*="008000"] { color: var(--tl-success) !important; }
+.neo-module-content .statusbar > span[style*="red"], .neo-module-content .statusbar > span[style*="ff0000"] { color: var(--tl-danger) !important; }
+.neo-module-content .pbxelement { background: var(--tl-surface) !important; color: var(--tl-text); border-color: var(--tl-outline) !important; }
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover { color: var(--tl-text-muted) !important; opacity: 1 !important; }
+.fc-button[class*="disabled"], .fc-button:disabled { color: var(--tl-text-muted) !important; opacity: 1 !important; }
+.neo-module-content #log_view .red, .neo-module-content pre .red { color: #FF7A7A !important; } /* 6:1 on the log's navy */
+/* Old modules print black text without a class; in tlania3 it must follow the theme text color.
+   :where() keeps the specificity low so a module's own colored classes still win. */
+:where(html[data-tl-mode="dark"]) .neo-module-content td, :where(html[data-tl-mode="dark"]) .neo-module-content b,
+:where(html[data-tl-mode="dark"]) .neo-module-content th { color: var(--tl-text); }
+.neo-module-content h3[style*="990033"], .neo-module-content h3 font[color="#990033"] { color: var(--tl-danger) !important; }

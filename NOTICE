@@ -1,0 +1,29 @@
+Tlania - tlania-theme
+Copyright (C) 2026 Evert Daniel Romero Garrido (modernization and Tlania distribution)
+
+Este componente forma parte de Tlania, que deriva de Issabel,
+Copyright (C) Issabel Foundation and contributors.
+Issabel deriva de Elastix, Copyright (C) PaloSanto Solutions S.A.
+
+Tlania se distribuye con paquetes de Debian 13. Tlania no es Debian ni está respaldada por el
+proyecto Debian.
+
+License: GPL-2.0-or-later AND GPL-2.0-only AND MIT AND OFL-1.1 AND CC-BY-4.0
+El código de Tlania de los temas es GPL-2.0-or-later; themesetup.php, _common/popup.tpl,
+js/tlania-charts.js y js/tlania-theme.js son GPL-2.0-only según su cabecera. Los componentes de
+terceros incluidos conservan su licencia: Bootstrap 3.4.1, jQuery Validation, LoadingOverlay y
+font-awesome-animation (MIT), las fuentes Inter e IBM Plex Mono (OFL-1.1) y los pictogramas
+derivados de Font Awesome Free (CC-BY-4.0). El arte de Tlania (logotipos, grecas, la mascota
+Tania) no tiene licencia determinada.
+No se relicenció ningún archivo: cada archivo conserva su licencia y su cabecera de copyright
+originales.
+Texto de la licencia: LICENSE; los demás textos están en LICENSES/.
+Los componentes de terceros incluidos en este repositorio y sus licencias están en:
+THIRD_PARTY.md.
+
+Agradecimientos:
+Este componente se apoya en el trabajo de Issabel Foundation, PaloSanto Solutions S.A. (Elastix), el proyecto FreePBX y el proyecto Asterisk, y en los componentes de terceros que se listan en THIRD_PARTY.md. Los avisos de copyright originales se conservan en los archivos.
+
+Tlania PBX es un proyecto independiente de código abierto basado en Issabel 5. No está afiliado
+a Issabel Foundation, PaloSanto Solutions, FreePBX, Sangoma, Debian ni a los demás proyectos de
+origen, ni es patrocinado o respaldado por ellos.

@@ -1,0 +1,99 @@
+/*
+ * Tlania PBX
+ * Open Source IP Telephony and Unified Communications
+ * https://github.com/tlaniapbx
+ * Based on Issabel 5
+ *
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+/* TLANIA — tlania3: contrast in black. Same theme, only tokens change.
+   Active when <html data-tl-mode="dark"> (set by the tlania3 templates). Contrast checked:
+   text 16.3:1, muted 8.7:1, faint 6.0:1, link 8.8:1, white on green fill 5.4:1, control borders 3.3:1, states ≥ 7:1. */
+html[data-tl-mode="dark"] {
+  color-scheme: dark;
+  --tl-primary: #007A52;
+  --tl-primary-hover: #008F60;
+  --tl-primary-soft: #10261D;
+  --tl-primary-ring: rgba(69, 201, 142, .28);
+  --tl-link: #45C98E;
+  --tl-link-hover: #6FDCAA;
+  --tl-gold: #E0A82E;
+  --tl-violet-soft: #241A2E;
+
+  --tl-surface: #121514;
+  --tl-canvas: #0A0C0B;
+  --tl-subtle: #1A1F1D;
+  --tl-outline: #2C3431;
+  --tl-control-border: #5E6B66;
+  --tl-text: #EEF2F0;
+  --tl-text-muted: #A9B5B0;
+  --tl-text-faint: #8A9691;
+  --tl-focus: #5AA2FF;
+  --tl-overlay: rgba(0, 0, 0, .72);
+  --tl-topbar-bg: rgba(18, 21, 20, .92);
+  --tl-stripe: #161A18;
+  --tl-sticky-bg: #2A2410;
+
+  --tl-success: #5BD69A; --tl-success-bg: #0F2A1E; --tl-success-border: #1E4D36;
+  --tl-warning: #F2C25B; --tl-warning-bg: #2E2410; --tl-warning-border: #5A4718;
+  --tl-danger:  #FF8A80; --tl-danger-bg:  #331311; --tl-danger-border:  #6B2420;
+  --tl-info:    #8AB8FF; --tl-info-bg:    #0F1E33; --tl-info-border:    #24406B;
+  --tl-neutral: #B8C2CC; --tl-neutral-bg: #1C2126; --tl-neutral-border: #343C44;
+
+  --tl-shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
+  --tl-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 4px 12px rgba(0, 0, 0, .35);
+  --tl-shadow-lg: 0 12px 32px rgba(0, 0, 0, .6);
+}
+
+/* Bootstrap 3 defaults that are white regardless of tokens */
+html[data-tl-mode="dark"] body { background: var(--tl-canvas); color: var(--tl-text); }
+html[data-tl-mode="dark"] .dropdown-menu, html[data-tl-mode="dark"] .modal-content, html[data-tl-mode="dark"] .popover,
+html[data-tl-mode="dark"] .panel, html[data-tl-mode="dark"] .well, html[data-tl-mode="dark"] .list-group-item,
+html[data-tl-mode="dark"] .form-control, html[data-tl-mode="dark"] .input-group-addon, html[data-tl-mode="dark"] .table,
+html[data-tl-mode="dark"] .pagination > li > a, html[data-tl-mode="dark"] .pagination > li > span, html[data-tl-mode="dark"] .nav-tabs > li.active > a {
+  color: var(--tl-text); background-color: var(--tl-surface); border-color: var(--tl-outline);
+}
+html[data-tl-mode="dark"] .dropdown-menu > li > a { color: var(--tl-text); }
+html[data-tl-mode="dark"] .dropdown-menu .divider, html[data-tl-mode="dark"] .modal-header, html[data-tl-mode="dark"] .modal-footer { border-color: var(--tl-outline); background-color: var(--tl-outline); }
+html[data-tl-mode="dark"] .modal-header, html[data-tl-mode="dark"] .modal-footer { background-color: transparent; }
+html[data-tl-mode="dark"] .close { color: var(--tl-text); text-shadow: none; }
+html[data-tl-mode="dark"] .table > thead > tr > th, html[data-tl-mode="dark"] .table > tbody > tr > td { border-color: var(--tl-outline); }
+html[data-tl-mode="dark"] .text-muted { color: var(--tl-text-muted); }
+html[data-tl-mode="dark"] ::-webkit-scrollbar { width: 10px; height: 10px; background: var(--tl-canvas); }
+html[data-tl-mode="dark"] ::-webkit-scrollbar-thumb { background: var(--tl-outline); border-radius: 10px; border: 2px solid var(--tl-canvas); }
+
+/* Generic module markup with white backgrounds or dark text set inline by old modules */
+html[data-tl-mode="dark"] .neo-module-content [bgcolor="#FFFFFF"], html[data-tl-mode="dark"] .neo-module-content [bgcolor="#ffffff"],
+html[data-tl-mode="dark"] .neo-module-content [style*="background-color: #fff"], html[data-tl-mode="dark"] .neo-module-content [style*="background:#fff"],
+html[data-tl-mode="dark"] .neo-module-content [style*="background-color:#FFFFFF"], html[data-tl-mode="dark"] .neo-module-content [style*="background: white"] {
+  background-color: var(--tl-surface) !important;
+}
+html[data-tl-mode="dark"] .neo-module-content [style*="color:#000"], html[data-tl-mode="dark"] .neo-module-content [style*="color: #000"],
+html[data-tl-mode="dark"] .neo-module-content [style*="color:black"], html[data-tl-mode="dark"] .neo-module-content [style*="color:#333"],
+html[data-tl-mode="dark"] .neo-module-content [style*="color: #333"], html[data-tl-mode="dark"] .neo-module-content font[color] {
+  color: var(--tl-text) !important;
+}
+
+/* Brand: logos for dark backgrounds */
+html[data-tl-mode="dark"] .tl-brand__full, html[data-tl-mode="dark"] .tl-login__logo { content: url(../images/tlania/logo/logo-horizontal-oscuro.svg); }
+html[data-tl-mode="dark"] .tl-user__initial { color: #fff; }
+html[data-tl-mode="dark"] .tl-login__alert img, html[data-tl-mode="dark"] .tl-avatarbtn { background: var(--tl-subtle); }
+
+/* Catalog icons are drawn for light backgrounds; a soft light chip keeps their contrast in the menu */
+html[data-tl-mode="dark"] .tl-nav__icon, html[data-tl-mode="dark"] .tl-pbx-icon { padding: 1px; background: #F6F8F7; border-radius: 6px; }
+
+/* Process status icons and other legacy GIF/PNG art from modules */
+html[data-tl-mode="dark"] div.neo-applet-processes-row-icon img, html[data-tl-mode="dark"] .neo-applet-processes-row-menu img { filter: brightness(1.1); }

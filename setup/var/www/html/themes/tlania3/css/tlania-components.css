@@ -1,0 +1,70 @@
+/*
+ * Tlania PBX
+ * Open Source IP Telephony and Unified Communications
+ * https://github.com/tlaniapbx
+ * Based on Issabel 5
+ *
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+/* TLANIA — theme components (tl-*): buttons, cards, alerts, badges, empty state. Tokens only. */
+
+.tl-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--tl-control-h); padding: 0 16px; font: 600 var(--tl-fs-body)/1 var(--tl-font);
+  color: #fff; background: var(--tl-primary); border: 1px solid var(--tl-primary);
+  border-radius: var(--tl-radius); cursor: pointer; text-decoration: none !important; white-space: nowrap;
+  transition: background var(--tl-speed), border-color var(--tl-speed), color var(--tl-speed);
+}
+.tl-btn:hover { color: #fff; background: var(--tl-primary-hover); border-color: var(--tl-primary-hover); }
+.tl-btn--ghost { color: var(--tl-text) !important; background: var(--tl-surface); border-color: var(--tl-outline); font-weight: 500; }
+.tl-btn--ghost:hover { background: var(--tl-subtle); border-color: var(--tl-control-border); }
+.tl-btn--ghost .fa { color: var(--tl-text-muted); }
+.tl-btn--danger { color: var(--tl-danger) !important; background: var(--tl-surface); border-color: var(--tl-danger-border); }
+.tl-btn--danger:hover { background: var(--tl-danger-bg); }
+
+.tl-card { background: var(--tl-surface); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-sm); }
+
+.tl-alert {
+  display: flex; align-items: flex-start; gap: 12px; margin: 0 0 20px; padding: 14px 16px;
+  border: 1px solid; border-left-width: 4px; border-radius: var(--tl-radius);
+}
+.tl-alert__icon { flex: none; margin-top: 2px; font-size: 18px; }
+.tl-alert__body { flex: 1 1 auto; min-width: 0; }
+.tl-alert__title { font-weight: 700; margin-bottom: 2px; }
+.tl-alert__close { flex: none; padding: 4px 6px; border: 0; background: none; color: inherit; opacity: .7; cursor: pointer; border-radius: var(--tl-radius-sm); }
+.tl-alert__close:hover { opacity: 1; background: rgba(0, 0, 0, .05); }
+.tl-alert--danger  { color: var(--tl-danger);  background: var(--tl-danger-bg);  border-color: var(--tl-danger-border);  border-left-color: var(--tl-danger); }
+.tl-alert--warning { color: var(--tl-warning); background: var(--tl-warning-bg); border-color: var(--tl-warning-border); border-left-color: var(--tl-gold); }
+.tl-alert--success { color: var(--tl-success); background: var(--tl-success-bg); border-color: var(--tl-success-border); border-left-color: var(--tl-success); }
+.tl-alert--info    { color: var(--tl-info);    background: var(--tl-info-bg);    border-color: var(--tl-info-border);    border-left-color: var(--tl-info); }
+.tl-alert .div_msg_errors_content, .tl-alert__title { color: var(--tl-text); }
+
+.tl-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px;
+  font-size: 12px; font-weight: 600; border: 1px solid; border-radius: var(--tl-radius-pill);
+}
+.tl-badge--success { color: var(--tl-success); background: var(--tl-success-bg); border-color: var(--tl-success-border); }
+.tl-badge--warning { color: var(--tl-warning); background: var(--tl-warning-bg); border-color: var(--tl-warning-border); }
+.tl-badge--danger  { color: var(--tl-danger);  background: var(--tl-danger-bg);  border-color: var(--tl-danger-border); }
+.tl-badge--neutral { color: var(--tl-neutral); background: var(--tl-neutral-bg); border-color: var(--tl-neutral-border); }
+
+/* Empty table state with Tania (added by tlania-theme.js) */
+.tl-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 16px; text-align: center; color: var(--tl-text-muted); }
+.tl-empty img { width: 120px; height: auto; }
+.tl-empty strong { color: var(--tl-text); font-size: 15px; }
+
+/* Popup pages (popup.tpl) */
+body.tl-popup { margin: 0; padding: 24px; font: 400 var(--tl-fs-body)/var(--tl-lh-body) var(--tl-font); color: var(--tl-text); background: var(--tl-canvas); }

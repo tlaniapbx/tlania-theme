@@ -1,0 +1,2 @@
+tlania-config_helpers  # Depends: tlania-config-helpers (platform layer)
+tlania-framework       # Depends: tlania-framework (web root, framework libraries shared by the themes)

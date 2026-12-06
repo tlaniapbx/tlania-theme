@@ -1,0 +1,108 @@
+/*
+ * Tlania PBX
+ * Open Source IP Telephony and Unified Communications
+ * https://github.com/tlaniapbx
+ * Based on Issabel 5
+ *
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+/* TLANIA — login screen. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body.tl-login {
+  font: 400 var(--tl-fs-body)/var(--tl-lh-body) var(--tl-font);
+  color: var(--tl-text); background: var(--tl-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+.tl-login__stage { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 16px); }
+
+.tl-login__hero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--tl-space-4); padding: var(--tl-space-8);
+  background: var(--tl-surface); border-right: 1px solid var(--tl-outline);
+}
+.tl-login__friso { width: min(440px, 80%); height: auto; margin-bottom: auto; padding-top: var(--tl-space-6); }
+.tl-login__tania { width: min(300px, 60%); height: auto; }
+.tl-login__divider { width: min(320px, 60%); height: auto; }
+.tl-login__tagline { margin: 0; font-size: var(--tl-fs-h1); line-height: var(--tl-lh-h1); font-weight: 700; color: var(--tl-link); letter-spacing: -.01em; text-align: center; }
+.tl-login__sub { margin: 0 0 auto; color: var(--tl-text-muted); font-size: 16px; }
+
+.tl-login__panel { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--tl-space-8) var(--tl-space-6); }
+.tl-login__card {
+  position: relative; width: 100%; max-width: 420px; overflow: hidden;
+  padding: 48px 40px 40px; text-align: center;
+  background: var(--tl-surface); border: 1px solid var(--tl-outline);
+  border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow);
+}
+.tl-login__band {
+  position: absolute; inset: 0 0 auto 0; height: 14px;
+  background: url(../images/tlania/grecas/cenefa-greca-continua.webp) repeat-x left center / auto 14px;
+}
+.tl-login__logo { width: 240px; max-width: 100%; height: auto; margin: 8px auto 20px; display: block; }
+.tl-login__title { margin: 0 0 4px; font-size: 24px; line-height: 30px; font-weight: 700; }
+.tl-login__lead { margin: 0 0 28px; color: var(--tl-text-muted); }
+
+.tl-login__alert {
+  display: flex; align-items: center; gap: var(--tl-space-3); margin: 0 0 20px; padding: 10px 12px;
+  text-align: left; color: var(--tl-danger); background: var(--tl-danger-bg);
+  border: 1px solid var(--tl-danger-border); border-radius: var(--tl-radius);
+}
+.tl-login__alert img { flex: none; border-radius: 50%; }
+
+.tl-login__form { text-align: left; }
+.tl-login__label { display: block; margin: 0 0 6px; font-weight: 500; }
+.tl-login__input {
+  display: block; width: 100%; height: var(--tl-control-h); margin: 0 0 20px; padding: 0 14px;
+  font: inherit; color: var(--tl-text); background: var(--tl-surface);
+  border: 1px solid var(--tl-outline); border-radius: var(--tl-radius);
+  transition: border-color var(--tl-speed), box-shadow var(--tl-speed);
+}
+.tl-login__input:hover { border-color: var(--tl-control-border); }
+.tl-login__input:focus { outline: none; border-color: var(--tl-primary); box-shadow: 0 0 0 3px var(--tl-primary-ring); }
+.tl-login__pass { position: relative; }
+.tl-login__pass .tl-login__input { padding-right: 44px; }
+.tl-login__reveal {
+  position: absolute; top: 0; right: 0; width: 44px; height: var(--tl-control-h);
+  display: grid; place-items: center; padding: 0; border: 0; background: none;
+  color: var(--tl-text-muted); cursor: pointer; border-radius: var(--tl-radius);
+}
+.tl-login__reveal:hover, .tl-login__reveal[aria-pressed="true"] { color: var(--tl-link); }
+.tl-login__submit {
+  display: block; width: 100%; height: var(--tl-control-h); margin-top: 4px;
+  font: 600 15px var(--tl-font); color: #fff; background: var(--tl-primary);
+  border: 0; border-radius: var(--tl-radius); cursor: pointer;
+  transition: background var(--tl-speed);
+}
+.tl-login__submit:hover { background: var(--tl-primary-hover); }
+.tl-login__submit:active { transform: translateY(1px); }
+:focus-visible { outline: 2px solid var(--tl-focus); outline-offset: 2px; }
+.tl-login__input:focus-visible { outline: none; }
+
+.tl-login__foot { margin: 24px 0 0; font-size: var(--tl-fs-sm); color: var(--tl-text-muted); text-align: center; }
+.tl-login__foot a { color: inherit; }
+.tl-login__foot a:hover { color: var(--tl-link); }
+.tl-login__cenefa { height: 16px; background: url(../images/tlania/grecas/cenefa-greca-continua.webp) repeat-x left center / auto 16px; }
+
+@media (max-width: 900px) {
+  .tl-login__stage { grid-template-columns: 1fr; }
+  .tl-login__hero { border-right: 0; border-bottom: 1px solid var(--tl-outline); padding: var(--tl-space-6) var(--tl-space-4) var(--tl-space-4); gap: var(--tl-space-2); }
+  .tl-login__friso { width: min(280px, 80%); padding-top: 0; margin-bottom: 0; }
+  .tl-login__tania, .tl-login__divider { display: none; }
+  .tl-login__tagline { font-size: 22px; line-height: 28px; }
+  .tl-login__sub { margin: 0; font-size: var(--tl-fs-sm); }
+  .tl-login__panel { padding: var(--tl-space-6) var(--tl-space-4); justify-content: flex-start; }
+  .tl-login__card { padding: 40px 24px 28px; }
+}

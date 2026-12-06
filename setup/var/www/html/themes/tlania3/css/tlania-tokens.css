@@ -1,0 +1,109 @@
+/*
+ * Tlania PBX
+ * Open Source IP Telephony and Unified Communications
+ * https://github.com/tlaniapbx
+ * Based on Issabel 5
+ *
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+/* TLANIA — México Claro design tokens. Every other theme stylesheet reads these variables;
+   no color, radius or spacing literal should appear outside this file. */
+:root {
+  /* Brand */
+  --tl-primary: #006847;
+  --tl-primary-hover: #004C35;
+  --tl-primary-soft: #EAF5EF;
+  --tl-primary-ring: rgba(0, 104, 71, .18);
+  --tl-link: #006847;            /* green used as text (links, group titles); separate from fills for tlania3 */
+  --tl-link-hover: #004C35;
+  --tl-red: #CE1126;
+  --tl-gold: #D99A18;
+  --tl-teal: #007F83;
+  --tl-terracotta: #C65A32;
+  --tl-violet: #7942A6;          /* TLANIA IA only */
+  --tl-violet-soft: #F3ECF9;
+
+  /* Surfaces and text */
+  --tl-surface: #FFFFFF;
+  --tl-canvas: #F6F8F7;
+  --tl-subtle: #F0F4F2;
+  --tl-outline: #D7DFDC;
+  --tl-control-border: #778780;
+  --tl-text: #17212B;
+  --tl-text-muted: #52616B;
+  --tl-text-faint: #6B7A84;
+  --tl-focus: #005FCC;
+  --tl-overlay: rgba(23, 33, 43, .55);
+  --tl-topbar-bg: rgba(255, 255, 255, .94);
+  --tl-stripe: #FAFBFB;
+  --tl-sticky-bg: #FFF8E1;
+
+  /* Semantic: foreground on soft background */
+  --tl-success: #146C43;  --tl-success-bg: #E6F5EC;  --tl-success-border: #B7E0C8;
+  --tl-warning: #854D0E;  --tl-warning-bg: #FFF4D6;  --tl-warning-border: #F2D48A;
+  --tl-danger:  #B42318;  --tl-danger-bg:  #FDEBE9;  --tl-danger-border:  #F5C2BC;
+  --tl-info:    #175CD3;  --tl-info-bg:    #EAF2FF;  --tl-info-border:    #BFD4F7;
+  --tl-neutral: #475569;  --tl-neutral-bg: #EEF2F5;  --tl-neutral-border: #D5DCE3;
+
+  /* Typography */
+  --tl-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tl-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --tl-fs-kpi: 34px;  --tl-lh-kpi: 40px;
+  --tl-fs-h1: 30px;   --tl-lh-h1: 36px;
+  --tl-fs-h2: 20px;   --tl-lh-h2: 26px;
+  --tl-fs-title: 15px;
+  --tl-fs-body: 14px; --tl-lh-body: 21px;
+  --tl-fs-sm: 13px;
+  --tl-fs-label: 12px;
+
+  /* Geometry */
+  --tl-radius-sm: 4px;
+  --tl-radius: 8px;
+  --tl-radius-lg: 12px;
+  --tl-radius-pill: 9999px;
+  --tl-space-1: 4px;  --tl-space-2: 8px;  --tl-space-3: 12px; --tl-space-4: 16px;
+  --tl-space-5: 20px; --tl-space-6: 24px; --tl-space-8: 32px;
+  --tl-control-h: 40px;
+  --tl-shadow-sm: 0 1px 2px rgba(23, 33, 43, .05);
+  --tl-shadow: 0 1px 2px rgba(23, 33, 43, .05), 0 4px 12px rgba(23, 33, 43, .04);
+  --tl-shadow-lg: 0 12px 32px rgba(23, 33, 43, .16);
+
+  /* Layout */
+  --tl-header-h: 68px;
+  --tl-nav-w: 248px;
+  --tl-nav-w-collapsed: 72px;
+  --tl-panel-w: 320px;
+  --tl-footer-h: 44px;
+
+  /* Motion */
+  --tl-speed: 180ms;
+  --tl-ease: cubic-bezier(.2, .7, .2, 1);
+}
+/* Aliases for token names that module stylesheets already use (they come from the earlier tania3 theme and
+   fall back to dark colors when undefined). Mapped to México Claro values. */
+:root {
+  --tl-border: var(--tl-outline);
+  --tl-border-soft: var(--tl-subtle);
+  --tl-surface-raised: var(--tl-surface);
+  --tl-sidebar: var(--tl-subtle);
+  --tl-royal: var(--tl-primary);
+  --tl-on-royal: #FFFFFF;
+  --tl-gold-text: #8A5A00;
+  --tl-shadow-2: var(--tl-shadow);
+  --tl-font-ui: var(--tl-font);
+  --tl-font-display: var(--tl-font);
+}
+@media (prefers-reduced-motion: reduce) { :root { --tl-speed: 0ms; } }

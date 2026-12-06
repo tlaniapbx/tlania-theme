@@ -1,0 +1,24 @@
+Source: tlania-theme
+Section: web
+Priority: optional
+Maintainer: Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/tlaniapbx/tlania-theme
+Vcs-Browser: https://github.com/tlaniapbx/tlania-theme
+Vcs-Git: https://github.com/tlaniapbx/tlania-theme.git
+
+Package: tlania-theme
+Architecture: all
+Depends: tlania-framework,
+         ${misc:Depends}
+Description: tlania and tlania3 web themes of the Tlania PBX distribution
+ Two web themes for the Tlania PBX administration console, installed in
+ /var/www/html/themes:
+  - tlania: the default light theme (white background);
+  - tlania3: the same design with a black contrast (dark mode).
+ .
+ Both themes bring their own templates, stylesheets, scripts, local fonts,
+ icons, ornaments and Tania mascot art; they load no remote resource. The
+ theme is chosen in System > Preferences > Themes.

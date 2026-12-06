@@ -1,0 +1,136 @@
+version = 1
+
+# REUSE.toml: covers only files that carry no SPDX tag. precedence = "closest": a tag inside
+# a file always wins; this file never overrides a file header. Evidence: COPYRIGHT.md, THIRD_PARTY.md,
+# docs/legal/PROVENANCE.md. LicenseRef-Tlania-Unresolved = license not determined; no license is granted
+# or implied. No license is assigned to a file only because of a repository-level label (NOTICE, README,
+# debian/copyright) or by path: a file without header or third-party evidence is not assigned.
+# T = setup/var/www/html/themes/{tlania,tlania3}: the two themes are the same files (tests/themes_test.sh).
+
+# --- Bootstrap 3.4.1 (js/licenses/LICENSE-bootstrap.txt, file headers)
+[[annotations]]
+path = [
+  "setup/var/www/html/themes/*/js/bootstrap.js",
+  "setup/var/www/html/themes/*/js/bootstrap.min.js",
+  "setup/var/www/html/themes/*/css/bootstrap.css",
+  "setup/var/www/html/themes/*/fonts/glyphicons-halflings-regular.*",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Twitter, Inc.; The Bootstrap Authors"
+SPDX-License-Identifier = "MIT"
+
+# --- jQuery Validation 1.22.1 (js/licenses/LICENSE-jquery-validation.txt, file header)
+[[annotations]]
+path = ["setup/var/www/html/themes/*/js/jquery.validate.min.js"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Jörn Zaefferer"
+SPDX-License-Identifier = "MIT"
+
+# --- LoadingOverlay 2.1.7 (file header "License : MIT")
+[[annotations]]
+path = ["setup/var/www/html/themes/*/js/loadingoverlay.js"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Gaspare Sganga"
+SPDX-License-Identifier = "MIT"
+
+# --- font-awesome-animation 0.0.10 (file header "License: MIT"; no holder stated)
+[[annotations]]
+path = ["setup/var/www/html/themes/*/css/font-awesome-animation.min.css"]
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "MIT"
+
+# --- Open fonts: Inter and IBM Plex Mono (fonts/tlania/LICENSE.md)
+[[annotations]]
+path = ["setup/var/www/html/themes/*/fonts/tlania/*.woff2"]
+precedence = "closest"
+SPDX-FileCopyrightText = "The Inter Project Authors; IBM Corp."
+SPDX-License-Identifier = "OFL-1.1"
+
+# --- Pictograms derived from Font Awesome Free (images/tlania/iconos/ATTRIBUTION.md); each SVG keeps its
+# attribution comment
+[[annotations]]
+path = ["setup/var/www/html/themes/*/images/tlania/iconos/**/*.svg"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["Fonticons, Inc.", "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# --- Tlania art: declared owner, no per-asset license (same entry as the tania* theme art of tlania-framework)
+[[annotations]]
+path = [
+  "setup/var/www/html/themes/*/images/tlania/logo/**",
+  "setup/var/www/html/themes/*/images/tlania/grecas/**",
+  "setup/var/www/html/themes/*/images/tlania/tania/**",
+  "setup/var/www/html/themes/*/images/tlania/favicon.svg",
+  "setup/var/www/html/themes/*/images/tlania/favicon.ico",
+  "setup/var/www/html/themes/*/images/tlania/apple-touch-icon.png",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Evert Daniel Romero Garrido"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
+
+# --- Templates inherited from the Issabel 5 framework themes without a notice of their own: byte-identical to
+# tlania-framework framework/html/themes/tania3/_common/ (annotated there as inherited, GPL-2.0-or-later grant of
+# the upstream README)
+[[annotations]]
+path = [
+  "setup/var/www/html/themes/*/_common/_list.tpl",
+  "setup/var/www/html/themes/*/_common/_shortcut.tpl",
+  "setup/var/www/html/themes/*/_common/listcsv.tpl",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Issabel Foundation and contributors"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+# --- Files adapted by Tlania from upstream theme files without a notice: the upstream grant above applies to the
+# derived text, and Tlania holds the copyright of its own modifications (as tlania-framework annotates login.tpl)
+[[annotations]]
+path = [
+  "setup/var/www/html/themes/*/_common/_menu.tpl",
+  "setup/var/www/html/themes/*/_common/index.tpl",
+  "setup/var/www/html/themes/*/_common/login.tpl",
+  "setup/var/www/html/themes/*/js/iframe-show-loader.js",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = ["Issabel Foundation and contributors", "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"]
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+# media: logo and art of the README have no documented license or author
+[[annotations]]
+path = [
+  "docs/images/cenefa-greca-escalonada-01.webp",
+  "docs/images/tlania-logo.webp",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
+
+# files without header or tag: license not determined; holder not asserted per file (see COPYRIGHT.md)
+[[annotations]]
+path = [
+  ".github/ci/deb13.sh",
+  ".github/ci/deps",
+  ".github/ci/siblings",
+  ".github/workflows/deb13.yml",
+  ".gitignore",
+  ".gitleaks.toml",
+  "CONTRIBUTING.md",
+  "NOTICE",
+  "README.md",
+  "SECURITY.md",
+  "THIRD_PARTY.md",
+  "debian/changelog",
+  "debian/control",
+  "debian/copyright",
+  "debian/rules",
+  "debian/source/format",
+  "debian/source/lintian-overrides",
+  "debian/tlania-theme.docs",
+  "debian/tlania-theme.install",
+  "debian/tlania-theme.lintian-overrides",
+  "setup/var/www/html/themes/*/images/tlania/iconos/ATTRIBUTION.md",
+  "tests/no_issabel/keep.txt",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"

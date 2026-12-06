@@ -1,0 +1,187 @@
+/*
+ * Tlania PBX
+ * Open Source IP Telephony and Unified Communications
+ * https://github.com/tlaniapbx
+ * Based on Issabel 5
+ *
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+/* TLANIA — skin for the PBX administration (/admin/, Bulma based) shown inside pbxadmin's iframe.
+   Injected by js/tlania-theme.js, which also disables the tania3 sheets that admin/views/header.php links.
+   Every rule is scoped to html.tl-pbx so it only applies to the injected frame. Tokens only. */
+
+html.tl-pbx, html.tl-pbx body { font-family: var(--tl-font); font-size: var(--tl-fs-body); color: var(--tl-text); background: var(--tl-canvas); -webkit-font-smoothing: antialiased; }
+html.tl-pbx.has-navbar-fixed-top { padding-top: 56px; }
+html.tl-pbx a { color: var(--tl-link); }
+html.tl-pbx a:hover { color: var(--tl-link-hover); }
+html.tl-pbx :focus-visible { outline: 2px solid var(--tl-focus); outline-offset: 2px; }
+html.tl-pbx h1, html.tl-pbx h2, html.tl-pbx h3, html.tl-pbx h4, html.tl-pbx h5, html.tl-pbx .title, html.tl-pbx .subtitle { font-family: var(--tl-font); color: var(--tl-text); letter-spacing: -.01em; }
+html.tl-pbx h2, html.tl-pbx .title { font-size: 22px; font-weight: 700; }
+html.tl-pbx h4 { font-size: 15px; font-weight: 600; }
+html.tl-pbx hr { background: var(--tl-outline); height: 1px; }
+html.tl-pbx code, html.tl-pbx pre, html.tl-pbx tt { font-family: var(--tl-mono); }
+
+/* ---------- Top navigation (Bulma navbar.is-dark) ---------- */
+html.tl-pbx nav.navbar, html.tl-pbx nav.navbar.is-dark {
+  min-height: 56px; background: var(--tl-surface) !important; border-bottom: 1px solid var(--tl-outline); box-shadow: none !important;
+}
+html.tl-pbx nav.navbar .navbar-item, html.tl-pbx nav.navbar .navbar-link { color: var(--tl-text) !important; font-weight: 500; background: transparent !important; }
+html.tl-pbx nav.navbar .navbar-item:hover, html.tl-pbx nav.navbar .navbar-link:hover,
+html.tl-pbx nav.navbar .navbar-item.has-dropdown:hover > .navbar-link { color: var(--tl-link) !important; background: var(--tl-subtle) !important; }
+html.tl-pbx nav.navbar .navbar-item.is-active, html.tl-pbx nav.navbar .navbar-item.is-active > .navbar-link { color: var(--tl-link) !important; box-shadow: inset 0 -2px 0 var(--tl-primary); }
+html.tl-pbx nav.navbar .navbar-link:not(.is-arrowless)::after { border-color: var(--tl-text-muted) !important; }
+html.tl-pbx nav.navbar .navbar-burger { color: var(--tl-text); }
+html.tl-pbx .navbar-dropdown {
+  padding: 6px; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-top: 0 !important;
+  border-radius: 0 0 var(--tl-radius-lg) var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-lg) !important;
+}
+html.tl-pbx .navbar-dropdown a.navbar-item { padding: 8px 12px !important; border-radius: var(--tl-radius); color: var(--tl-text) !important; font-weight: 400; }
+html.tl-pbx .navbar-dropdown a.navbar-item:hover { color: var(--tl-text) !important; background: var(--tl-primary-soft) !important; }
+html.tl-pbx .navbar-dropdown .navbar-divider { background: var(--tl-outline); }
+html.tl-pbx #menusearch { height: 36px; color: var(--tl-text); background: var(--tl-surface); border: 1px solid var(--tl-outline); border-radius: var(--tl-radius); box-shadow: none; }
+
+/* ---------- Form controls ---------- */
+html.tl-pbx .input, html.tl-pbx .textarea, html.tl-pbx input[type=text], html.tl-pbx input[type=password], html.tl-pbx input[type=number],
+html.tl-pbx input[type=email], html.tl-pbx input:not([type]), html.tl-pbx textarea, html.tl-pbx select, html.tl-pbx .select select {
+  font-family: var(--tl-font); color: var(--tl-text) !important; background-color: var(--tl-surface) !important;
+  border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important; box-shadow: none !important;
+}
+html.tl-pbx .input:hover, html.tl-pbx input:hover, html.tl-pbx select:hover, html.tl-pbx textarea:hover { border-color: var(--tl-control-border) !important; }
+html.tl-pbx .input:focus, html.tl-pbx input:focus, html.tl-pbx select:focus, html.tl-pbx textarea:focus {
+  border-color: var(--tl-primary) !important; box-shadow: 0 0 0 3px var(--tl-primary-ring) !important; outline: none;
+}
+html.tl-pbx input[readonly], html.tl-pbx input[disabled], html.tl-pbx select[disabled] { color: var(--tl-text-muted) !important; background-color: var(--tl-subtle) !important; }
+html.tl-pbx ::placeholder { color: var(--tl-text-faint) !important; }
+html.tl-pbx .select:not(.is-multiple):not(.is-loading)::after { border-color: var(--tl-text-muted) !important; }
+html.tl-pbx input[type=checkbox], html.tl-pbx input[type=radio] { accent-color: var(--tl-primary); }
+html.tl-pbx label, html.tl-pbx .label { color: var(--tl-text); font-weight: 500; }
+html.tl-pbx .help, html.tl-pbx .infohelp { color: var(--tl-text-muted); }
+html.tl-pbx a.info { color: var(--tl-text); border-bottom: 1px dotted var(--tl-control-border); }
+html.tl-pbx .switch[type=checkbox] + label::before { background: var(--tl-outline) !important; }
+html.tl-pbx .switch[type=checkbox]:checked + label::before { background: var(--tl-primary) !important; }
+html.tl-pbx .file-cta { color: var(--tl-text); background: var(--tl-subtle); border-color: var(--tl-outline); }
+
+/* radiotoggle / jQuery UI buttonsets used for yes/no options */
+html.tl-pbx .radioset label, html.tl-pbx .radiotoggle label, html.tl-pbx .ui-button {
+  color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; font-weight: 500;
+}
+html.tl-pbx label.ui-state-active, html.tl-pbx .ui-state-active, html.tl-pbx .ui-button.ui-state-active {
+  color: #fff !important; background: var(--tl-primary) !important; border-color: var(--tl-primary) !important;
+}
+html.tl-pbx .ui-widget { font-family: var(--tl-font) !important; }
+html.tl-pbx .ui-widget-content { color: var(--tl-text); background: var(--tl-surface) !important; border-color: var(--tl-outline) !important; }
+html.tl-pbx .ui-dialog { border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-lg); padding: 0 !important; overflow: hidden; }
+html.tl-pbx .ui-dialog .ui-dialog-titlebar { color: var(--tl-text) !important; background: var(--tl-surface) !important; border: 0 !important; border-bottom: 1px solid var(--tl-outline) !important; border-radius: 0 !important; }
+html.tl-pbx .ui-widget-overlay { background: var(--tl-overlay) !important; opacity: 1 !important; }
+
+/* ---------- Boxes (dashboard and sections) ---------- */
+html.tl-pbx h3.ui-widget-header, html.tl-pbx .ui-widget-header {
+  margin: 0 0 12px; padding: 12px 16px !important; font-size: var(--tl-fs-title) !important; font-weight: 700; text-align: left;
+  color: var(--tl-text) !important; background: var(--tl-surface) !important; background-image: none !important;
+  border: 0 !important; border-bottom: 1px solid var(--tl-outline) !important; border-left: 4px solid var(--tl-primary) !important;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+html.tl-pbx .has-text-light { color: var(--tl-text) !important; }
+html.tl-pbx .infobox, html.tl-pbx .statusbox, html.tl-pbx .box, html.tl-pbx .card {
+  overflow: hidden; color: var(--tl-text); background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important;
+  border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-sm) !important;
+}
+html.tl-pbx .databox { color: var(--tl-text); border-color: var(--tl-subtle) !important; }
+html.tl-pbx .dataname, html.tl-pbx .datavalue { color: var(--tl-text) !important; }
+html.tl-pbx .bargraph { background: var(--tl-primary-soft) !important; }
+html.tl-pbx .graphok:not(.datavalue), html.tl-pbx .graphbox .bargraph.graphok { background: var(--tl-primary) !important; opacity: .22; }
+html.tl-pbx .graphwarn { background: var(--tl-gold) !important; opacity: .35; }
+html.tl-pbx .grapherror { background: var(--tl-red) !important; opacity: .3; }
+html.tl-pbx .notification { border-radius: var(--tl-radius); }
+
+/* ---------- Tables ---------- */
+html.tl-pbx .table, html.tl-pbx table.alt_table { color: var(--tl-text); background: var(--tl-surface); }
+html.tl-pbx .table thead th, html.tl-pbx .table thead td, html.tl-pbx table.alt_table thead th {
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: #fff !important; background: var(--tl-primary) !important; border-color: var(--tl-primary) !important;
+}
+html.tl-pbx .table tbody th { font-weight: 600; color: var(--tl-text-muted) !important; background: transparent !important; text-transform: none; letter-spacing: 0; }
+html.tl-pbx .table td { border-color: var(--tl-outline) !important; vertical-align: middle; }
+html.tl-pbx .table.is-striped tbody tr:not(.is-selected):nth-child(even), html.tl-pbx .alt_table tr:nth-child(even) { background: var(--tl-stripe); }
+html.tl-pbx .table.is-hoverable tbody tr:not(.is-selected):hover, html.tl-pbx .table tbody tr:hover { background: var(--tl-primary-soft) !important; }
+html.tl-pbx .table tr.is-selected { color: var(--tl-text); background: var(--tl-primary-soft) !important; }
+html.tl-pbx .bootstrap-table .fixed-table-container, html.tl-pbx .fixed-table-container { border-color: var(--tl-outline) !important; border-radius: var(--tl-radius-lg); overflow: hidden; }
+
+/* ---------- Buttons ---------- */
+html.tl-pbx .button {
+  font-family: var(--tl-font); font-weight: 600; color: var(--tl-text); background: var(--tl-surface);
+  border: 1px solid var(--tl-outline); border-radius: var(--tl-radius) !important; box-shadow: none !important;
+}
+html.tl-pbx .button:hover { color: var(--tl-text); background: var(--tl-subtle); border-color: var(--tl-control-border); }
+html.tl-pbx .button.is-link, html.tl-pbx .button.is-primary, html.tl-pbx .button.is-info, html.tl-pbx .button.is-success,
+html.tl-pbx #rnavadd, html.tl-pbx #mainformsubmit, html.tl-pbx input[type=submit] {
+  color: #fff !important; background: var(--tl-primary) !important; border-color: var(--tl-primary) !important;
+}
+html.tl-pbx .button.is-link:hover, html.tl-pbx .button.is-primary:hover, html.tl-pbx .button.is-info:hover, html.tl-pbx .button.is-success:hover,
+html.tl-pbx #rnavadd:hover, html.tl-pbx #mainformsubmit:hover { background: var(--tl-primary-hover) !important; border-color: var(--tl-primary-hover) !important; }
+html.tl-pbx .button.is-light, html.tl-pbx .button.is-link.is-light, html.tl-pbx .button.is-info.is-light { color: var(--tl-link) !important; background: var(--tl-primary-soft) !important; border-color: transparent !important; }
+html.tl-pbx .button.is-danger { color: #fff !important; background: var(--tl-danger) !important; border-color: var(--tl-danger) !important; }
+html.tl-pbx .button.is-danger.is-light { color: var(--tl-danger) !important; background: var(--tl-danger-bg) !important; border-color: var(--tl-danger-border) !important; }
+html.tl-pbx .button.is-warning { color: var(--tl-text) !important; background: var(--tl-gold) !important; border-color: var(--tl-gold) !important; }
+html.tl-pbx #button_reload { color: #fff !important; background: var(--tl-red) !important; border-color: var(--tl-red) !important; }
+
+/* ---------- Right navigation list (rnav) ---------- */
+html.tl-pbx .rnav { background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-sm); }
+html.tl-pbx .rnav a { color: var(--tl-text) !important; border-radius: var(--tl-radius); }
+html.tl-pbx .rnav a:hover { color: var(--tl-text) !important; background: var(--tl-subtle) !important; }
+html.tl-pbx .rnav li, html.tl-pbx .secondRnav { border-color: var(--tl-subtle) !important; background: transparent !important; }
+html.tl-pbx .rnav .current, html.tl-pbx .rnav .current a, html.tl-pbx .rnav li.current > a { color: #fff !important; background: var(--tl-primary) !important; }
+html.tl-pbx .rnav a#rnavadd { color: #fff !important; }
+
+/* ---------- Tabs, chosen, misc ---------- */
+html.tl-pbx .tabs ul { border-bottom-color: var(--tl-outline); }
+html.tl-pbx .tabs a { color: var(--tl-text-muted); border-bottom-color: transparent; font-weight: 500; }
+html.tl-pbx .tabs li.is-active a { color: var(--tl-link); border-bottom-color: var(--tl-primary); }
+html.tl-pbx .tabs.is-boxed li.is-active a { background: var(--tl-surface); border-color: var(--tl-outline); border-bottom-color: transparent !important; }
+html.tl-pbx .chosen-container-single .chosen-single, html.tl-pbx .chosen-container-multi .chosen-choices {
+  color: var(--tl-text); background: var(--tl-surface) !important; background-image: none !important;
+  border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius) !important; box-shadow: none !important;
+}
+html.tl-pbx .chosen-container .chosen-single span { color: var(--tl-text); }
+html.tl-pbx .chosen-container-active .chosen-single, html.tl-pbx .chosen-container-active .chosen-choices { border-color: var(--tl-primary) !important; }
+html.tl-pbx .chosen-container .chosen-drop { background: var(--tl-surface); border-color: var(--tl-outline) !important; box-shadow: var(--tl-shadow-lg) !important; }
+html.tl-pbx .chosen-container .chosen-results li { color: var(--tl-text); }
+html.tl-pbx .chosen-container .chosen-results li.highlighted { color: #fff; background: var(--tl-primary) !important; background-image: none !important; }
+html.tl-pbx .chosen-container-multi .chosen-choices li.search-choice { color: var(--tl-link); background: var(--tl-primary-soft) !important; background-image: none !important; border-color: var(--tl-success-border) !important; border-radius: var(--tl-radius-pill) !important; box-shadow: none !important; }
+html.tl-pbx .is-hidden { display: none !important; }
+
+/* ---------- Footer ---------- */
+html.tl-pbx #footer { color: var(--tl-text-muted) !important; background: var(--tl-surface) !important; border-top: 1px solid var(--tl-outline); }
+html.tl-pbx #footer a { color: var(--tl-text-muted) !important; }
+html.tl-pbx #footer a:hover { color: var(--tl-link) !important; }
+
+/* ---------- SweetAlert2 ---------- */
+html.tl-pbx .swal2-popup { font-family: var(--tl-font); border-radius: var(--tl-radius-lg); }
+html.tl-pbx .swal2-styled.swal2-confirm { background: var(--tl-primary) !important; border-radius: var(--tl-radius) !important; }
+html.tl-pbx .swal2-styled.swal2-cancel { color: var(--tl-text) !important; background: var(--tl-subtle) !important; border-radius: var(--tl-radius) !important; }
+html.tl-pbx .swal2-icon.swal2-success { border-color: var(--tl-success) !important; color: var(--tl-success) !important; }
+html.tl-pbx ::selection { color: #fff; background: var(--tl-primary); }
+
+/* Catalog icons added to the PBX menu entries by tlania-theme.js */
+html.tl-pbx .navbar-dropdown a.navbar-item { display: flex; align-items: center; gap: 10px; }
+html.tl-pbx .tl-pbx-icon { flex: none; width: 18px; height: 18px; }
+html.tl-pbx .navbar-brand .navbar-item img { max-height: 36px; }
+
+/* System status values (Aceptar / Error) */
+html.tl-pbx .datavalue.graphok, html.tl-pbx .datavalue.graphok a { color: var(--tl-success) !important; }
+html.tl-pbx .datavalue.graphok, html.tl-pbx .datavalue.grapherror, html.tl-pbx .datavalue.graphwarn { background: transparent !important; opacity: 1 !important; font-weight: 600; }
+html.tl-pbx .datavalue.grapherror, html.tl-pbx .datavalue.grapherror a { color: var(--tl-danger) !important; }
+html.tl-pbx .datavalue.graphwarn, html.tl-pbx .datavalue.graphwarn a { color: var(--tl-warning) !important; }

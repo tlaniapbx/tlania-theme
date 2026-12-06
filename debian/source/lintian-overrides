@@ -1,0 +1,4 @@
+# jQuery Validation 1.22.1: el archivo minificado de la distribución oficial (npm jquery-validation@1.22.1,
+# dist/jquery.validate.min.js), el mismo que usan los temas de tlania-framework; THIRD_PARTY.md
+# registra la versión y la licencia (MIT) y el código fuente está en https://github.com/jquery-validation/jquery-validation.
+source-is-missing [setup/var/www/html/themes/*/js/jquery.validate.min.js]

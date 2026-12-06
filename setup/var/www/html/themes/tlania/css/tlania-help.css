@@ -1,0 +1,37 @@
+/*
+ * Tlania PBX
+ * Open Source IP Telephony and Unified Communications
+ * https://github.com/tlaniapbx
+ * Based on Issabel 5
+ *
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+/* TLANIA — help frames (help/frameLeft.php, frameRight.php), injected by _common/help.tpl. */
+html, body { margin: 0; font: 400 var(--tl-fs-body)/1.6 var(--tl-font); color: var(--tl-text); background: var(--tl-surface); }
+body { padding: 20px 24px; }
+a { color: var(--tl-link); text-decoration: none; }
+a:hover { color: var(--tl-link-hover); text-decoration: underline; }
+h1, h2, h3 { color: var(--tl-text); line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: 24px; } h2 { font-size: 20px; } h3 { font-size: 16px; }
+img { max-width: 100%; height: auto; border-radius: var(--tl-radius); }
+table { border-collapse: collapse; }
+td, th { padding: 6px 10px; border-bottom: 1px solid var(--tl-outline); text-align: left; }
+th { color: var(--tl-text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+code, pre { font-family: var(--tl-mono); font-size: 13px; background: var(--tl-subtle); border-radius: var(--tl-radius-sm); }
+pre { padding: 12px; overflow-x: auto; }
+ul { padding-left: 18px; }
+li { margin: 2px 0; }
+body[name=navegacion], frame[name=navegacion] { background: var(--tl-canvas); }
