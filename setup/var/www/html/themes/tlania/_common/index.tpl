@@ -36,8 +36,15 @@
 
         {$MENU}
                     {if !empty($mb_message)}
-                    <div class="div_msg_errors tl-alert tl-alert--danger" id="message_error" role="alert">
-                        <i class="fa fa-exclamation-circle tl-alert__icon" aria-hidden="true"></i>
+                    {* Variant of the module message box. An explicit $mb_type (success, info, warning, danger) wins.
+                       Otherwise the neutral titles that modules use for notices ("Message", "Information", "Notice"
+                       and their Spanish translations) render as info, and any other title, or none, keeps the error style. *}
+                    {$tl_mb_kind = 'danger'}
+                    {$tl_mb_key = $mb_title|default:''|strip_tags|lower|regex_replace:'/[\s:.!]+/u':''}
+                    {if $tl_mb_key == 'message' || $tl_mb_key == 'mensaje' || $tl_mb_key == 'information' || $tl_mb_key == 'información' || $tl_mb_key == 'informacion' || $tl_mb_key == 'notice' || $tl_mb_key == 'aviso'}{$tl_mb_kind = 'info'}{/if}
+                    {if !empty($mb_type) && ($mb_type == 'success' || $mb_type == 'info' || $mb_type == 'warning' || $mb_type == 'danger')}{$tl_mb_kind = $mb_type}{/if}
+                    <div class="div_msg_errors tl-alert tl-alert--{$tl_mb_kind}" id="message_error" role="{if $tl_mb_kind == 'success' || $tl_mb_kind == 'info'}status{else}alert{/if}">
+                        <i class="fa {if $tl_mb_kind == 'success'}fa-check-circle{elseif $tl_mb_kind == 'info'}fa-info-circle{elseif $tl_mb_kind == 'warning'}fa-exclamation-triangle{else}fa-exclamation-circle{/if} tl-alert__icon" aria-hidden="true"></i>
                         <div class="tl-alert__body">
                             {if !empty($mb_title)}<div class="div_msg_errors_title tl-alert__title">{$mb_title}</div>{/if}
                             <div class="div_msg_errors_content">{$mb_message}</div>
