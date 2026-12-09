@@ -26,6 +26,8 @@
 #   - Encabezado de tabla sobre la primera fila: dentro de un contenedor con desplazamiento (la tarjeta de la tabla estándar,
 #     las tarjetas neo/ember que recortan) el encabezado fijo (sticky) usa top: 0; el alto del encabezado de la página lo bajaba.
 #   - Tabla estándar más ancha que su tarjeta: _common/_list.tpl mide todos los encabezados antes de fijar sus anchos (%).
+#   - PBA-054: con el estilo de Bootstrap de DataTables (Reporte CDR) la clase paginate_button va en el <li> y el botón es
+#     su <a> flotante; el <li> no se dibuja (sin borde, fondo ni ancho mínimo), si no cada botón deja un círculo vacío.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -82,6 +84,15 @@ for t in tlania tlania3; do
         'printf "%s" "$label" | grep -Eq "align-items:[[:space:]]*center[[:space:]]*!important"'
     check "$t: SIS-039 the file button label keeps the 36 px height of the toolbar buttons" \
         'printf "%s" "$label" | grep -Eq "height:[[:space:]]*36px"'
+
+    # PBA-054
+    pli=$(rule "$css/tlania-modules.css" '.dataTables_wrapper .dataTables_paginate li.paginate_button')
+    check "$t: PBA-054 the Bootstrap pagination <li> draws no border" \
+        'printf "%s" "$pli" | grep -Eq "border:[[:space:]]*0[[:space:]]*!important"'
+    check "$t: PBA-054 the Bootstrap pagination <li> has no background and no minimum width" \
+        'printf "%s" "$pli" | grep -Eq "background:[[:space:]]*transparent[[:space:]]*!important" && printf "%s" "$pli" | grep -Eq "min-width:[[:space:]]*0"'
+    check "$t: PBA-054 the Bootstrap pagination <li> has no padding of its own" \
+        'printf "%s" "$pli" | grep -Eq "padding:[[:space:]]*0[[:space:]]*!important"'
 
     # SIS-040
     applet=$(rule "$css/tlania-legacy.css" '.appletwindow')
