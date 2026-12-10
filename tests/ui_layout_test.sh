@@ -40,6 +40,8 @@
 #     dentro de la tarjeta; medía 940 px y desplazaba la página 550 px en horizontal.
 #   - T5B-03: el calendario emergente de los campos de fecha (#ui-datepicker-div, fuera de .neo-module-content) dibujaba la
 #     flecha nativa de sus selectores de mes y año además del relleno de 22 px de T6-12; quedaban «Di» y «202» a la vista.
+#   - A7D-03: la fila seleccionada de DataTables Select (Grabaciones) toma el tinte, el texto y los enlaces del tema; la hoja
+#     de Select pintaba los enlaces en #a2d4ed (1.4:1 sobre el tinte del tema) y el rayado del tema tapaba su fondo #08c.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -237,6 +239,24 @@ for t in tlania tlania3; do
         'printf "%s" "$pli" | grep -Eq "background:[[:space:]]*transparent[[:space:]]*!important" && printf "%s" "$pli" | grep -Eq "min-width:[[:space:]]*0"'
     check "$t: PBA-054 the Bootstrap pagination <li> has no padding of its own" \
         'printf "%s" "$pli" | grep -Eq "padding:[[:space:]]*0[[:space:]]*!important"'
+
+    # A7D-03: fila seleccionada de DataTables Select (Grabaciones)
+    dsel=$(rule "$css/tlania-modules.css" 'table.dataTable > tbody > tr.selected > td')
+    check "$t: A7D-03 a selected DataTables row is painted with the theme tint and the theme text colour" \
+        'printf "%s" "$dsel" | grep -Eq "background:[[:space:]]*var\(--tl-primary-soft\)[[:space:]]*!important" && printf "%s" "$dsel" | grep -Eq "color:[[:space:]]*var\(--tl-text\)[[:space:]]*!important"'
+    dselbar=$(rule "$css/tlania-modules.css" 'table.dataTable > tbody > tr.selected > td:first-child')
+    check "$t: A7D-03 a selected DataTables row keeps a link-green bar on its first cell (visible while hovered)" \
+        'printf "%s" "$dselbar" | grep -Eq "box-shadow:[[:space:]]*inset 4px 0 0 var\(--tl-link\)"'
+    dsellink=$(rule "$css/tlania-modules.css" 'table.dataTable > tbody > tr.selected > td a:not(.btn)')
+    check "$t: A7D-03 links in a selected DataTables row use the theme link colour (not the Select #a2d4ed)" \
+        'printf "%s" "$dsellink" | grep -Eq "color:[[:space:]]*var\(--tl-link\)"'
+    dselok=$(rule "$css/tlania-modules.css" 'table.dataTable > tbody > tr.selected > td [style*="color:green"]')
+    dselerr=$(rule "$css/tlania-modules.css" 'table.dataTable > tbody > tr.selected > td [style*="color:red"]')
+    dselgray=$(rule "$css/tlania-modules.css" 'table.dataTable > tbody > tr.selected > td font[color]')
+    check "$t: A7D-03 inline green, red and gray text of a selected row use the success, danger and muted tokens" \
+        'printf "%s" "$dselok" | grep -Eq "color:[[:space:]]*var\(--tl-success\)[[:space:]]*!important" && printf "%s" "$dselerr" | grep -Eq "color:[[:space:]]*var\(--tl-danger\)[[:space:]]*!important" && printf "%s" "$dselgray" | grep -Eq "color:[[:space:]]*var\(--tl-text-muted\)"'
+    check "$t: A7D-03 unselected rows keep the stripe and hover of the theme (tlania-legacy.css unchanged)" \
+        'printf "%s" "$(rule "$css/tlania-legacy.css" "table.tlania-standard-table > tbody > tr:nth-child(even) > td, .neo-module-content table.table-striped > tbody > tr:nth-of-type(odd) > td")" | grep -q "background: var(--tl-stripe)" && printf "%s" "$(rule "$css/tlania-legacy.css" "table.tlania-standard-table > tbody > tr:hover > td, .neo-module-content table.table-hover > tbody > tr:hover > td")" | grep -q "background: var(--tl-primary-soft) !important"'
 
     # SIS-040
     applet=$(rule "$css/tlania-legacy.css" '.appletwindow')
