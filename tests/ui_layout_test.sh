@@ -36,6 +36,8 @@
 #     con contorno negro.
 #   - VT6: en un marco angosto (≤ 800 px) los grupos de opciones de la PBX (.radiotoggle, por ejemplo «Nunca») reparten el
 #     ancho entre sus opciones; mainstyle.css daba a cada opción el 50 % y un grupo de tres medía 150 % de su celda.
+#   - T4-03: en celular el filtro propio de Reporte CDR y Grabaciones (#filters > form > table) apila sus etiquetas y campos
+#     dentro de la tarjeta; medía 940 px y desplazaba la página 550 px en horizontal.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -131,6 +133,21 @@ for t in tlania tlania3; do
     trig=$(rule "$css/tlania-legacy.css" 'img.ui-datepicker-trigger')
     check "$t: VT2 the date field button draws the theme calendar icon over the old calendar.gif (image hidden by padding)" \
         'printf "%s" "$trig" | grep -Eq "box-sizing:[[:space:]]*border-box" && printf "%s" "$trig" | grep -Eq "padding:[[:space:]]*0 0 0 36px" && printf "%s" "$trig" | grep -q "url(\"data:image/svg+xml"'
+
+    # T4-03: filtro propio de Reporte CDR y Grabaciones (#filters > form > table) en celular
+    fsel='.neo-module-content #filters > form > table, .neo-module-content #filters > form > table > tbody, .neo-module-content #filters > form > table > tbody > tr, .neo-module-content #filters > form > table > tbody > tr > td'
+    fstack=$(mrule "$css/tlania-legacy.css" "$m767" "$fsel")
+    check "$t: T4-03 on a phone the report filter table stacks its rows and cells (display: block, width: auto over the % widths)" \
+        'printf "%s" "$fstack" | grep -Eq "display:[[:space:]]*block" && printf "%s" "$fstack" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important"'
+    fcell=$(mrule "$css/tlania-legacy.css" "$m767" '.neo-module-content #filters > form > table > tbody > tr > td')
+    check "$t: T4-03 on a phone each filter label goes on its own line, left aligned, and its cell may wrap (over nowrap)" \
+        'printf "%s" "$fcell" | grep -Eq "text-align:[[:space:]]*left" && printf "%s" "$fcell" | grep -Eq "white-space:[[:space:]]*normal"'
+    ffield=$(mrule "$css/tlania-legacy.css" "$m767" '.neo-module-content #filters > form > table > tbody > tr > td > input, .neo-module-content #filters > form > table > tbody > tr > td > select')
+    check "$t: T4-03 on a phone no filter field is wider than the card (max-width: 100%)" \
+        'printf "%s" "$ffield" | grep -Eq "max-width:[[:space:]]*100%"'
+    fform=$(mrule "$css/tlania-legacy.css" "$m767" '.neo-module-content #filters > form')
+    check "$t: T4-03 on a phone anything still wider than the card scrolls inside the filter, not the page (overflow-x: auto)" \
+        'printf "%s" "$fform" | grep -Eq "overflow-x:[[:space:]]*auto"'
 
     # T6-10 y T6-12: administración de la PBX
     pbx=$css/tlania-pbx.css

@@ -332,4 +332,11 @@ img.ui-datepicker-trigger:hover { border-color: var(--tl-control-border); backgr
      15 %, sin saltos de línea; en celular el valor va debajo de su etiqueta y puede partirse */
   .appletwindow div.neo-applet-tline { height: auto; overflow: visible; margin-bottom: 6px; }
   .appletwindow div.neo-applet-titem, .appletwindow div.neo-applet-tdesc { position: static; float: none; width: auto; margin-left: 0; padding-left: 4px; white-space: normal; overflow-wrap: anywhere; }
+  /* T4-03: el filtro propio de Reporte CDR y Grabaciones (#filters > form > table, celdas nowrap con anchos en %) medía
+     940 px y desplazaba la página; en celular cada etiqueta va sobre su campo y la tabla toma el ancho de la tarjeta */
+  .neo-module-content #filters > form > table, .neo-module-content #filters > form > table > tbody, .neo-module-content #filters > form > table > tbody > tr, .neo-module-content #filters > form > table > tbody > tr > td { display: block; width: auto !important; }
+  .neo-module-content #filters > form > table > tbody > tr > td { padding: 4px 0; text-align: left; white-space: normal; }
+  .neo-module-content #filters > form > table > tbody > tr > td > input, .neo-module-content #filters > form > table > tbody > tr > td > select { max-width: 100%; }
+  /* lo que aún sea más ancho que la tarjeta se desplaza dentro del filtro, no la página */
+  .neo-module-content #filters > form { overflow-x: auto; }
 }
