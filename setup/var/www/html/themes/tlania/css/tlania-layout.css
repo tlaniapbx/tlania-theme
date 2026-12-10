@@ -73,7 +73,9 @@ body.tl-app :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 .page-container .sidebar-menu #main-menu li a:focus { color: var(--tl-text); background: var(--tl-subtle); }
 .tl-nav__icon { flex: none; width: 20px; height: 20px; }
 .tl-nav__icon--sm { width: 16px; height: 16px; }
-.tl-nav__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* C-15: un nombre largo («Reporte de Facturación», «Distribución de Destinos») pasa a la línea siguiente en lugar de
+   cortarse con puntos suspensivos; el ancho de la barra no cambia. */
+.tl-nav__label { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 
 /* Encabezados de grupo: títulos pequeños en mayúsculas y color verde */
 .page-container .sidebar-menu #main-menu > li.tl-nav__group { margin-top: 6px; }

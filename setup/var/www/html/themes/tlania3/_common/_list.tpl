@@ -59,32 +59,32 @@
         {/if}
 
         {if $enableExport==true}
-            <button type="button" class="neo-table-button-filter-left" id="export_button">
-                <i class='fa fa-download'></i> {$DOWNLOAD_GRID}
+            <button type="button" class="neo-table-button-filter-left" id="export_button" aria-haspopup="menu" aria-expanded="false" aria-controls="subMenuExport">
+                <i class='fa fa-download' aria-hidden="true"></i> {$DOWNLOAD_GRID}
             </button>
-            <button type='button' class='neo-table-button-filter-right' id="neo-table-button-download-right">
-               <i class='fa fa-caret-down'></i>
+            <button type='button' class='neo-table-button-filter-right' id="neo-table-button-download-right" aria-haspopup="menu" aria-expanded="false" aria-controls="subMenuExport" aria-label="{$DOWNLOAD_GRID}">
+               <i class='fa fa-caret-down' aria-hidden="true"></i>
             </button>
 
-            <div id="subMenuExport" class="subMenu neo-display-none" role="menu" aria-haspopup="true" aria-activedescendant="">
+            <div id="subMenuExport" class="subMenu neo-display-none" role="menu" aria-labelledby="export_button">
                  <div class="items">
-                    <a href="{$url}&exportcsv=yes&rawmode=yes">
-			<div class="menuItem" role="menuitem" id="CSV" aria-disabled="false">
+                    <a href="{$url}&exportcsv=yes&rawmode=yes" role="menuitem">
+			<div class="menuItem" id="CSV">
 			    <div>
 				<i style="color:#99c" class="fa fa-file-text-o"></i>&nbsp;&nbsp;CSV
 			    </div>
 			</div>
 		    </a>
-		    <a href="{$url}&exportspreadsheet=yes&rawmode=yes">
-			<div class="menuItem" role="menuitem" id="Spread_Sheet" aria-disabled="false">
+		    <a href="{$url}&exportspreadsheet=yes&rawmode=yes" role="menuitem">
+			<div class="menuItem" id="Spread_Sheet">
 			    <div>
 				<i style="color:green;" class="fa fa-file-excel-o"></i>&nbsp;&nbsp;Spreadsheet
 			    </div>
 			</div>
 		    </a>
 		    {if $pdfExportAvailable}
-		    <a href="{$url}&exportpdf=yes&rawmode=yes">
-			<div class="menuItem" role="menuitem" id="PDF" aria-disabled="false">
+		    <a href="{$url}&exportpdf=yes&rawmode=yes" role="menuitem">
+			<div class="menuItem" id="PDF">
 			    <div>
 				<i style="color:red;" class="fa fa-file-pdf-o"></i>&nbsp;&nbsp;PDF
 			    </div>
@@ -174,15 +174,6 @@
                 </tr>
             {/if}
         </tbody>
-            {if $numData > 3}
-        <tfoot>
-                <tr>
-                    {section name=columnNum loop=$numColumns start=0 step=1}
-                    <th>{$header[$smarty.section.columnNum.index].name}&nbsp;</th>
-                    {/section}
-                </tr>
-        </tfoot>
-            {/if}
         </table>
     {*</div>*}
 
@@ -280,6 +271,45 @@ $(document).ready(function() {
             marginLeft: "0px"
         });
     });
+
+    // Menú «Descargar» (C-11): los dos botones lo abren y lo cierran; se cierra al pulsar fuera, con Escape, al elegir
+    // un formato o al desplazar la página. Se dibuja con position: fixed junto al botón para que la tarjeta, que se
+    // desplaza en horizontal, no lo recorte.
+    var $exportMenu = $("#subMenuExport");
+    var $exportButtons = $("#export_button, #neo-table-button-download-right");
+    function exportItems() { return $exportMenu.find("a[role=menuitem]"); }
+    function closeExport(focusButton) {
+        if ($exportMenu.hasClass("neo-display-none")) return;
+        $exportMenu.addClass("neo-display-none");
+        $exportButtons.attr("aria-expanded", "false");
+        if (focusButton) $("#export_button").trigger("focus");
+    }
+    function openExport() {
+        var r = $("#export_button")[0].getBoundingClientRect();
+        $exportMenu.css({ top: (r.bottom + 4) + "px", left: r.left + "px" }).removeClass("neo-display-none");
+        $exportButtons.attr("aria-expanded", "true");
+        exportItems().first()[0].focus({ preventScroll: true });
+    }
+    $exportButtons.on("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $exportMenu.hasClass("neo-display-none") ? openExport() : closeExport(false);
+    });
+    $(document).on("click", function (e) {
+        if (!$(e.target).closest("#subMenuExport, #export_button, #neo-table-button-download-right").length) closeExport(false);
+    });
+    $(document).on("keydown", function (e) {
+        if ($exportMenu.hasClass("neo-display-none")) return;
+        if (e.key === "Escape") { e.preventDefault(); closeExport(true); return; }
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        var items = exportItems(), i = items.index(document.activeElement);
+        i = (e.key === "ArrowDown") ? (i + 1) % items.length : (i <= 0 ? items.length - 1 : i - 1);
+        e.preventDefault();
+        items[i].focus({ preventScroll: true });
+    });
+    $exportMenu.on("click", "a[role=menuitem]", function () { closeExport(false); });
+    $(window).on("resize", function () { closeExport(false); });
+    window.addEventListener("scroll", function () { closeExport(false); }, true);
 });
 {/literal}
 

@@ -88,6 +88,11 @@ body.tl-login {
 }
 .tl-login__submit:hover { background: var(--tl-primary-hover); }
 .tl-login__submit:active { transform: translateY(1px); }
+/* A-05: aviso «Sin permisos» (tlania-framework, paloSantoNavigation::emptyMenuNotice). Usa la tarjeta del inicio de
+   sesión sin la columna de bienvenida, así que ocupa una sola columna centrada; su botón «Cerrar Sesión» es un enlace
+   y se dibuja igual que el botón principal (texto centrado, sin subrayado). */
+.tl-login__stage:not(:has(.tl-login__hero)) { grid-template-columns: 1fr; }
+a.tl-login__submit { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--tl-focus); outline-offset: 2px; }
 .tl-login__input:focus-visible { outline: none; }
 

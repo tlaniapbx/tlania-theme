@@ -134,6 +134,16 @@ form.tlania-standard-formgrid {
 .neo-table-button-filter-left:has(+ .neo-table-button-filter-right) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .neo-table-footer-row { padding: 10px 16px; color: var(--tl-text-muted); border-top: 1px solid var(--tl-outline); }
 .neo-display-none { display: none !important; }
+/* C-11: menú «Descargar» de la tabla estándar. Fijo (position: fixed) junto al botón, porque la tarjeta se desplaza en
+   horizontal (overflow-x: auto) y recortaría un menú absoluto; _list.tpl calcula top y left al abrirlo. */
+#subMenuExport {
+  position: fixed; z-index: 50; min-width: 200px; padding: 6px; background: var(--tl-surface);
+  border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-lg);
+}
+#subMenuExport a[role=menuitem] { display: block; color: var(--tl-text); text-decoration: none; border-radius: var(--tl-radius); }
+#subMenuExport .menuItem { padding: 8px 12px; font-weight: 500; white-space: nowrap; }
+#subMenuExport a[role=menuitem]:hover, #subMenuExport a[role=menuitem]:focus { color: var(--tl-text); background: var(--tl-primary-soft); outline: none; }
+#subMenuExport a[role=menuitem]:focus-visible { outline: 2px solid var(--tl-focus); outline-offset: -2px; }
 
 table.tlania-standard-table, .neo-module-content table.table {
   width: 100% !important; margin: 0; border: 0; border-collapse: separate; border-spacing: 0; background: var(--tl-surface);
@@ -147,6 +157,10 @@ table.tlania-standard-table > thead > tr > th a, .neo-module-content table.table
 /* Inside a scroll container (the standard table card scrolls horizontally, F-035; the legacy neo/ember cards clip) a
    sticky cell sticks to that container, so the page header offset only pushed the header down over the first row. */
 table.tlania-standard-table > thead > tr > th, tr.neo-table-title-row > td, tr.table_title_row > td { top: 0; }
+/* C-10 / C-15: colResizable (_list.tpl) agrega la clase JColResizer con table-layout: fixed, que aprieta las columnas al
+   ancho de la tarjeta y corta los encabezados de una tabla más ancha que ella. Con el acomodo automático ninguna columna
+   queda más angosta que su encabezado; la tabla crece y la tarjeta (overflow-x: auto) se desplaza en horizontal. */
+table.tlania-standard-table.JColResizer { table-layout: auto !important; }
 table.tlania-standard-table > tbody > tr > td, .neo-module-content table.table > tbody > tr > td,
 .neo-module-content td.table_data, .neo-module-content td.table_data_last_row, tr.neo-table-data-row > td {
   height: 52px; padding: 10px 16px !important; color: var(--tl-text); vertical-align: middle;

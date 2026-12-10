@@ -137,6 +137,41 @@ for t in tlania tlania3; do
     list=$THEMES/$t/_common/_list.tpl
     check "$t: _list.tpl measures every header before it sets the column widths" \
         'grep -q "var pcs = ths.map(function () { return 100.0 \* this.getBoundingClientRect().width / wt; }).get();" "$list" && ! grep -q "\$(this).width(pc + \"%\");" "$list"'
+    # C-10 / C-15: tabla más ancha que la tarjeta; colResizable (clase JColResizer) la fijaba al ancho de la tarjeta
+    fixed=$(rule "$css/tlania-legacy.css" 'table.tlania-standard-table.JColResizer')
+    check "$t: C-10 the standard table keeps the automatic layout over colResizable (no column narrower than its header)" \
+        'printf "%s" "$fixed" | grep -Eq "table-layout:[[:space:]]*auto[[:space:]]*!important"'
+
+    # C-10 / C-15: encabezado repetido al pie de la tabla
+    check "$t: C-10 _list.tpl has no <tfoot> repeating the header row" '! grep -qi "<tfoot" "$list"'
+    check "$t: C-10 _list.tpl keeps the bottom pager" 'grep -q "class=\"neo-table-footer-row\"" "$list" && grep -q "id=\"pagedown\"" "$list"'
+
+    # C-11: menú «Descargar»
+    check "$t: C-11 both export buttons announce the menu (aria-haspopup, aria-expanded, aria-controls)" \
+        '[ "$(grep -cE "id=\"(export_button|neo-table-button-download-right)\"[^>]*aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"subMenuExport\"" "$list")" -eq 2 ]'
+    check "$t: C-11 _list.tpl toggles the export menu on click" \
+        'grep -q "\$exportButtons.on(\"click\", function (e) {" "$list" && grep -q "\$exportMenu.hasClass(\"neo-display-none\") ? openExport() : closeExport(false);" "$list"'
+    check "$t: C-11 the export menu closes on an outside click and on Escape" \
+        'grep -q "if (!\$(e.target).closest(\"#subMenuExport, #export_button, #neo-table-button-download-right\").length) closeExport(false);" "$list" && grep -q "if (e.key === \"Escape\"" "$list"'
+    menu=$(rule "$css/tlania-legacy.css" '#subMenuExport')
+    check "$t: C-11 the export menu is a fixed dropdown (not clipped by the scrolling card) drawn with the theme tokens" \
+        'printf "%s" "$menu" | grep -Eq "position:[[:space:]]*fixed" && printf "%s" "$menu" | grep -q "background: var(--tl-surface)" && printf "%s" "$menu" | grep -q "border: 1px solid var(--tl-outline)" && ! printf "%s" "$menu" | grep -Eq "#[0-9a-fA-F]{3,6}"'
+
+    # C-15: nombres del menú lateral cortados
+    label=$(rule "$css/tlania-layout.css" '.tl-nav__label')
+    check "$t: C-15 sidebar labels wrap instead of being cut with an ellipsis" \
+        'printf "%s" "$label" | grep -Eq "white-space:[[:space:]]*normal" && ! printf "%s" "$label" | grep -Eq "text-overflow:[[:space:]]*ellipsis|overflow:[[:space:]]*hidden"'
+    check "$t: C-15 the sidebar width is unchanged (--tl-nav-w: 248px)" 'grep -Eq "\-\-tl-nav-w:[[:space:]]*248px" "$css/tlania-tokens.css"'
+
+    # A-05: aviso «Sin permisos» (paloSantoNavigation::emptyMenuNotice de tlania-framework: tarjeta de inicio de sesión sin héroe)
+    stage=$(rule "$css/tlania-login.css" '.tl-login__stage:not(:has(.tl-login__hero))')
+    check "$t: A-05 a login stage without the hero (no-permissions notice) has one centred column" \
+        'printf "%s" "$stage" | grep -Eq "grid-template-columns:[[:space:]]*1fr;"'
+    link=$(rule "$css/tlania-login.css" 'a.tl-login__submit')
+    check "$t: A-05 the logout link of the notice looks like the primary button (centred text, no underline)" \
+        'printf "%s" "$link" | grep -Eq "display:[[:space:]]*flex" && printf "%s" "$link" | grep -Eq "align-items:[[:space:]]*center" && printf "%s" "$link" | grep -Eq "justify-content:[[:space:]]*center" && printf "%s" "$link" | grep -Eq "text-decoration:[[:space:]]*none"'
+    check "$t: A-05 the primary login button keeps its look (button.tl-login__submit unchanged)" \
+        'printf "%s" "$(rule "$css/tlania-login.css" ".tl-login__submit")" | grep -q "background: var(--tl-primary)"'
 done
 
 finish
