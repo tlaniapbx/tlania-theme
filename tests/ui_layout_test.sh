@@ -153,6 +153,8 @@ for t in tlania tlania3; do
         'grep -q "\$exportButtons.on(\"click\", function (e) {" "$list" && grep -q "\$exportMenu.hasClass(\"neo-display-none\") ? openExport() : closeExport(false);" "$list"'
     check "$t: C-11 the export menu closes on an outside click and on Escape" \
         'grep -q "if (!\$(e.target).closest(\"#subMenuExport, #export_button, #neo-table-button-download-right\").length) closeExport(false);" "$list" && grep -q "if (e.key === \"Escape\"" "$list"'
+    check "$t: C-11 a list without export keeps the arrow keys and Escape (keydown ignores a missing menu)" \
+        'grep -q "if (!\$exportMenu.length || \$exportMenu.hasClass(\"neo-display-none\")) return;" "$list"'
     menu=$(rule "$css/tlania-legacy.css" '#subMenuExport')
     check "$t: C-11 the export menu is a fixed dropdown (not clipped by the scrolling card) drawn with the theme tokens" \
         'printf "%s" "$menu" | grep -Eq "position:[[:space:]]*fixed" && printf "%s" "$menu" | grep -q "background: var(--tl-surface)" && printf "%s" "$menu" | grep -q "border: 1px solid var(--tl-outline)" && ! printf "%s" "$menu" | grep -Eq "#[0-9a-fA-F]{3,6}"'

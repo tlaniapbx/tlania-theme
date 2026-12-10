@@ -299,7 +299,8 @@ $(document).ready(function() {
         if (!$(e.target).closest("#subMenuExport, #export_button, #neo-table-button-download-right").length) closeExport(false);
     });
     $(document).on("keydown", function (e) {
-        if ($exportMenu.hasClass("neo-display-none")) return;
+        // sin menú (lista sin exportación) no hay nada que atender: las flechas y Escape siguen su curso normal
+        if (!$exportMenu.length || $exportMenu.hasClass("neo-display-none")) return;
         if (e.key === "Escape") { e.preventDefault(); closeExport(true); return; }
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
         var items = exportItems(), i = items.index(document.activeElement);
