@@ -119,6 +119,16 @@ table.dataTable thead .sorting_asc::after { content: " ▲"; font-size: 9px; }
 table.dataTable thead .sorting_desc::after { content: " ▼"; font-size: 9px; }
 table.dataTable.no-footer { border-bottom: 1px solid var(--tl-outline) !important; }
 .dt-buttons .dt-button, .dt-buttons .btn { margin-right: 6px; }
+/* A7D-03: fila seleccionada de DataTables Select (Grabaciones). La hoja de Select pinta la fila en #08c con texto blanco y
+   enlaces #a2d4ed, pero el rayado y el hover del tema cubren las celdas y dejaban los enlaces en 1.4:1. La fila marcada usa el
+   tinte, el texto y los enlaces del tema (≥ 5.7:1 en claro y oscuro) y una barra verde (--tl-link, ≥ 6:1 en los dos modos)
+   en su primera celda, que sigue a la vista con el puntero encima. Los colores en línea de los módulos (duración verde, aviso rojo, «desconocido» gris) pasan a los tokens. */
+table.dataTable > tbody > tr.selected > td { color: var(--tl-text) !important; background: var(--tl-primary-soft) !important; }
+table.dataTable > tbody > tr.selected > td:first-child { box-shadow: inset 4px 0 0 var(--tl-link); }
+table.dataTable > tbody > tr.selected > td a:not(.btn) { color: var(--tl-link); }
+table.dataTable > tbody > tr.selected > td [style*="color:green"] { color: var(--tl-success) !important; }
+table.dataTable > tbody > tr.selected > td [style*="color:red"] { color: var(--tl-danger) !important; }
+table.dataTable > tbody > tr.selected > td font[color] { color: var(--tl-text-muted); }
 
 /* ---------- Chosen y bootstrap-select ---------- */
 .chosen-container { font-family: var(--tl-font); font-size: var(--tl-fs-body); }
