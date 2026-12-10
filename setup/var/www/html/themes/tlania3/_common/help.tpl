@@ -20,7 +20,7 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 *}
 
-<html lang="es-MX" data-tl-mode="dark">
+<html lang="{if empty($LANG) || $LANG == 'es'}es-MX{else}{$LANG|replace:'_':'-'|escape}{/if}" data-tl-mode="dark">
   <head>
     <meta charset="utf-8">
     <title>TLANIA - {$titulo}</title>

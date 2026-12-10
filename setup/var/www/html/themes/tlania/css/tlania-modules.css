@@ -89,6 +89,9 @@ div.neo-applet-processes-menu {
 
 /* ---------- DataTables (cdrreport, monitoring, sec_rules) ---------- */
 .dataTables_wrapper { font-size: var(--tl-fs-body); color: var(--tl-text); }
+/* VT2: el relleno lateral de 10 px de cdrreport (style.css) sacaba la tabla 9 px de su contenedor: DataTables Responsive
+   decide las columnas visibles con el ancho exterior del contenedor (offsetWidth), relleno incluido. */
+.neo-module-content .dataTables_wrapper { padding-left: 0; padding-right: 0; }
 .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter,
 .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_paginate { padding: 12px 0; color: var(--tl-text-muted) !important; }
 .dataTables_wrapper .dataTables_filter input { margin-left: 8px; }
@@ -214,3 +217,18 @@ td.tl-empty-cell { padding: 0 !important; background: var(--tl-surface) !importa
 :where(html[data-tl-mode="dark"]) .neo-module-content td, :where(html[data-tl-mode="dark"]) .neo-module-content b,
 :where(html[data-tl-mode="dark"]) .neo-module-content th { color: var(--tl-text); }
 .neo-module-content h3[style*="990033"], .neo-module-content h3 font[color="#990033"] { color: var(--tl-danger) !important; }
+
+/* ---------- Calendario (tlania-agenda) en tableta y celular ---------- */
+/* T6-09: la página pone el selector de fecha y FullCalendar en dos celdas de un tabForm (10 % y 90 %); por debajo de 1200 px
+   FullCalendar no cabía junto al selector y la tabla crecía hasta 1100 px. La cuadrícula del mes pasa debajo del selector. */
+@media (max-width: 1199px) {
+  #formCalendar > table.tabForm > tbody > tr > td { display: block; width: auto !important; }
+  #formCalendar #calendar_toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  #formCalendar #calendar_buttonbox { flex: 1 0 100%; }
+  #formCalendar #calendar_ical_links { margin-top: 0; }
+}
+@media (max-width: 1199px) {
+  /* los botones de FullCalendar (anterior, siguiente, hoy, vistas) y el título se apilan en lugar de ensanchar la página */
+  #calendar_main .fc-header, #calendar_main .fc-header tr { display: block; }
+  #calendar_main .fc-header td { display: block; text-align: center; white-space: normal; }
+}

@@ -124,6 +124,12 @@ form.tlania-standard-formgrid {
   background: var(--tl-subtle); border-bottom: 1px solid var(--tl-outline);
 }
 #neo-table-header-filterrow.neo-display-none { display: none; }
+/* VT2: con una tabla más ancha que la tarjeta (F-035) solo se desplaza la tabla; la barra de botones, el filtro, el aviso
+   «Filtro aplicado» y el paginador quedan fijos a la izquierda. z-index 3: por encima del encabezado fijo de la tabla (2),
+   para que el menú «Descargar» de la barra no quede debajo de él. */
+form.tlania-standard-formgrid > .neo-table-header-row, form.tlania-standard-formgrid > #neo-table-header-filterrow, form.tlania-standard-formgrid > .neo-table-filter-controls, form.tlania-standard-formgrid > .neo-table-footer-row {
+  position: sticky; left: 0; z-index: 3;
+}
 .neo-table-filter-controls table td { padding: 4px 8px 4px 0; border: 0; }
 .neo-filter-control { display: inline-flex; align-items: center; gap: 6px; }
 .neo-table-button-filter-left, .neo-table-button-filter-right, #neo-table-filter-button, #neo-table-filter-button-arrow {
@@ -222,7 +228,15 @@ table.tlania-standard-table td a { font-weight: 500; }
 .appletwindow .appletwindow_topbar { display: flex !important; height: auto !important; position: relative; }
 .appletwindow .appletwindow_title, .appletwindow .appletwindow_widgets { position: static !important; float: none !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; line-height: 1.3 !important; }
 .appletwindow .appletrefresh .fa { color: var(--tl-text-muted) !important; }
-@media (max-width: 1000px) { #applet_grid, #applet_grid > tbody, #applet_grid > tbody > tr, #applet_grid td.appletcolumn { display: block; width: 100% !important; margin: 0; padding: 0 !important; } }
+@media (max-width: 1000px) {
+  #applet_grid, #applet_grid > tbody, #applet_grid > tbody > tr, #applet_grid td.appletcolumn { display: block; width: 100% !important; margin: 0; padding: 0 !important; }
+  /* T6-11: 1_style.css fija la tarjeta a 474 px (flotante) y la espera a 470 px; en celular la página medía 490 px */
+  .appletwindow, .appletwindow_wait { width: auto !important; float: none !important; }
+  /* los tres indicadores de Recursos del Sistema (152 px cada uno, en un bloque de 165 px de alto) pasan a la línea siguiente */
+  .appletwindow_fullcontent div:has(> #cpugauge) { display: flex; flex-wrap: wrap; justify-content: center; height: auto !important; }
+  .appletwindow_fullcontent div:has(> #cpugauge) > div { float: none !important; }
+  .appletwindow .appletwindow_fullcontent { overflow-x: auto !important; }
+}
 
 /* ---------- Modales y paneles de Bootstrap ---------- */
 .modal-content { border: 1px solid var(--tl-outline); border-radius: var(--tl-radius-lg); box-shadow: var(--tl-shadow-lg); font-family: var(--tl-font); }
@@ -289,6 +303,16 @@ table.tlania-standard-table td a { font-weight: 500; }
 /* jQuery UI le pone z-index: 1 en línea; sin esto el calendario queda bajo el encabezado fijo de las tablas (z-index 2) */
 .ui-datepicker { padding: 8px !important; box-shadow: var(--tl-shadow-lg); z-index: 30 !important; }
 .ui-datepicker .ui-datepicker-header { border: 0 !important; background: none !important; }
+/* T6-12: el relleno de los selectores del tema (12 px + 32 px de la flecha) dejaba 24 px al año del selector de mes y año («202») */
+.ui-datepicker .ui-datepicker-title select { min-height: 30px; padding: 0 22px 0 8px !important; background-position: right 6px center !important; }
+/* El botón de los campos de fecha (paloSantoForm: buttonImage images/calendar.gif) dibuja el icono de calendario del tema;
+   el relleno izquierdo deja sin espacio a la imagen original. */
+img.ui-datepicker-trigger {
+  box-sizing: border-box; width: 36px; height: 36px; padding: 0 0 0 36px; margin-left: 4px; vertical-align: middle; cursor: pointer;
+  border: 1px solid var(--tl-outline); border-radius: var(--tl-radius);
+  background: var(--tl-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2352616B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E") no-repeat center / 18px 18px;
+}
+img.ui-datepicker-trigger:hover { border-color: var(--tl-control-border); background-color: var(--tl-subtle); }
 .ui-autocomplete { max-height: 360px; overflow-y: auto; padding: 6px !important; border-radius: var(--tl-radius-lg) !important; box-shadow: var(--tl-shadow-lg); z-index: 1060 !important; }
 .ui-autocomplete .ui-menu-item-wrapper { padding: 8px 10px !important; border: 0 !important; border-radius: var(--tl-radius); }
 .ui-autocomplete .ui-state-active { color: var(--tl-text) !important; background: var(--tl-primary-soft) !important; border: 0 !important; margin: 0 !important; }
@@ -298,8 +322,14 @@ table.tlania-standard-table td a { font-weight: 500; }
 /* ---------- Tablas adaptables ---------- */
 @media (max-width: 767px) {
   table.tlania-standard-table > thead > tr > th { position: static; }
-  .neo-module-content table.tabForm td { display: block; width: auto !important; padding: 8px 16px; border: 0; }
-  .neo-module-content table.tabForm td:first-child { padding-top: 14px; }
-  .neo-module-content table.tabForm input[type=text], .neo-module-content table.tabForm select { width: 100% !important; }
+  /* T6-09: solo las celdas del formulario; la cuadrícula del selector de fecha y la de FullCalendar (Agenda › Calendario)
+     siguen siendo tablas, si no cada día quedaba en su propia línea */
+  .neo-module-content table.tabForm td:not(.ui-datepicker-calendar td, .fc td) { display: block; width: auto !important; padding: 8px 16px; border: 0; }
+  .neo-module-content table.tabForm td:first-child:not(.ui-datepicker-calendar td, .fc td) { padding-top: 14px; }
+  .neo-module-content table.tabForm input[type=text], .neo-module-content table.tabForm select:not(.ui-datepicker select) { width: 100% !important; }
   .neo-table-header-row-navigation { margin-left: 0; }
+  /* T6-11: los renglones de texto de los applets (CPU, tiempo de actividad…) ponen el valor en posición absoluta a 120 px más
+     15 %, sin saltos de línea; en celular el valor va debajo de su etiqueta y puede partirse */
+  .appletwindow div.neo-applet-tline { height: auto; overflow: visible; margin-bottom: 6px; }
+  .appletwindow div.neo-applet-titem, .appletwindow div.neo-applet-tdesc { position: static; float: none; width: auto; margin-left: 0; padding-left: 4px; white-space: normal; overflow-wrap: anywhere; }
 }

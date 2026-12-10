@@ -12,6 +12,8 @@
 //     translations, with or without a trailing colon) render as tl-alert--info with role="status";
 //   - an explicit $mb_type (success, info, warning, danger) wins; any other value is ignored;
 //   - the box keeps id="message_error" and the div_msg_errors* classes (hide_message_error() of base.js).
+//   - T6-13: <html lang> of index, login, popup and help follows $LANG (es-MX when empty or "es", pt_BR -> pt-BR) and
+//     the footer of index and login says "based on" outside Spanish.
 // Smarty: $TLANIA_SMARTY (path to libs/Smarty.class.php), else the one tlania-framework installs.
 // Requires: php-cli, tlania-framework (or TLANIA_SMARTY).
 
@@ -97,6 +99,25 @@ foreach (array('tlania', 'tlania3') as $t) {
         && strpos($html, 'div_msg_errors_content') !== false && strpos($html, 'hide_message_error()') !== false);
     check("$t: the title and message are rendered", strpos($html, '>Mensaje<') !== false && strpos($html, 'Asterisk se ha recargado') !== false);
     check("$t: no box without mb_message", box(render($block, array('mb_title' => 'Error'))) === null);
+}
+
+// T6-13: the <html> line and the credits footer rendered for each interface language
+foreach (array('tlania', 'tlania3') as $t) {
+    foreach (array('index', 'login', 'popup', 'help') as $name) {
+        $src = file_get_contents("$top/setup/var/www/html/themes/$t/_common/$name.tpl");
+        if (!preg_match('/^<html lang=.*$/m', $src, $line)) { bad("$t: $name.tpl has an <html lang> line"); continue; }
+        foreach (array(array(null, 'es-MX'), array('es', 'es-MX'), array('en', 'en'), array('pt_BR', 'pt-BR'), array('fr', 'fr')) as $c) {
+            $vars = ($c[0] === null) ? array() : array('LANG' => $c[0]);
+            check("$t: $name.tpl renders lang=\"{$c[1]}\" for LANG=" . var_export($c[0], true),
+                preg_match('/^<html lang="' . preg_quote($c[1], '/') . '"( data-tl-mode="dark")?>$/', render($line[0], $vars)) === 1);
+        }
+        if ($name !== 'index' && $name !== 'login') continue;
+        if (!preg_match('/^.*TLANIA PBX · .*$/m', $src, $foot)) { bad("$t: $name.tpl has the credits footer"); continue; }
+        $es = strip_tags(render($foot[0], array('LANG' => 'es', 'TLANIA_LICENSED' => 'está publicado bajo la licencia', 'currentyear' => 2026)));
+        $en = strip_tags(render($foot[0], array('LANG' => 'en', 'TLANIA_LICENSED' => 'is licensed under', 'currentyear' => 2026)));
+        check("$t: $name.tpl footer in Spanish", strpos($es, 'TLANIA PBX · basado en Issabel está publicado bajo la licencia GPL · 2006–2026') !== false);
+        check("$t: $name.tpl footer in English", strpos($en, 'TLANIA PBX · based on Issabel is licensed under GPL · 2006–2026') !== false);
+    }
 }
 
 array_map('unlink', glob("$tmp/*") ?: array());

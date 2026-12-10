@@ -7,6 +7,7 @@
  * - En móvil el menú lateral es un cajón con fondo; Escape o el fondo lo cierran.
  * - Recuerda si el menú lateral está contraído (localStorage).
  * - Una tabla estándar sin filas muestra el estado vacío con Tania.
+ * - Las tablas de DataTables con Responsive se recalculan cuando terminan de cargar las fuentes del tema.
  */
 // Carpeta del tema (…/themes/<nombre>/), calculada a partir de la URL de este mismo script; así el tema
 // funciona con cualquier nombre de carpeta o ruta de instalación.
@@ -64,6 +65,16 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
     cell.colSpan = cols;
     cell.innerHTML = '<div class="tl-empty"><img src="' + imgDir + 'tania/presentando-lateral.webp" alt="" width="120" height="120"><strong>No hay registros</strong><span>Cuando agregue uno, aparecerá aquí.</span></div>';
   });
+
+  // DataTables Responsive (Reporte CDR) elige las columnas visibles al iniciar; si las fuentes del tema terminan de cargar
+  // después, las columnas miden más y la tabla sale de su contenedor. Con las fuentes listas se vuelve a calcular una vez.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      var jq = window.jQuery;
+      if (!jq || !jq.fn.dataTable || !jq.fn.dataTable.tables) { return; }
+      try { jq.fn.dataTable.tables({ visible: true, api: true }).columns.adjust().responsive.recalc(); } catch (err) {}
+    });
+  }
 })();
 
 /*
@@ -130,7 +141,8 @@ var THEME_ROOT = new URL('../', document.currentScript.src).href;
     if (!doc) { return; }
     if (doc.body) { brand(doc); }
     var root = doc.documentElement;
-    root.classList.add('tl-pbx');
+    // tl-pbx--framed: el marco está dentro de la consola (tlania-pbx.css oculta el logotipo repetido en pantalla angosta)
+    root.classList.add('tl-pbx', 'tl-pbx--framed');
     root.removeAttribute('data-tlania-theme');
     var mode = document.documentElement.getAttribute('data-tl-mode');
     if (mode) { root.setAttribute('data-tl-mode', mode); } else { root.removeAttribute('data-tl-mode'); }
