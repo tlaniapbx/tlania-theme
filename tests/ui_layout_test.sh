@@ -38,6 +38,8 @@
 #     ancho entre sus opciones; mainstyle.css daba a cada opción el 50 % y un grupo de tres medía 150 % de su celda.
 #   - T4-03: en celular el filtro propio de Reporte CDR y Grabaciones (#filters > form > table) apila sus etiquetas y campos
 #     dentro de la tarjeta; medía 940 px y desplazaba la página 550 px en horizontal.
+#   - T5B-03: el calendario emergente de los campos de fecha (#ui-datepicker-div, fuera de .neo-module-content) dibujaba la
+#     flecha nativa de sus selectores de mes y año además del relleno de 22 px de T6-12; quedaban «Di» y «202» a la vista.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -104,6 +106,8 @@ for t in tlania tlania3; do
     ysel=$(rule "$css/tlania-legacy.css" '.ui-datepicker .ui-datepicker-title select')
     check "$t: T6-12 the month and year selects of the date picker leave room for the year (narrow padding)" \
         'printf "%s" "$ysel" | grep -Eq "padding:[[:space:]]*0 22px 0 8px[[:space:]]*!important" && printf "%s" "$ysel" | grep -Eq "background-position:[[:space:]]*right 6px center[[:space:]]*!important"'
+    check "$t: T5B-03 the month and year selects of the popup date picker (outside .neo-module-content) draw the theme arrow instead of the native one (appearance: none, SVG arrow, theme border)" \
+        'printf "%s" "$ysel" | grep -Eq "(^|[;[:space:]])appearance:[[:space:]]*none" && printf "%s" "$ysel" | grep -Eq "\-webkit-appearance:[[:space:]]*none" && printf "%s" "$ysel" | grep -Eq "background-image:[[:space:]]*url\(\"data:image/svg\+xml[^)]*\)[[:space:]]*!important" && printf "%s" "$ysel" | grep -Eq "border:[[:space:]]*1px solid var\(--tl-outline\)"'
 
     # T6-11: Panel de control en celular
     m1000="max-width: 1000px"

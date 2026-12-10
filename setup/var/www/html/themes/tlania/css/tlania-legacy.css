@@ -304,7 +304,12 @@ table.tlania-standard-table td a { font-weight: 500; }
 .ui-datepicker { padding: 8px !important; box-shadow: var(--tl-shadow-lg); z-index: 30 !important; }
 .ui-datepicker .ui-datepicker-header { border: 0 !important; background: none !important; }
 /* T6-12: el relleno de los selectores del tema (12 px + 32 px de la flecha) dejaba 24 px al año del selector de mes y año («202») */
-.ui-datepicker .ui-datepicker-title select { min-height: 30px; padding: 0 22px 0 8px !important; background-position: right 6px center !important; }
+/* T5B-03: el calendario emergente de los campos de fecha (#ui-datepicker-div) cuelga de <body>, fuera de .neo-module-content;
+   sin la flecha del tema sus selectores dibujaban la nativa además de ese relleno y se leía «Di» y «202» */
+.ui-datepicker .ui-datepicker-title select { min-height: 30px; padding: 0 22px 0 8px !important; background-position: right 6px center !important;
+  appearance: none; -webkit-appearance: none; color: var(--tl-text); background-color: var(--tl-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352616B' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat; border: 1px solid var(--tl-outline); border-radius: var(--tl-radius); }
 /* El botón de los campos de fecha (paloSantoForm: buttonImage images/calendar.gif) dibuja el icono de calendario del tema;
    el relleno izquierdo deja sin espacio a la imagen original. */
 img.ui-datepicker-trigger {
