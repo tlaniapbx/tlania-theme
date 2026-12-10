@@ -16,7 +16,7 @@
 <input type="hidden" id="tlania_theme_name" value="{$THEMENAME}" />
 <input type="hidden" id="lbl_no_description" value="{$LBL_NO_STICKY}" />
 
-<a class="tl-skip" href="#neo-contentbox">Saltar al contenido</a>
+<a class="tl-skip" href="#neo-contentbox">{$SHELL_SKIP|default:'Saltar al contenido'}</a>
 
 <aside class="sidebar-menu" aria-label="Menú principal">
     <header class="logo-env">
@@ -75,7 +75,7 @@
     <div class="tl-nav__foot sidebar-collapse">
         <a href="#" class="sidebar-collapse-icon tl-nav__collapse" aria-label="Contraer o expandir el menú">
             <i class="fa fa-angle-double-left" aria-hidden="true"></i>
-            <span class="tl-nav__label">Contraer menú</span>
+            <span class="tl-nav__label">{$SHELL_COLLAPSE|default:'Contraer menú'}</span>
         </a>
     </div>
 </aside>
@@ -163,7 +163,7 @@
 <div class="tl-pagehead">
     <div class="tl-pagehead__text">
         <ol class="breadcrumb tl-breadcrumb" aria-label="Ruta de navegación">
-            <li><a href="index.php?menu=dashboard">Inicio</a></li>
+            <li><a href="index.php?menu=dashboard">{$SHELL_HOME|default:'Inicio'}</a></li>
             {foreach from=$BREADCRUMB item=value name=menu}
             <li{if $smarty.foreach.menu.last} class="active" aria-current="page"{/if}>{$value}</li>
             {/foreach}
@@ -172,10 +172,10 @@
     </div>
     <div class="tl-pagehead__actions">
         <a id="tenant-help" class="tl-btn tl-btn--ghost" href="#" onclick="popUp('help/?id_nodo={if !empty($idSubMenu2Selected)}{$idSubMenu2Selected}&name_nodo={$nameSubMenu2Selected}{else}{$idSubMenuSelected}&name_nodo={$nameSubMenuSelected}{/if}','1000','460'); return false;">
-            <i class="fa fa-life-ring" aria-hidden="true"></i><span>Ayuda</span>
+            <i class="fa fa-life-ring" aria-hidden="true"></i><span>{$SHELL_HELP|default:'Ayuda'}</span>
         </a>
         <a id="togglestickynote1" class="tl-btn tl-btn--ghost" href="#">
-            <i class="fa fa-sticky-note-o" aria-hidden="true"></i><span>Notas</span>
+            <i class="fa fa-sticky-note-o" aria-hidden="true"></i><span>{$SHELL_NOTES|default:'Notas'}</span>
         </a>
     </div>
 </div>
