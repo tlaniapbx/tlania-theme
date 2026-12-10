@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {* Tema tlania (México Claro): inicio de sesión. *}
-<html lang="es-MX">
+<html lang="{if empty($LANG) || $LANG == 'es'}es-MX{else}{$LANG|replace:'_':'-'|escape}{/if}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,7 +56,7 @@
                 <button type="submit" class="tl-login__submit" name="submit_login">{$SUBMIT}</button>
             </form>
         </div>
-        <p class="tl-login__foot">TLANIA PBX · basado en <a href="http://www.issabel.org" target="_blank" rel="noopener">Issabel</a> {$TLANIA_LICENSED} <a href="http://www.opensource.org/licenses/gpl-license.php" target="_blank" rel="noopener">GPL</a> · 2006–{$currentyear}</p>
+        <p class="tl-login__foot">TLANIA PBX · {if empty($LANG) || $LANG == 'es'}basado en <a href="http://www.issabel.org" target="_blank" rel="noopener">Issabel</a>{else}based on <a href="http://www.issabel.org" target="_blank" rel="noopener">Issabel</a>{/if} {$TLANIA_LICENSED} <a href="http://www.opensource.org/licenses/gpl-license.php" target="_blank" rel="noopener">GPL</a> · 2006–{$currentyear}</p>
     </section>
 </main>
 <div class="tl-login__cenefa" aria-hidden="true"></div>

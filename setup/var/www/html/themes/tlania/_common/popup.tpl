@@ -39,7 +39,7 @@
   +----------------------------------------------------------------------+
   $Id: popup.tpl,v 1.1.1.1 2007/07/06 21:31:56 gcarrillo Exp $
 *}
-<html lang="es-MX">
+<html lang="{if empty($LANG) || $LANG == 'es'}es-MX{else}{$LANG|replace:'_':'-'|escape}{/if}">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <title>TLANIA</title>

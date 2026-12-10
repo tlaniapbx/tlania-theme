@@ -31,6 +31,11 @@ html.tl-pbx :focus-visible { outline: 2px solid var(--tl-focus); outline-offset:
 html.tl-pbx h1, html.tl-pbx h2, html.tl-pbx h3, html.tl-pbx h4, html.tl-pbx h5, html.tl-pbx .title, html.tl-pbx .subtitle { font-family: var(--tl-font); color: var(--tl-text); letter-spacing: -.01em; }
 html.tl-pbx h2, html.tl-pbx .title { font-size: 22px; font-weight: 700; }
 html.tl-pbx h4 { font-size: 15px; font-weight: 600; }
+/* T6-12: barras de sección de los formularios (h5 de components.class.php) y título de la página; mainstyle.css les pone
+   fondo #eee y gris #666, que en tlania3 dejaban el texto claro del tema sobre gris claro y el título casi invisible
+   (solo en el modo oscuro: el tema claro conserva el aspecto de mainstyle.css) */
+html.tl-pbx[data-tl-mode="dark"] h5, html.tl-pbx[data-tl-mode="dark"] .h5 { color: var(--tl-text); background-color: var(--tl-subtle); border-bottom-color: var(--tl-outline); }
+html.tl-pbx[data-tl-mode="dark"] div.content > h2, html.tl-pbx[data-tl-mode="dark"] div.content > div > h2, html.tl-pbx[data-tl-mode="dark"] .table > tbody > tr > td > h2 { color: var(--tl-text); }
 html.tl-pbx hr { background: var(--tl-outline); height: 1px; }
 html.tl-pbx code, html.tl-pbx pre, html.tl-pbx tt { font-family: var(--tl-mono); }
 
@@ -114,6 +119,8 @@ html.tl-pbx .graphok:not(.datavalue), html.tl-pbx .graphbox .bargraph.graphok { 
 html.tl-pbx .graphwarn { background: var(--tl-gold) !important; opacity: .35; }
 html.tl-pbx .grapherror { background: var(--tl-red) !important; opacity: .3; }
 html.tl-pbx .notification { border-radius: var(--tl-radius); }
+/* T6-12: el aviso sin color de Bulma (fondo whitesmoke) con el texto claro de tlania3 era ilegible (solo modo oscuro) */
+html.tl-pbx[data-tl-mode="dark"] .notification:not([class*="is-"]) { color: var(--tl-text); background-color: var(--tl-subtle); }
 
 /* ---------- Tablas ---------- */
 html.tl-pbx .table, html.tl-pbx table.alt_table { color: var(--tl-text); background: var(--tl-surface); }
@@ -193,3 +200,23 @@ html.tl-pbx .datavalue.graphok, html.tl-pbx .datavalue.graphok a { color: var(--
 html.tl-pbx .datavalue.graphok, html.tl-pbx .datavalue.grapherror, html.tl-pbx .datavalue.graphwarn { background: transparent !important; opacity: 1 !important; font-weight: 600; }
 html.tl-pbx .datavalue.grapherror, html.tl-pbx .datavalue.grapherror a { color: var(--tl-danger) !important; }
 html.tl-pbx .datavalue.graphwarn, html.tl-pbx .datavalue.graphwarn a { color: var(--tl-warning) !important; }
+
+/* ---------- Marco angosto (tableta y celular) ---------- */
+/* T6-10: las consultas de medios de este marco miden el iframe, no la ventana: a 1200 px de ventana el marco mide unos 900 px,
+   así que estas reglas no cambian el escritorio. */
+@media (max-width: 1023px) {
+  /* mainstyle.css fija la cabecera a 800 px de ancho mínimo: el buscador quedaba fuera del marco */
+  html.tl-pbx #header { min-width: 0; }
+}
+@media (max-width: 768px) {
+  /* la lista de la derecha (extensiones, troncales…) se apila en el flujo, arriba del formulario, en lugar de deslizarse
+     fuera del marco; pbxlib.js le pone right: -275px en línea al plegarla y al abrir en pantalla angosta */
+  html.tl-pbx .rnav { position: static !important; width: auto !important; max-height: none; margin: 0 0 16px; right: auto !important; }
+  html.tl-pbx .rnav ul { max-width: none; max-height: 40vh; }
+  html.tl-pbx #collapsemenuicon { display: none !important; }
+  /* dentro de la consola el encabezado de la página ya muestra el logotipo; el marco conserva solo la hamburguesa */
+  html.tl-pbx.tl-pbx--framed .navbar-brand > .navbar-item:first-child { display: none; }
+  /* cada etiqueta queda arriba de su campo; antes la fila medía lo que el selector más largo y el formulario se cortaba */
+  html.tl-pbx #page_body table.table.is-borderless.is-narrow > tbody, html.tl-pbx #page_body table.table.is-borderless.is-narrow > tbody > tr, html.tl-pbx #page_body table.table.is-borderless.is-narrow > tbody > tr > td { display: block; width: auto; }
+  html.tl-pbx #page_body table.table.is-borderless.is-narrow { overflow-x: visible; }
+}

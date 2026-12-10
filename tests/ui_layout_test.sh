@@ -28,6 +28,9 @@
 #   - Tabla estándar más ancha que su tarjeta: _common/_list.tpl mide todos los encabezados antes de fijar sus anchos (%).
 #   - PBA-054: con el estilo de Bootstrap de DataTables (Reporte CDR) la clase paginate_button va en el <li> y el botón es
 #     su <a> flotante; el <li> no se dibuja (sin borde, fondo ni ancho mínimo), si no cada botón deja un círculo vacío.
+#   - T6-09 a T6-13 y VT2 (revisión transversal alpha6): Calendario, Panel de control, administración de la PBX en celular y
+#     tableta, colores de tlania3 en la PBX, idioma del documento, aviso de filtro fijo, CDR dentro de su contenedor y el
+#     botón de los campos de fecha. Las reglas de pantallas angostas se buscan dentro de su @media (mrule).
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -63,9 +66,103 @@ rule() {
         }'
 }
 
+# Declaraciones de la regla cuyo selector es exactamente $3 dentro de los bloques @media ($2) del archivo $1.
+mrule() {
+    MQ="$2" perl -0777 -ne 's|/\*.*?\*/||gs; my $q = $ENV{MQ}; while (/\@media\s*\(\Q$q\E\)\s*(\{((?:[^{}]++|(?1))*)\})/g) { print "$2\n" }' "$1" |
+        rule /dev/stdin "$3"
+}
+
 for t in tlania tlania3; do
     css=$THEMES/$t/css
     [ -d "$css" ] || { bad "$t/css exists"; continue; }
+
+    # T6-09: Calendario en celular y tableta
+    m767="max-width: 767px"
+    check "$t: T6-09 the phone layout no longer stacks every cell under a tabForm (the date picker and FullCalendar grids kept as tables)" \
+        '[ -z "$(mrule "$css/tlania-legacy.css" "$m767" ".neo-module-content table.tabForm td")" ]'
+    stackcell=$(mrule "$css/tlania-legacy.css" "$m767" '.neo-module-content table.tabForm td:not(.ui-datepicker-calendar td, .fc td)')
+    check "$t: T6-09 the phone layout still stacks the form cells of a tabForm (display: block)" \
+        'printf "%s" "$stackcell" | grep -Eq "display:[[:space:]]*block" && printf "%s" "$stackcell" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important"'
+    fullw=$(mrule "$css/tlania-legacy.css" "$m767" '.neo-module-content table.tabForm input[type=text], .neo-module-content table.tabForm select:not(.ui-datepicker select)')
+    check "$t: T6-09 the phone layout widens the tabForm fields but not the month and year selects of the date picker" \
+        'printf "%s" "$fullw" | grep -Eq "width:[[:space:]]*100%[[:space:]]*!important"'
+    calstack=$(mrule "$css/tlania-modules.css" "max-width: 1199px" '#formCalendar > table.tabForm > tbody > tr > td')
+    check "$t: T6-09 below 1200 px the calendar puts the month grid under the date picker (display: block, width: auto)" \
+        'printf "%s" "$calstack" | grep -Eq "display:[[:space:]]*block" && printf "%s" "$calstack" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important"'
+    fch=$(mrule "$css/tlania-modules.css" "max-width: 1199px" '#calendar_main .fc-header td')
+    check "$t: T6-09 below 1200 px the FullCalendar buttons and title stack instead of widening the page" \
+        'printf "%s" "$fch" | grep -Eq "display:[[:space:]]*block" && printf "%s" "$fch" | grep -Eq "white-space:[[:space:]]*normal"'
+    check "$t: T6-09 the tabForm keeps its desktop card (width: 100% !important, separate borders)" \
+        'printf "%s" "$(rule "$css/tlania-legacy.css" ".neo-module-content table.tabForm")" | grep -q "width: 100% !important; margin: 0 0 20px"'
+    ysel=$(rule "$css/tlania-legacy.css" '.ui-datepicker .ui-datepicker-title select')
+    check "$t: T6-12 the month and year selects of the date picker leave room for the year (narrow padding)" \
+        'printf "%s" "$ysel" | grep -Eq "padding:[[:space:]]*0 22px 0 8px[[:space:]]*!important" && printf "%s" "$ysel" | grep -Eq "background-position:[[:space:]]*right 6px center[[:space:]]*!important"'
+
+    # T6-11: Panel de control en celular
+    m1000="max-width: 1000px"
+    acard=$(mrule "$css/tlania-legacy.css" "$m1000" '.appletwindow, .appletwindow_wait')
+    check "$t: T6-11 below 1000 px the applet card takes the column width instead of the module's 474 px" \
+        'printf "%s" "$acard" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important" && printf "%s" "$acard" | grep -Eq "float:[[:space:]]*none[[:space:]]*!important"'
+    gauges=$(mrule "$css/tlania-legacy.css" "$m1000" '.appletwindow_fullcontent div:has(> #cpugauge)')
+    check "$t: T6-11 below 1000 px the CPU, RAM and Swap gauges wrap inside the card (flex-wrap, height: auto)" \
+        'printf "%s" "$gauges" | grep -Eq "flex-wrap:[[:space:]]*wrap" && printf "%s" "$gauges" | grep -Eq "height:[[:space:]]*auto[[:space:]]*!important"'
+    afull=$(mrule "$css/tlania-legacy.css" "$m1000" '.appletwindow .appletwindow_fullcontent')
+    check "$t: T6-11 below 1000 px a wide applet content scrolls inside its card" \
+        'printf "%s" "$afull" | grep -Eq "overflow-x:[[:space:]]*auto[[:space:]]*!important"'
+
+    tline=$(mrule "$css/tlania-legacy.css" "$m767" '.appletwindow div.neo-applet-titem, .appletwindow div.neo-applet-tdesc')
+    check "$t: T6-11 on a phone each applet value goes under its label and may wrap (position: static, white-space: normal)" \
+        'printf "%s" "$tline" | grep -Eq "position:[[:space:]]*static" && printf "%s" "$tline" | grep -Eq "white-space:[[:space:]]*normal"'
+
+    # VT2: aviso «Filtro aplicado» y Reporte CDR
+    pinned=$(rule "$css/tlania-legacy.css" 'form.tlania-standard-formgrid > .neo-table-header-row, form.tlania-standard-formgrid > #neo-table-header-filterrow, form.tlania-standard-formgrid > .neo-table-filter-controls, form.tlania-standard-formgrid > .neo-table-footer-row')
+    check "$t: VT2 the filter bar, the applied filter notice and the pager stay in view while a wide table scrolls (sticky, left: 0)" \
+        'printf "%s" "$pinned" | grep -Eq "position:[[:space:]]*sticky" && printf "%s" "$pinned" | grep -Eq "left:[[:space:]]*0" && printf "%s" "$pinned" | grep -Eq "z-index:[[:space:]]*3"'
+    dtw=$(rule "$css/tlania-modules.css" '.neo-module-content .dataTables_wrapper')
+    check "$t: VT2 the DataTables wrapper has no side padding (DataTables Responsive measures its outer width)" \
+        'printf "%s" "$dtw" | grep -Eq "padding-left:[[:space:]]*0" && printf "%s" "$dtw" | grep -Eq "padding-right:[[:space:]]*0"'
+    check "$t: VT2 tlania-theme.js recalculates the responsive DataTables tables once the theme fonts are loaded" \
+        'grep -q "document.fonts.ready.then(function () {" "$THEMES/$t/js/tlania-theme.js" && grep -q "jq.fn.dataTable.tables({ visible: true, api: true }).columns.adjust().responsive.recalc();" "$THEMES/$t/js/tlania-theme.js"'
+    trig=$(rule "$css/tlania-legacy.css" 'img.ui-datepicker-trigger')
+    check "$t: VT2 the date field button draws the theme calendar icon over the old calendar.gif (image hidden by padding)" \
+        'printf "%s" "$trig" | grep -Eq "box-sizing:[[:space:]]*border-box" && printf "%s" "$trig" | grep -Eq "padding:[[:space:]]*0 0 0 36px" && printf "%s" "$trig" | grep -q "url(\"data:image/svg+xml"'
+
+    # T6-10 y T6-12: administración de la PBX
+    pbx=$css/tlania-pbx.css
+    m768="max-width: 768px"
+    rnav=$(mrule "$pbx" "$m768" 'html.tl-pbx .rnav')
+    check "$t: T6-10 in a narrow frame the right-hand list sits in the page flow (position: static, full width)" \
+        'printf "%s" "$rnav" | grep -Eq "position:[[:space:]]*static[[:space:]]*!important" && printf "%s" "$rnav" | grep -Eq "width:[[:space:]]*auto[[:space:]]*!important"'
+    check "$t: T6-10 in a narrow frame the list toggle button is hidden" \
+        'printf "%s" "$(mrule "$pbx" "$m768" "html.tl-pbx #collapsemenuicon")" | grep -Eq "display:[[:space:]]*none[[:space:]]*!important"'
+    prow=$(mrule "$pbx" "$m768" 'html.tl-pbx #page_body table.table.is-borderless.is-narrow > tbody, html.tl-pbx #page_body table.table.is-borderless.is-narrow > tbody > tr, html.tl-pbx #page_body table.table.is-borderless.is-narrow > tbody > tr > td')
+    check "$t: T6-10 in a narrow frame each label goes above its field (form rows stacked)" \
+        'printf "%s" "$prow" | grep -Eq "display:[[:space:]]*block" && printf "%s" "$prow" | grep -Eq "width:[[:space:]]*auto"'
+    check "$t: T6-10 below 1024 px the PBX header drops the 800 px minimum width" \
+        'printf "%s" "$(mrule "$pbx" "max-width: 1023px" "html.tl-pbx #header")" | grep -Eq "min-width:[[:space:]]*0"'
+    check "$t: T6-10 in a narrow frame the PBX logo is hidden inside the console (the console header already shows it)" \
+        'printf "%s" "$(mrule "$pbx" "$m768" "html.tl-pbx.tl-pbx--framed .navbar-brand > .navbar-item:first-child")" | grep -Eq "display:[[:space:]]*none"'
+    check "$t: T6-10 tlania-theme.js marks the PBX frame (tl-pbx--framed)" \
+        'grep -q "root.classList.add('"'"'tl-pbx'"'"', '"'"'tl-pbx--framed'"'"');" "$THEMES/$t/js/tlania-theme.js"'
+    h5=$(rule "$pbx" 'html.tl-pbx[data-tl-mode="dark"] h5, html.tl-pbx[data-tl-mode="dark"] .h5')
+    check "$t: T6-12 in tlania3 the section bars of the PBX forms use the theme colors (subtle background, theme text)" \
+        'printf "%s" "$h5" | grep -q "background-color: var(--tl-subtle)" && printf "%s" "$h5" | grep -q "color: var(--tl-text)"'
+    note=$(rule "$pbx" 'html.tl-pbx[data-tl-mode="dark"] .notification:not([class*="is-"])')
+    check "$t: T6-12 in tlania3 the plain Bulma notice of the PBX forms uses the theme colors" \
+        'printf "%s" "$note" | grep -q "background-color: var(--tl-subtle)" && printf "%s" "$note" | grep -q "color: var(--tl-text)"'
+    h2=$(rule "$pbx" 'html.tl-pbx[data-tl-mode="dark"] div.content > h2, html.tl-pbx[data-tl-mode="dark"] div.content > div > h2, html.tl-pbx[data-tl-mode="dark"] .table > tbody > tr > td > h2')
+    check "$t: T6-12 in tlania3 the page title of the PBX forms uses the theme text color over the module gray" \
+        'printf "%s" "$h2" | grep -q "color: var(--tl-text)"'
+
+    # T6-13: idioma del documento
+    for tpl in index login popup help; do
+        check "$t: T6-13 _common/$tpl.tpl takes <html lang> from the interface language (es-MX by default)" \
+            'grep -q "<html lang=\"{if empty(\$LANG) || \$LANG == '"'"'es'"'"'}es-MX{else}{\$LANG|replace:'"'"'_'"'"':'"'"'-'"'"'|escape}{/if}\"" "$THEMES/$t/_common/$tpl.tpl"'
+    done
+    for tpl in index login; do
+        check "$t: T6-13 the footer of _common/$tpl.tpl says «based on» outside Spanish" \
+            'grep -q "TLANIA PBX · {if empty(\$LANG) || \$LANG == '"'"'es'"'"'}basado en <a [^{]*>Issabel</a>{else}based on <a [^{]*>Issabel</a>{/if} {\$TLANIA_LICENSED}" "$THEMES/$t/_common/$tpl.tpl"'
+    done
 
     # F-035 / AGE-009
     grid=$(rule "$css/tlania-legacy.css" 'form.tlania-standard-formgrid')
