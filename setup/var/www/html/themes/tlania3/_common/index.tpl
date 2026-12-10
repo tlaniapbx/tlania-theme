@@ -58,7 +58,7 @@
         </div><!-- neo-contentbox -->
 
         <footer class="tl-footer">
-            <span>TLANIA PBX · {if empty($LANG) || $LANG == 'es'}basado en <a href="http://www.issabel.org" target="_blank" rel="noopener">Issabel</a>{else}based on <a href="http://www.issabel.org" target="_blank" rel="noopener">Issabel</a>{/if} {$TLANIA_LICENSED} <a href="http://www.opensource.org/licenses/gpl-license.php" target="_blank" rel="noopener">GPL</a> · 2006–{$currentyear}</span>
+            <span>TLANIA PBX · {if empty($LANG) || $LANG == 'es'}basado en Issabel{else}based on Issabel{/if} {$TLANIA_LICENSED} <a href="http://www.opensource.org/licenses/gpl-license.php" target="_blank" rel="noopener">GPL</a> · 2006–{$currentyear}</span>
         </footer>
         </div><!-- main-content -->
 
