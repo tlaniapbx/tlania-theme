@@ -189,7 +189,7 @@ for t in tlania tlania3; do
     done
     for tpl in index login; do
         check "$t: T6-13 the footer of _common/$tpl.tpl says «based on» outside Spanish" \
-            'grep -q "TLANIA PBX · {if empty(\$LANG) || \$LANG == '"'"'es'"'"'}basado en <a [^{]*>Issabel</a>{else}based on <a [^{]*>Issabel</a>{/if} {\$TLANIA_LICENSED}" "$THEMES/$t/_common/$tpl.tpl"'
+            'grep -q "TLANIA PBX · {if empty(\$LANG) || \$LANG == '"'"'es'"'"'}basado en Issabel{else}based on Issabel{/if} {\$TLANIA_LICENSED}" "$THEMES/$t/_common/$tpl.tpl"'
     done
 
     # B-014: Panel del Operador con el aspecto del tema
