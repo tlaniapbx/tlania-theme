@@ -204,6 +204,11 @@ html.tl-pbx .datavalue.graphwarn, html.tl-pbx .datavalue.graphwarn a { color: va
 /* ---------- Marco angosto (tableta y celular) ---------- */
 /* T6-10: las consultas de medios de este marco miden el iframe, no la ventana: a 1200 px de ventana el marco mide unos 900 px,
    así que estas reglas no cambian el escritorio. */
+/* VT6: mainstyle.css da a cada opción de un .radiotoggle el 50 % de la fila por debajo de 800 px, sin salto de línea; un grupo
+   de tres opciones (por ejemplo «Nunca») medía 150 % de su celda. Las opciones reparten la fila. */
+@media (max-width: 800px) {
+  html.tl-pbx .radiotoggle input + label { flex: 1 1 0; min-width: 0; }
+}
 @media (max-width: 1023px) {
   /* mainstyle.css fija la cabecera a 800 px de ancho mínimo: el buscador quedaba fuera del marco */
   html.tl-pbx #header { min-width: 0; }

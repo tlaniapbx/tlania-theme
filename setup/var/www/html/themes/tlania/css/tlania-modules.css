@@ -186,11 +186,25 @@ td.tl-empty-cell { padding: 0 !important; background: var(--tl-surface) !importa
 .neo-module-content legend { color: var(--tl-text) !important; border-bottom-color: var(--tl-outline) !important; font: 600 var(--tl-fs-h3, 16px) var(--tl-font); }
 
 /* ---------- Panel del operador (control_panel) ---------- */
-.neo-module-content .containerAll { background: var(--tl-canvas) !important; color: var(--tl-text); }
+.neo-module-content .containerAll {
+  background: var(--tl-canvas) !important; color: var(--tl-text);
+  border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius-lg); box-shadow: none;
+}
 .neo-module-content .Registered, .neo-module-content .NotRegistered {
   background: var(--tl-surface) !important; border-color: var(--tl-outline) !important; color: var(--tl-text) !important; border-radius: var(--tl-radius);
 }
-.neo-module-content li.pbxpanel { background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius); }
+.neo-module-content li.pbxpanel { background: var(--tl-surface) !important; border: 1px solid var(--tl-outline) !important; border-radius: var(--tl-radius); font-family: var(--tl-font); }
+/* B-014: los contadores de extensiones en línea y fuera de línea traen en línea un contorno negro (text-shadow) */
+.neo-module-content .Count-Registered, .neo-module-content .Count-NotRegistered { text-shadow: none !important; }
+.neo-module-content .Count-Registered { color: var(--tl-success) !important; }
+.neo-module-content .Count-NotRegistered { color: var(--tl-danger) !important; }
+/* B-014: el botón «Guardar» del nombre de un área (plantilla editable-title, un <button> sin clase) es el botón primario */
+.neo-module-content li.pbxpanel > dt button {
+  display: inline-flex; align-items: center; height: 32px; margin-left: 8px; padding: 0 12px; cursor: pointer;
+  font: 600 var(--tl-fs-body)/1 var(--tl-font); color: #fff; background: var(--tl-primary);
+  border: 1px solid var(--tl-primary); border-radius: var(--tl-radius);
+}
+.neo-module-content li.pbxpanel > dt button:hover { background: var(--tl-primary-hover); border-color: var(--tl-primary-hover); }
 .neo-module-content .ParkinglotView-large.pbxactive, .neo-module-content .pbxelement.pbxactive {
   background: var(--tl-success-bg) !important; border-color: var(--tl-success-border) !important; color: var(--tl-text) !important;
 }
@@ -202,7 +216,8 @@ td.tl-empty-cell { padding: 0 !important; background: var(--tl-surface) !importa
 }
 
 /* ---------- Ajustes de contraste (regla color-contrast de axe, en ambos temas) ---------- */
-.neo-module-content li.pbxpanel > dt { background: var(--tl-subtle) !important; color: var(--tl-text) !important; border-bottom: 1px solid var(--tl-outline); }
+/* B-014: faq.css y style.css (.operator-title-container) dibujan un borde negro de 1 px en los cuatro lados */
+.neo-module-content li.pbxpanel > dt { background: var(--tl-subtle) !important; color: var(--tl-text) !important; border: 0 !important; border-bottom: 1px solid var(--tl-outline) !important; }
 .neo-module-content li.pbxpanel > dt * { color: inherit; }
 .neo-module-content li.pbxpanel span[data-ember-action] { color: var(--tl-link) !important; }
 .neo-module-content .statusbar > span[style*="green"], .neo-module-content .statusbar > span[style*="008000"] { color: var(--tl-success) !important; }
