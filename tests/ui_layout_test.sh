@@ -31,6 +31,11 @@
 #   - T6-09 a T6-13 y VT2 (revisión transversal alpha6): Calendario, Panel de control, administración de la PBX en celular y
 #     tableta, colores de tlania3 en la PBX, idioma del documento, aviso de filtro fijo, CDR dentro de su contenedor y el
 #     botón de los campos de fecha. Las reglas de pantallas angostas se buscan dentro de su @media (mrule).
+#   - B-014 (recorrido alpha6): el Panel del Operador (control_panel) toma la tarjeta, la tipografía y el botón primario del
+#     tema; quedaban el borde negro de los encabezados de área (faq.css, style.css), el botón «Guardar» clásico y los contadores
+#     con contorno negro.
+#   - VT6: en un marco angosto (≤ 800 px) los grupos de opciones de la PBX (.radiotoggle, por ejemplo «Nunca») reparten el
+#     ancho entre sus opciones; mainstyle.css daba a cada opción el 50 % y un grupo de tres medía 150 % de su celda.
 # Requiere: bash, perl, awk, grep.
 set -u
 top=$(cd "$(dirname "$0")/.." && pwd)
@@ -163,6 +168,27 @@ for t in tlania tlania3; do
         check "$t: T6-13 the footer of _common/$tpl.tpl says «based on» outside Spanish" \
             'grep -q "TLANIA PBX · {if empty(\$LANG) || \$LANG == '"'"'es'"'"'}basado en <a [^{]*>Issabel</a>{else}based on <a [^{]*>Issabel</a>{/if} {\$TLANIA_LICENSED}" "$THEMES/$t/_common/$tpl.tpl"'
     done
+
+    # B-014: Panel del Operador con el aspecto del tema
+    mods=$css/tlania-modules.css
+    call=$(rule "$mods" '.neo-module-content .containerAll')
+    check "$t: B-014 the operator panel box uses the theme card border and corners" \
+        'printf "%s" "$call" | grep -q "border: 1px solid var(--tl-outline) !important" && printf "%s" "$call" | grep -q "border-radius: var(--tl-radius-lg)"'
+    check "$t: B-014 the operator panel areas use the theme font (the module sets Arial)" \
+        'printf "%s" "$(rule "$mods" ".neo-module-content li.pbxpanel")" | grep -q "font-family: var(--tl-font)"'
+    pdt=$(rule "$mods" '.neo-module-content li.pbxpanel > dt')
+    check "$t: B-014 the area title bar drops the black border of faq.css and keeps the theme bottom line" \
+        'printf "%s" "$pdt" | grep -Eq "border:[[:space:]]*0[[:space:]]*!important" && printf "%s" "$pdt" | grep -q "border-bottom: 1px solid var(--tl-outline) !important"'
+    pbtn=$(rule "$mods" '.neo-module-content li.pbxpanel > dt button')
+    check "$t: B-014 the «Guardar» button of an area name is the theme primary button" \
+        'printf "%s" "$pbtn" | grep -q "background: var(--tl-primary)" && printf "%s" "$pbtn" | grep -q "color: #fff" && printf "%s" "$pbtn" | grep -q "border-radius: var(--tl-radius)"'
+    check "$t: B-014 the online and offline counters drop the black outline of their inline style" \
+        'printf "%s" "$(rule "$mods" ".neo-module-content .Count-Registered, .neo-module-content .Count-NotRegistered")" | grep -Eq "text-shadow:[[:space:]]*none[[:space:]]*!important"'
+
+    # VT6: grupos de opciones («Nunca») en un marco angosto
+    rtl=$(mrule "$css/tlania-pbx.css" "max-width: 800px" 'html.tl-pbx .radiotoggle input + label')
+    check "$t: VT6 in a narrow frame the options of a radio group share the row instead of taking 50 % each" \
+        'printf "%s" "$rtl" | grep -Eq "flex:[[:space:]]*1 1 0" && printf "%s" "$rtl" | grep -Eq "min-width:[[:space:]]*0"'
 
     # F-035 / AGE-009
     grid=$(rule "$css/tlania-legacy.css" 'form.tlania-standard-formgrid')
