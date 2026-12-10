@@ -155,6 +155,8 @@ for t in tlania tlania3; do
         'grep -q "if (!\$(e.target).closest(\"#subMenuExport, #export_button, #neo-table-button-download-right\").length) closeExport(false);" "$list" && grep -q "if (e.key === \"Escape\"" "$list"'
     check "$t: C-11 a list without export keeps the arrow keys and Escape (keydown ignores a missing menu)" \
         'grep -q "if (!\$exportMenu.length || \$exportMenu.hasClass(\"neo-display-none\")) return;" "$list"'
+    check "$t: the date picker opens above the sticky table header (z-index with !important)" \
+        'grep -qE "^\.ui-datepicker \{[^}]*z-index: 30 !important" "$css/tlania-legacy.css"'
     menu=$(rule "$css/tlania-legacy.css" '#subMenuExport')
     check "$t: C-11 the export menu is a fixed dropdown (not clipped by the scrolling card) drawn with the theme tokens" \
         'printf "%s" "$menu" | grep -Eq "position:[[:space:]]*fixed" && printf "%s" "$menu" | grep -q "background: var(--tl-surface)" && printf "%s" "$menu" | grep -q "border: 1px solid var(--tl-outline)" && ! printf "%s" "$menu" | grep -Eq "#[0-9a-fA-F]{3,6}"'
