@@ -68,6 +68,10 @@ html.tl-pbx .input:hover, html.tl-pbx input:hover, html.tl-pbx select:hover, htm
 html.tl-pbx .input:focus, html.tl-pbx input:focus, html.tl-pbx select:focus, html.tl-pbx textarea:focus {
   border-color: var(--tl-primary) !important; box-shadow: 0 0 0 3px var(--tl-primary-ring) !important; outline: none;
 }
+/* Contraseñas que la PBX oculta (.confidential de mainstyle.css): sin foco ni ratón encima, el texto sigue
+   transparente y desenfocado; la regla de los controles (color con !important) lo dejaba en claro. La sombra
+   se desenfoca 10 px y no 5 px: con 5 px aún se distinguían algunos caracteres. */
+html.tl-pbx .confidential:not(:focus):not(:hover) { color: transparent !important; text-shadow: 0 0 10px rgba(0,0,0,0.5) !important; }
 html.tl-pbx input[readonly], html.tl-pbx input[disabled], html.tl-pbx select[disabled] { color: var(--tl-text-muted) !important; background-color: var(--tl-subtle) !important; }
 html.tl-pbx ::placeholder { color: var(--tl-text-faint) !important; }
 html.tl-pbx .select:not(.is-multiple):not(.is-loading)::after { border-color: var(--tl-text-muted) !important; }
