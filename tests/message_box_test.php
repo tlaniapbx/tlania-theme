@@ -12,7 +12,7 @@
 //     translations, with or without a trailing colon) render as tl-alert--info with role="status";
 //   - an explicit $mb_type (success, info, warning, danger) wins; any other value is ignored;
 //   - the box keeps id="message_error" and the div_msg_errors* classes (hide_message_error() of base.js).
-//   - T6-13: <html lang> of index, login, popup and help follows $LANG (es-MX when empty or "es", pt_BR -> pt-BR) and
+//   - <html lang> of index, login, popup and help follows $LANG (es-MX when empty or "es", pt_BR -> pt-BR) and
 //     the footer of index and login says "based on" outside Spanish.
 // Smarty: $TLANIA_SMARTY (path to libs/Smarty.class.php), else the one tlania-framework installs.
 // Requires: php-cli, tlania-framework (or TLANIA_SMARTY).
@@ -101,7 +101,7 @@ foreach (array('tlania', 'tlania3') as $t) {
     check("$t: no box without mb_message", box(render($block, array('mb_title' => 'Error'))) === null);
 }
 
-// T6-13: the <html> line and the credits footer rendered for each interface language
+// The <html> line and the credits footer rendered for each interface language
 foreach (array('tlania', 'tlania3') as $t) {
     foreach (array('index', 'login', 'popup', 'help') as $name) {
         $src = file_get_contents("$top/setup/var/www/html/themes/$t/_common/$name.tpl");
