@@ -4,7 +4,7 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck disable=SC2016,SC2034,SC2317  # check() evalúa el texto de su condición más tarde, con eval (ahí se leen las variables)
-# Validación beta.1 (MG-1): en la administración de la PBX las contraseñas que la PBX oculta con la clase
+# En la administración de la PBX las contraseñas que la PBX oculta con la clase
 # .confidential (mainstyle.css: texto transparente y desenfocado hasta pasar el ratón o enfocar; por ejemplo
 # «Configuración avanzada › Contraseña de Asterisk Manager» y el secreto de una extensión) se leían en claro.
 # La regla de los controles del tema (html.tl-pbx input[type=text] …, color: var(--tl-text) !important) anulaba
