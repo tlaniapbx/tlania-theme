@@ -130,6 +130,9 @@ form.tlania-standard-formgrid {
 form.tlania-standard-formgrid > .neo-table-header-row, form.tlania-standard-formgrid > #neo-table-header-filterrow, form.tlania-standard-formgrid > .neo-table-filter-controls, form.tlania-standard-formgrid > .neo-table-footer-row {
   position: sticky; left: 0; z-index: 3;
 }
+/* La barra de botones va un nivel arriba del aviso «Filtro aplicado»: el menú «Descargar» (fixed) vive dentro de ella
+   y, con el mismo z-index, el aviso que viene después lo tapaba y no se podía elegir «CSV». (Tlania PBX) */
+form.tlania-standard-formgrid > .neo-table-header-row { z-index: 4; }
 .neo-table-filter-controls table td { padding: 4px 8px 4px 0; border: 0; }
 .neo-filter-control { display: inline-flex; align-items: center; gap: 6px; }
 .neo-table-button-filter-left, .neo-table-button-filter-right, #neo-table-filter-button, #neo-table-filter-button-arrow {

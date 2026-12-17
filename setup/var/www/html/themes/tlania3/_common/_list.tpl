@@ -78,7 +78,7 @@
 		    <a href="{$url}&exportspreadsheet=yes&rawmode=yes" role="menuitem">
 			<div class="menuItem" id="Spread_Sheet">
 			    <div>
-				<i style="color:green;" class="fa fa-file-excel-o"></i>&nbsp;&nbsp;Spreadsheet
+				<i style="color:green;" class="fa fa-file-excel-o"></i>&nbsp;&nbsp;{$EXPORT_SPREADSHEET|default:'Spreadsheet'}
 			    </div>
 			</div>
 		    </a>
