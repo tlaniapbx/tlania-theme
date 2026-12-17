@@ -130,6 +130,11 @@ for t in tlania tlania3; do
     pinned=$(rule "$css/tlania-legacy.css" 'form.tlania-standard-formgrid > .neo-table-header-row, form.tlania-standard-formgrid > #neo-table-header-filterrow, form.tlania-standard-formgrid > .neo-table-filter-controls, form.tlania-standard-formgrid > .neo-table-footer-row')
     check "$t: the filter bar, the applied filter notice and the pager stay in view while a wide table scrolls (sticky, left: 0)" \
         'printf "%s" "$pinned" | grep -Eq "position:[[:space:]]*sticky" && printf "%s" "$pinned" | grep -Eq "left:[[:space:]]*0" && printf "%s" "$pinned" | grep -Eq "z-index:[[:space:]]*3"'
+    check "$t: the Spreadsheet export item shows the label the framework translates (EXPORT_SPREADSHEET, English by default)" \
+        'grep -qF "{\$EXPORT_SPREADSHEET|default:" "$THEMES/$t/_common/_list.tpl" && ! grep -q "&nbsp;&nbsp;Spreadsheet$" "$THEMES/$t/_common/_list.tpl"'
+    bar=$(rule "$css/tlania-legacy.css" 'form.tlania-standard-formgrid > .neo-table-header-row')
+    check "$t: the button bar sits above the applied filter notice, so the open export menu is not covered (z-index: 4)" \
+        'printf "%s" "$bar" | grep -Eq "z-index:[[:space:]]*4"'
     dtw=$(rule "$css/tlania-modules.css" '.neo-module-content .dataTables_wrapper')
     check "$t: the DataTables wrapper has no side padding (DataTables Responsive measures its outer width)" \
         'printf "%s" "$dtw" | grep -Eq "padding-left:[[:space:]]*0" && printf "%s" "$dtw" | grep -Eq "padding-right:[[:space:]]*0"'
